@@ -158,6 +158,7 @@
     </dialog>
 
     <!-- Script Keamanan & Logika -->
+        <!-- Script Keamanan & Logika -->
     <script>
         // Cek Login & Role
         const token = localStorage.getItem('token');
@@ -168,17 +169,10 @@
         } else {
             document.getElementById('namaUser').textContent = user.nama_lengkap;
         }
-
-        // Logout
-        document.getElementById('btnLogout').addEventListener('click', () => {
-            localStorage.removeItem('token');
-            localStorage.removeItem('user');
-            window.location.href = 'index.html';
-        });
+        
+        // (Kode btnLogout dihapus karena tombolnya sudah tidak ada di HTML)
 
         // --- LOGIKA STATE & UI ---
-        
-        // Array untuk menyimpan daftar barang yang diinput (State)
         let listDataBarang = [];
         const modalBarang = document.getElementById('modalBarang');
 
@@ -197,7 +191,7 @@
         // 2. Update Faktor saat Dropdown Barang diganti
         function updateFaktor() {
             const select = document.getElementById('in-barang');
-            const value = select.value; // Format: "Nama|Kemasan|Faktor"
+            const value = select.value;
             
             if (value) {
                 const parts = value.split('|');
@@ -234,9 +228,8 @@
             const faktor = parseFloat(parts[2]);
             const subtotal = qty * faktor;
 
-            // Masukkan ke array state
             listDataBarang.push({
-                id: Date.now(), // ID unik sementara
+                id: Date.now(),
                 pemilik: pemilik,
                 nama: namaBarang,
                 kemasan: kemasan,
@@ -264,26 +257,21 @@
             const grandTotalText = document.getElementById('grandTotalText');
             const jumlahItem = document.getElementById('jumlahItem');
 
-            // Jika kosong
             if (listDataBarang.length === 0) {
                 emptyState.style.display = 'block';
                 grandTotalText.textContent = '0.00 Ton';
                 jumlahItem.textContent = '0 Item';
-                // Hapus semua kartu barang
                 const cards = container.querySelectorAll('.barang-card');
                 cards.forEach(card => card.remove());
                 return;
             }
 
-            // Jika ada isinya
             emptyState.style.display = 'none';
             let grandTotal = 0;
             
-            // Hapus kartu lama (kecuali empty state)
             const cards = container.querySelectorAll('.barang-card');
             cards.forEach(card => card.remove());
 
-            // Render dari array
             listDataBarang.forEach(item => {
                 grandTotal += item.subtotal;
                 
@@ -309,40 +297,60 @@
                 container.insertAdjacentHTML('beforeend', cardHTML);
             });
 
-            // Update Grand Total & Badge
             grandTotalText.textContent = `${grandTotal.toFixed(2)} Ton`;
             jumlahItem.textContent = `${listDataBarang.length} Item`;
         }
 
-        // 7. Fungsi Kirim Laporan
-        function submitData() {
+        // 7. FUNGSI KIRIM LAPORAN KE BACKEND (API)
+        async function submitData() {
             const namaKapal = document.getElementById('in-kapal').value;
+            const jenisKegiatan = document.getElementById('in-jenis-kegiatan').value;
             
-            if(!namaKapal) {
-                return alert('Harap isi Nama Kapal terlebih dahulu!');
+            if(!namaKapal) return alert('Harap isi Nama Kapal terlebih dahulu!');
+            if(listDataBarang.length === 0) return alert('Harap tambahkan minimal 1 barang sebelum mengirim laporan!');
+
+            const btnSubmit = document.querySelector('button[onclick="submitData()"]');
+            const originalText = btnSubmit.innerHTML;
+            btnSubmit.innerHTML = 'Mengirim...';
+            btnSubmit.disabled = true;
+
+            try {
+                // Karena tabel backend kita menerima 1 barang per baris, kita looping datanya
+                for (let item of listDataBarang) {
+                    const payload = {
+                        nama_kapal: namaKapal,
+                        jenis_kegiatan: jenisKegiatan,
+                        jenis_barang: `${item.nama} (${item.qty} ${item.kemasan} - Pemilik: ${item.pemilik})`,
+                        berat_ton: item.subtotal // Menggunakan total subtotal per baris
+                    };
+
+                    const response = await fetch('http://localhost:3000/api/kegiatan', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) throw new Error('Gagal mengirim data');
+                }
+
+                alert(`✅ Laporan berhasil dikirim ke Operasional!`);
+                
+                // Reset Form & State setelah berhasil
+                listDataBarang = [];
+                renderList();
+                document.getElementById('in-kapal').value = '';
+                
+            } catch (error) {
+                console.error(error);
+                alert(`❌ Gagal mengirim laporan: ${error.message}`);
+            } finally {
+                btnSubmit.innerHTML = originalText;
+                btnSubmit.disabled = false;
             }
-
-            if(listDataBarang.length === 0) {
-                return alert('Harap tambahkan minimal 1 barang sebelum mengirim laporan!');
-            }
-
-            // Simulasi kirim ke backend
-            const payload = {
-                kapal: namaKapal,
-                kegiatan: document.getElementById('in-jenis-kegiatan').value,
-                dermaga: document.getElementById('in-dermaga').value,
-                barang: listDataBarang
-            };
-
-            console.log("Data yang dikirim ke Backend:", payload);
-            alert(`✅ Laporan berhasil dikirim!\nTotal: ${document.getElementById('grandTotalText').textContent}\n\n(Silakan hubungkan ke API Backend)`);
-            
-            // Reset Form & State
-            listDataBarang = [];
-            renderList();
-            document.getElementById('in-kapal').value = '';
         }
-
     </script>
 </body>
 </html>

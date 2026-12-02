@@ -1,34 +1,41 @@
 const KegiatanModel = require('../models/KegiatanModel');
 
 class KegiatanController {
+    // Fungsi Simpan Data (POST)
     async create(req, res) {
         try {
-            // Ambil petugas_id dari token yang login
-            const petugas_id = req.user.id;
-            
-            // Gabungkan data dari body frontend dengan petugas_id
-            const dataKegiatan = {
+            const data = {
                 ...req.body,
-                petugas_id: petugas_id
+                petugas_id: req.user.id // Diambil dari token JWT
             };
-
-            const newKegiatan = await KegiatanModel.create(dataKegiatan);
-            res.status(201).json({
-                message: 'Data kegiatan berhasil disimpan!',
-                data: newKegiatan
-            });
+            const result = await KegiatanModel.create(data);
+            res.status(201).json({ message: 'Laporan berhasil dikirim!', data: result });
         } catch (error) {
             console.error(error);
-            res.status(500).json({ message: 'Gagal menyimpan data ke database' });
+            res.status(500).json({ message: 'Gagal mengirim laporan' });
         }
     }
 
+    // Fungsi Ambil Data (GET)
     async getAll(req, res) {
         try {
             const data = await KegiatanModel.getAll();
             res.json(data);
         } catch (error) {
+            console.error(error);
             res.status(500).json({ message: 'Gagal mengambil data kegiatan' });
+        }
+    }
+
+    // Fungsi Verifikasi (PUT)
+    async verifikasi(req, res) {
+        try {
+            const { status, catatan } = req.body;
+            const updated = await KegiatanModel.updateStatus(req.params.id, status, catatan);
+            res.json({ message: `Laporan berhasil di${status}`, data: updated });
+        } catch (error) {
+            console.error(error);
+            res.status(500).json({ message: 'Gagal memverifikasi laporan' });
         }
     }
 }

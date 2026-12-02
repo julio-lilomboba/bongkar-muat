@@ -3,10 +3,13 @@ const router = express.Router();
 const kegiatanController = require('../controllers/KegiatanController');
 const { verifyToken, authorizeRole } = require('../middleware/auth');
 
-// Rute untuk menyimpan (Hanya Petugas Lapangan/Operasional)
-router.post('/', verifyToken, (req, res) => kegiatanController.create(req, res));
+// Rute untuk Petugas Lapangan (Kirim data)
+router.post('/', verifyToken, authorizeRole(['petugas_lapangan']), (req, res) => kegiatanController.create(req, res));
 
-// Rute untuk melihat semua data kegiatan
+// Rute untuk melihat data (Bisa diakses keduanya)
 router.get('/', verifyToken, (req, res) => kegiatanController.getAll(req, res));
+
+// Rute untuk Operasional (Verifikasi Terima/Tolak)
+router.put('/:id/status', verifyToken, authorizeRole(['petugas_operasional']), (req, res) => kegiatanController.verifikasi(req, res));
 
 module.exports = router;

@@ -185,205 +185,213 @@
 
     <!-- Script Keamanan & Logika -->
     <script>
-        // Cek Login & Role
-        const token = localStorage.getItem('token');
-        const user = JSON.parse(localStorage.getItem('user'));
+    // Cek Login & Role
+    const token = localStorage.getItem('token');
+    const user = JSON.parse(localStorage.getItem('user'));
 
-        if (!token || !user) {
-            window.location.href = 'index.html';
-        } else {
-            document.getElementById('namaUser').textContent = user.nama_lengkap;
-            document.getElementById('inisialUser').textContent = user.nama_lengkap.charAt(0).toUpperCase();
-            
-            // Jika yang login adalah Petugas Lapangan, sembunyikan kolom Aksi dan Tombol Tambah
-            if (user.role === 'petugas_lapangan') {
-                document.getElementById('th-aksi').style.display = 'none';
-                document.getElementById('btnTambahKapal').style.display = 'none';
-            }
-        }
-
-        // Logout
-        document.getElementById('btnLogout').addEventListener('click', () => {
-            localStorage.removeItem('token');
-            localStorage.removeItem('user');
-            window.location.href = 'index.html';
-        });
-
-        // --- LOGIKA DATA KAPAL ---
+    if (!token || !user) {
+        window.location.href = 'index.html';
+    } else {
+        document.getElementById('namaUser').textContent = user.nama_lengkap;
+        document.getElementById('inisialUser').textContent = user.nama_lengkap.charAt(0).toUpperCase();
         
-        // Dummy Data
-        let dataKapal = [
-            { id: 1, nama: 'KM. Nusantara', destinasi: 'Manado - Talaud', kapasitas: '1500 Ton', dermaga: 'Dermaga 1' },
-            { id: 2, nama: 'KM. Bahari', destinasi: 'Bitung - Makassar', kapasitas: '3000 Ton', dermaga: 'Dermaga 3' },
-            { id: 3, nama: 'KM. Samudra', destinasi: 'Manado - Jakarta', kapasitas: '5000 Ton', dermaga: 'Dermaga 5' },
-            { id: 4, nama: 'KM. Cakrawala', destinasi: 'Manado - Sitaro', kapasitas: '1000 Ton', dermaga: 'Dermaga 1' }
-        ];
-
-        const tableBody = document.getElementById('rows');
-        const emptyState = document.getElementById('emptyState');
-        const totalKapal = document.getElementById('totalKapal');
-        const modalKapal = document.getElementById('modalKapal');
-        const formKapal = document.getElementById('formKapal');
-        const searchInput = document.getElementById('searchKapal');
-        const dermagaGrid = document.getElementById('dermagaGrid');
-
-        // Fungsi Render Status Dermaga
-        function renderDermaga() {
-            let html = '';
-            // Looping dari Dermaga 1 sampai 8
-            for (let i = 1; i <= 8; i++) {
-                const namaDermaga = `Dermaga ${i}`;
-                // Hitung berapa kapal yang ada di dermaga ini
-                const jumlahKapal = dataKapal.filter(k => k.dermaga === namaDermaga).length;
-                
-                // Cek apakah ada kapal atau kosong
-                const isTerisi = jumlahKapal > 0;
-                
-                // Styling beda untuk yang terisi dan kosong
-                const bgClass = isTerisi ? 'bg-blue-50 border-blue-200' : 'bg-slate-50 border-slate-200';
-                const textClass = isTerisi ? 'text-blue-700' : 'text-slate-400';
-                const dotClass = isTerisi ? 'bg-blue-500 animate-pulse' : 'bg-slate-300';
-
-                html += `
-                    <div class="border rounded-lg p-3 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-md cursor-default ${bgClass}">
-                        <div class="flex items-center space-x-1.5 mb-1">
-                            <span class="w-2 h-2 rounded-full ${dotClass}"></span>
-                            <span class="text-xs font-bold ${textClass}">${namaDermaga}</span>
-                        </div>
-                        <div class="flex items-baseline space-x-1">
-                            <span class="text-2xl font-bold ${textClass}">${jumlahKapal}</span>
-                            <span class="text-[10px] text-slate-500">Kapal</span>
-                        </div>
-                    </div>
-                `;
-            }
-            dermagaGrid.innerHTML = html;
+        if (user.role === 'petugas_lapangan') {
+            document.getElementById('th-aksi').style.display = 'none';
+            document.getElementById('btnTambahKapal').style.display = 'none';
         }
+    }
 
-        // Fungsi Render Tabel (Menerima data yang sudah difilter)
-        function renderTable(data) {
-            // Update Total Kapal berdasarkan data yang ditampilkan
-            totalKapal.innerHTML = `${data.length} <span class="text-sm font-normal text-slate-500">Unit</span>`;
-            
-            if (data.length === 0) {
-                tableBody.innerHTML = '';
-                emptyState.style.display = 'flex';
-                
-                // Ubah teks empty state jika sedang mencari
-                if (searchInput.value.trim() !== '') {
-                    document.getElementById('emptyTitle').textContent = 'Kapal tidak ditemukan';
-                    document.getElementById('emptyDesc').textContent = 'Coba gunakan kata kunci pencarian lain.';
-                } else {
-                    document.getElementById('emptyTitle').textContent = 'Belum ada data kapal';
-                    document.getElementById('emptyDesc').textContent = 'Silakan tambahkan data kapal baru.';
-                }
-                return;
-            }
+    // Logout
+    document.getElementById('btnLogout').addEventListener('click', () => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = 'index.html';
+    });
 
-            emptyState.style.display = 'none';
-            let html = '';
-            data.forEach((row, index) => {
-                const isLapangan = user.role === 'petugas_lapangan';
-                html += `
-                    <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors duration-200">
-                        <td class="p-4 text-sm text-slate-500">${index + 1}</td>
-                        <td class="p-4 font-medium text-slate-800">${row.nama}</td>
-                        <td class="p-4 text-sm text-slate-600">${row.destinasi}</td>
-                        <td class="p-4 text-sm text-slate-600">${row.kapasitas}</td>
-                        <td class="p-4 text-sm text-slate-600 font-semibold text-blue-600">${row.dermaga}</td>
-                        ${!isLapangan ? `
-                        <td class="p-4 text-center space-x-2">
-                            <button onclick="bukaModalEdit(${row.id})" class="text-blue-600 hover:text-blue-800 text-sm font-semibold transition">Ubah</button>
-                            <button onclick="hapusKapal(${row.id})" class="text-red-500 hover:text-red-700 text-sm font-semibold transition">Hapus</button>
-                        </td>` : ''}
-                    </tr>
-                `;
+    // URL API Backend
+    const API_URL = 'http://localhost:3000/api/kapal';
+    
+    // State untuk menyimpan data dari database
+    let dataKapal = [];
+    let editId = null;
+
+    const tableBody = document.getElementById('rows');
+    const emptyState = document.getElementById('emptyState');
+    const totalKapal = document.getElementById('totalKapal');
+    const modalKapal = document.getElementById('modalKapal');
+    const formKapal = document.getElementById('formKapal');
+    const searchInput = document.getElementById('searchKapal');
+
+    // 1. Fungsi Mengambil Data dari Backend (GET)
+    async function fetchKapal() {
+        try {
+            const response = await fetch(API_URL, {
+                headers: { 'Authorization': `Bearer ${token}` }
             });
-            tableBody.innerHTML = html;
-        }
-
-        // Fungsi Filter Pencarian
-        function filterData() {
-            const query = searchInput.value.toLowerCase();
-            const filteredData = dataKapal.filter(kapal => 
-                kapal.nama.toLowerCase().includes(query)
-            );
-            renderTable(filteredData);
+            if (!response.ok) throw new Error('Gagal mengambil data');
             
-            // Render Dermaga selalu menggunakan dataKapal utuh (tidak terfilter)
-            renderDermaga(); 
+            dataKapal = await response.json();
+            renderTable(dataKapal);
+            renderDermaga();
+        } catch (error) {
+            console.error(error);
+            alert('Gagal memuat data dari server.');
+        }
+    }
+
+    // 2. Fungsi Render Tabel
+    function renderTable(data) {
+        totalKapal.innerHTML = `${data.length} <span class="text-sm font-normal text-slate-500">Unit</span>`;
+        
+        if (data.length === 0) {
+            tableBody.innerHTML = '';
+            emptyState.style.display = 'flex';
+            return;
         }
 
-        // Event Listener untuk Input Pencarian (Realtime)
-        searchInput.addEventListener('input', filterData);
-
-        // Buka Modal Tambah
-        document.getElementById('btnTambahKapal').onclick = () => {
-            formKapal.reset();
-            document.getElementById('k-id').value = '';
-            document.getElementById('modalTitle').textContent = 'Tambah Kapal Baru';
-            modalKapal.showModal();
-        }
-
-        // Buka Modal Edit
-        window.bukaModalEdit = function(id) {
-            const row = dataKapal.find(d => d.id === id);
-            if(!row) return;
-
-            document.getElementById('k-id').value = row.id;
-            document.getElementById('k-nama').value = row.nama;
-            document.getElementById('k-destinasi').value = row.destinasi;
-            document.getElementById('k-kapasitas').value = row.kapasitas;
-            document.getElementById('k-dermaga').value = row.dermaga;
-            
-            document.getElementById('modalTitle').textContent = 'Ubah Data Kapal';
-            modalKapal.showModal();
-        }
-
-        // Hapus Data
-        window.hapusKapal = function(id) {
-            if(confirm('Apakah Anda yakin ingin menghapus kapal ini?')) {
-                dataKapal = dataKapal.filter(d => d.id !== id);
-                filterData(); // Panggil filterData agar status dermaga & tabel terupdate
-                alert('Data kapal berhasil dihapus (Simulasi).');
-            }
-        }
-
-        // Tutup Modal
-        document.getElementById('btnCloseModal').onclick = () => modalKapal.close();
-        document.getElementById('btnBatal').onclick = () => modalKapal.close();
-
-        // Submit Form (Tambah / Edit)
-        formKapal.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const id = document.getElementById('k-id').value;
-            const nama = document.getElementById('k-nama').value;
-            const destinasi = document.getElementById('k-destinasi').value;
-            const kapasitas = document.getElementById('k-kapasitas').value;
-            const dermaga = document.getElementById('k-dermaga').value;
-
-            if (id) {
-                // Mode Edit
-                const index = dataKapal.findIndex(d => d.id == id);
-                if (index !== -1) {
-                    dataKapal[index] = { id: parseInt(id), nama, destinasi, kapasitas, dermaga };
-                }
-            } else {
-                // Mode Tambah
-                const newId = dataKapal.length > 0 ? Math.max(...dataKapal.map(d => d.id)) + 1 : 1;
-                dataKapal.push({ id: newId, nama, destinasi, kapasitas, dermaga });
-            }
-
-            // Kosongkan pencarian agar data baru langsung terlihat
-            searchInput.value = ''; 
-            
-            filterData();
-            modalKapal.close();
-            alert('Data berhasil disimpan (Simulasi).');
+        emptyState.style.display = 'none';
+        let html = '';
+        data.forEach((row, index) => {
+            const isLapangan = user.role === 'petugas_lapangan';
+            html += `
+                <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors duration-200">
+                    <td class="p-4 text-sm text-slate-500">${index + 1}</td>
+                    <td class="p-4 font-medium text-slate-800">${row.nama}</td>
+                    <td class="p-4 text-sm text-slate-600">${row.destinasi}</td>
+                    <td class="p-4 text-sm text-slate-600">${row.kapasitas}</td>
+                    <td class="p-4 text-sm text-slate-600 font-semibold text-blue-600">${row.dermaga}</td>
+                    ${!isLapangan ? `
+                    <td class="p-4 text-center space-x-2">
+                        <button onclick="bukaModalEdit(${row.id})" class="text-blue-600 hover:text-blue-800 text-sm font-semibold transition">Ubah</button>
+                        <button onclick="hapusKapal(${row.id})" class="text-red-500 hover:text-red-700 text-sm font-semibold transition">Hapus</button>
+                    </td>` : ''}
+                </tr>
+            `;
         });
+        tableBody.innerHTML = html;
+    }
 
-        // Render pertama kali
-        filterData();
+    // 3. Render Dermaga
+    function renderDermaga() {
+        const dermagaGrid = document.getElementById('dermagaGrid');
+        let html = '';
+        for (let i = 1; i <= 8; i++) {
+            const namaDermaga = `Dermaga ${i}`;
+            const jumlahKapal = dataKapal.filter(k => k.dermaga === namaDermaga).length;
+            const isTerisi = jumlahKapal > 0;
+            
+            const bgClass = isTerisi ? 'bg-blue-50 border-blue-200' : 'bg-slate-50 border-slate-200';
+            const textClass = isTerisi ? 'text-blue-700' : 'text-slate-400';
+            const dotClass = isTerisi ? 'bg-blue-500 animate-pulse' : 'bg-slate-300';
+
+            html += `
+                <div class="border rounded-lg p-3 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-md cursor-default ${bgClass}">
+                    <div class="flex items-center space-x-1.5 mb-1">
+                        <span class="w-2 h-2 rounded-full ${dotClass}"></span>
+                        <span class="text-xs font-bold ${textClass}">${namaDermaga}</span>
+                    </div>
+                    <div class="flex items-baseline space-x-1">
+                        <span class="text-2xl font-bold ${textClass}">${jumlahKapal}</span>
+                        <span class="text-[10px] text-slate-500">Kapal</span>
+                    </div>
+                </div>
+            `;
+        }
+        dermagaGrid.innerHTML = html;
+    }
+
+    // 4. Filter Pencarian
+    function filterData() {
+        const query = searchInput.value.toLowerCase();
+        const filteredData = dataKapal.filter(kapal => kapal.nama.toLowerCase().includes(query));
+        renderTable(filteredData);
+    }
+    searchInput.addEventListener('input', filterData);
+
+    // 5. Buka Modal Tambah
+    document.getElementById('btnTambahKapal').onclick = () => {
+        formKapal.reset();
+        editId = null;
+        document.getElementById('modalTitle').textContent = 'Tambah Kapal Baru';
+        modalKapal.showModal();
+    }
+
+    // 6. Buka Modal Edit
+    window.bukaModalEdit = function(id) {
+        const row = dataKapal.find(d => d.id === id);
+        if(!row) return;
+
+        editId = id;
+        document.getElementById('k-nama').value = row.nama;
+        document.getElementById('k-destinasi').value = row.destinasi;
+        document.getElementById('k-kapasitas').value = row.kapasitas;
+        document.getElementById('k-dermaga').value = row.dermaga;
+        
+        document.getElementById('modalTitle').textContent = 'Ubah Data Kapal';
+        modalKapal.showModal();
+    }
+
+    // 7. Hapus Kapal (DELETE)
+    window.hapusKapal = async function(id) {
+        if(confirm('Apakah Anda yakin ingin menghapus kapal ini?')) {
+            try {
+                const response = await fetch(`${API_URL}/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (response.ok) {
+                    alert('Kapal berhasil dihapus!');
+                    fetchKapal(); // Refresh data
+                }
+            } catch (error) {
+                alert('Gagal menghapus kapal.');
+            }
+        }
+    }
+
+    // Tutup Modal
+    document.getElementById('btnCloseModal').onclick = () => modalKapal.close();
+    document.getElementById('btnBatal').onclick = () => modalKapal.close();
+
+    // 8. Simpan Data (POST / PUT)
+    formKapal.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const dataBody = {
+            nama: document.getElementById('k-nama').value,
+            destinasi: document.getElementById('k-destinasi').value,
+            kapasitas: document.getElementById('k-kapasitas').value,
+            dermaga: document.getElementById('k-dermaga').value
+        };
+
+        const method = editId ? 'PUT' : 'POST';
+        const url = editId ? `${API_URL}/${editId}` : API_URL;
+
+        try {
+            const response = await fetch(url, {
+                method: method,
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}` 
+                },
+                body: JSON.stringify(dataBody)
+            });
+
+            if (response.ok) {
+                alert('Data berhasil disimpan!');
+                modalKapal.close();
+                searchInput.value = ''; 
+                fetchKapal(); // Ambil data terbaru dari database
+            } else {
+                alert('Gagal menyimpan data.');
+            }
+        } catch (error) {
+            alert('Terjadi kesalahan koneksi.');
+        }
+    });
+
+    // Panggil fungsi saat halaman dimuat
+    fetchKapal();
 
     </script>
 </body>

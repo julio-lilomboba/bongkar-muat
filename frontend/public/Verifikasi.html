@@ -253,12 +253,13 @@
     </dialog>
 
     <!-- Script Keamanan & Logika -->
+        <!-- Script Logika -->
     <script>
-        // Cek Login & Role
+        // 1. Cek Login & Role
         const token = localStorage.getItem('token');
         const user = JSON.parse(localStorage.getItem('user'));
 
-        if (!token || !user) {
+        if (!token || !user || user.role !== 'petugas_operasional') {
             window.location.href = 'index.html';
         } else {
             document.getElementById('namaUser').textContent = user.nama_lengkap;
@@ -272,43 +273,28 @@
             window.location.href = 'index.html';
         });
 
-        // --- LOGIKA DATA KEGIATAN ---
-        let dummyData = [
-            { 
-                id: 1, waktu: '2026-11-06T10:30', nama_kapal: 'KM. Nusantara', jenis_kegiatan: 'bongkar', 
-                berat_ton: 150.5, kapasitas_max: 200, petugas: 'Andi Lapangan', status: 'pending', catatan: '',
-                rincian: [
-                    { nama: 'Beras', qty: 50, satuan: 'Karung', berat_per_item: 25 }, 
-                    { nama: 'Gula', qty: 20, satuan: 'Karung', berat_per_item: 50 },   
-                    { nama: 'Minyak', qty: 10, satuan: 'Dus', berat_per_item: 20 }     
-                ]
-            },
-            { 
-                id: 2, waktu: '2026-11-06T09:15', nama_kapal: 'KM. Bahari', jenis_kegiatan: 'muat', 
-                berat_ton: 150.0, kapasitas_max: 120, // Overload: 150 > 120
-                petugas: 'Andi Lapangan', status: 'pending', catatan: '',
-                rincian: [
-                    { nama: 'Semen', qty: 100, satuan: 'Sak', berat_per_item: 50 }, 
-                    { nama: 'Besi Beton', qty: 50, satuan: 'Batang', berat_per_item: 10 } 
-                ]
-            },
-            { 
-                id: 3, waktu: '2026-11-05T14:00', nama_kapal: 'KM. Samudra', jenis_kegiatan: 'bongkar', 
-                berat_ton: 50.25, kapasitas_max: 500, petugas: 'Budi Operasional', status: 'diterima', catatan: '',
-                rincian: [
-                    { nama: 'Pipa PVC', qty: 200, satuan: 'Batang', berat_per_item: 5 }, 
-                    { nama: 'Cat Tembok', qty: 50, satuan: 'Kaleng', berat_per_item: 25 } 
-                ]
+        // 2. Variabel Global
+        const API_URL = 'http://localhost:3000/api/kegiatan';
+        let dataKegiatan = []; // Menyimpan data asli dari database
+        let currentEditId = null;
+
+        // 3. Fungsi Ambil Data dari Database (GET)
+        async function fetchData() {
+            try {
+                const response = await fetch(API_URL, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                if (!response.ok) throw new Error('Gagal mengambil data');
+                
+                dataKegiatan = await response.json();
+                renderTable(dataKegiatan);
+            } catch (error) {
+                console.error(error);
+                alert('Gagal memuat data dari server.');
             }
-        ];
+        }
 
-        const tableBody = document.getElementById('rows');
-        const emptyState = document.getElementById('emptyState');
-        const jumlahData = document.getElementById('jumlahData');
-        const modalTolak = document.getElementById('modalTolak');
-        const modalOverload = document.getElementById('modalOverload');
-        const modalDetail = document.getElementById('modalDetail');
-
+        // 4. Format Tanggal
         function formatTanggal(isoString) {
             const date = new Date(isoString);
             const day = String(date.getDate()).padStart(2, '0');
@@ -319,7 +305,12 @@
             return `${day}-${month}-${year} ${hours}:${minutes}`;
         }
 
+        // 5. Render Tabel ke HTML
         function renderTable(data) {
+            const tableBody = document.getElementById('rows');
+            const emptyState = document.getElementById('emptyState');
+            const jumlahData = document.getElementById('jumlahData');
+
             if (data.length === 0) {
                 tableBody.innerHTML = '';
                 emptyState.style.display = 'flex';
@@ -332,66 +323,40 @@
             
             let html = '';
             data.forEach(row => {
-                const isOverload = row.berat_ton > row.kapasitas_max;
+                // Logika Overload (Sementara kita set maksimal 200 ton untuk simulasi)
+                const isOverload = row.berat_ton > 200;
                 
-                // Badge Jenis Kegiatan
                 const badgeJenis = row.jenis_kegiatan === 'bongkar' 
                     ? '<span class="bg-blue-100 text-blue-700 py-1 px-3 rounded-full text-xs font-bold uppercase">Bongkar</span>'
                     : '<span class="bg-indigo-100 text-indigo-700 py-1 px-3 rounded-full text-xs font-bold uppercase">Muat</span>';
 
-                // Indikator Overload (Titik Merah) - Dipindah ke kolom Total Berat
                 const overloadIndicator = isOverload 
-                    ? `<button onclick="showOverloadAlert('${row.nama_kapal}', ${row.kapasitas_max})" class="relative flex h-3 w-3 ml-2 group cursor-pointer" title="Kelebihan Muatan!">
+                    ? `<button onclick="showOverloadAlert('${row.nama_kapal}', 200)" class="relative flex h-3 w-3 ml-2 group cursor-pointer" title="Kelebihan Muatan!">
                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
                          <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
                        </button>` 
                     : '';
 
-                // Format teks Total Berat (Berat / Max)
-                // Jika overload, warnanya jadi merah
                 const beratTextColor = isOverload ? 'text-red-600' : 'text-slate-800';
                 const beratDisplay = `
                     <div class="flex items-center justify-end">
-                        <span class="font-bold ${beratTextColor}">${row.berat_ton} / ${row.kapasitas_max} max</span>
+                        <span class="font-bold ${beratTextColor}">${row.berat_ton} / 200 max</span>
                         ${overloadIndicator}
                     </div>
                 `;
 
-                // Tiga Tombol Status
-                let statusButtons = '';
-                if (user.role === 'petugas_operasional') {
-                    const btnPending = `<button onclick="ubahStatus(${row.id}, 'pending')" class="px-3 py-1.5 text-xs font-bold rounded-l-lg border-y border-l transition-colors ${row.status === 'pending' ? 'bg-yellow-400 text-white border-yellow-400' : 'bg-white text-slate-500 border-slate-300 hover:bg-slate-50'}">Pending</button>`;
-                    const btnTerima = `<button onclick="ubahStatus(${row.id}, 'diterima')" class="px-3 py-1.5 text-xs font-bold border transition-colors ${row.status === 'diterima' ? 'bg-green-500 text-white border-green-500' : 'bg-white text-slate-500 border-slate-300 hover:bg-slate-50'}">Terima</button>`;
-                    const btnTolak = `<button onclick="bukaModalTolak(${row.id})" class="px-3 py-1.5 text-xs font-bold rounded-r-lg border-y border-r transition-colors ${row.status === 'ditolak' ? 'bg-red-500 text-white border-red-500' : 'bg-white text-slate-500 border-slate-300 hover:bg-slate-50'}">Tolak</button>`;
-
-                    statusButtons = `
-                        <div class="flex justify-center items-center">
-                            ${btnPending}
-                            ${btnTerima}
-                            ${btnTolak}
-                        </div>
-                        ${row.status === 'ditolak' && row.catatan ? `<div class="text-xs text-red-500 mt-1 max-w-[200px] truncate mx-auto" title="${row.catatan}">Ket: ${row.catatan}</div>` : ''}
-                    `;
-                } else {
-                    let badge = '';
-                    if(row.status === 'pending') badge = '<span class="bg-yellow-100 text-yellow-700 py-1 px-3 rounded-full text-xs font-bold uppercase">Pending</span>';
-                    if(row.status === 'diterima') badge = '<span class="bg-green-100 text-green-700 py-1 px-3 rounded-full text-xs font-bold uppercase">Diterima</span>';
-                    if(row.status === 'ditolak') badge = `<span class="bg-red-100 text-red-700 py-1 px-3 rounded-full text-xs font-bold uppercase cursor-help" title="${row.catatan}">Ditolak</span>`;
-                    statusButtons = `<div class="text-center">${badge}</div>`;
-                }
+                // Tombol Status Berjejer
+                const btnPending = `<button onclick="ubahStatus(${row.id}, 'pending')" class="px-3 py-1.5 text-xs font-bold rounded-l-lg border-y border-l transition-colors ${row.status === 'pending' ? 'bg-yellow-400 text-white border-yellow-400' : 'bg-white text-slate-500 border-slate-300 hover:bg-slate-50'}">Pending</button>`;
+                const btnTerima = `<button onclick="ubahStatus(${row.id}, 'diterima')" class="px-3 py-1.5 text-xs font-bold border transition-colors ${row.status === 'diterima' ? 'bg-green-500 text-white border-green-500' : 'bg-white text-slate-500 border-slate-300 hover:bg-slate-50'}">Terima</button>`;
+                const btnTolak = `<button onclick="bukaModalTolak(${row.id})" class="px-3 py-1.5 text-xs font-bold rounded-r-lg border-y border-r transition-colors ${row.status === 'ditolak' ? 'bg-red-500 text-white border-red-500' : 'bg-white text-slate-500 border-slate-300 hover:bg-slate-50'}">Tolak</button>`;
 
                 html += `
                     <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors duration-200">
-                        <td class="p-4 text-sm text-slate-600 whitespace-nowrap">${formatTanggal(row.waktu)}</td>
-                        <td class="p-4 font-medium text-slate-800">
-                            ${row.nama_kapal}
-                        </td>
+                        <td class="p-4 text-sm text-slate-600 whitespace-nowrap">${formatTanggal(row.created_at)}</td>
+                        <td class="p-4 font-medium text-slate-800">${row.nama_kapal}</td>
                         <td class="p-4">${badgeJenis}</td>
-                        
-                        <!-- Kolom Total Berat dengan format "Berat / Max" dan indikator overload -->
                         <td class="p-4 text-right">${beratDisplay}</td>
-                        
-                        <td class="p-4 text-sm text-slate-600">${row.petugas}</td>
+                        <td class="p-4 text-sm text-slate-600">${row.nama_petugas}</td>
                         
                         <!-- Tombol Detail (Ikon Mata) -->
                         <td class="p-4 text-center">
@@ -400,128 +365,123 @@
                             </button>
                         </td>
 
-                        <td class="p-4 text-center">${statusButtons}</td>
+                        <td class="p-4 text-center">
+                            <div class="flex justify-center items-center">${btnPending}${btnTerima}${btnTolak}</div>
+                            ${row.status === 'ditolak' && row.catatan ? `<div class="text-xs text-red-500 mt-1 max-w-[200px] truncate mx-auto" title="${row.catatan}">Ket: ${row.catatan}</div>` : ''}
+                        </td>
                     </tr>
                 `;
             });
             tableBody.innerHTML = html;
         }
 
-        // --- FUNGSI MODAL DETAIL ---
-        window.bukaDetail = function(id) {
-            const row = dummyData.find(d => d.id === id);
-            if(!row) return;
+        // 6. Fungsi Ubah Status (PUT ke Backend)
+        window.ubahStatus = async function(id, newStatus) {
+            if (newStatus === 'ditolak') return; // Tolak ditangani oleh modal
+            if(!confirm(`Yakin ingin mengubah status menjadi ${newStatus}?`)) return;
 
-            document.getElementById('dt-kapal').textContent = row.nama_kapal;
-            document.getElementById('dt-jenis').textContent = row.jenis_kegiatan === 'bongkar' ? 'Bongkar Barang' : 'Muat Barang';
-            document.getElementById('dt-kapasitas').textContent = row.kapasitas_max;
-            
-            let htmlRincian = '';
-            let totalBeratKg = 0;
-            
-            if(row.rincian && row.rincian.length > 0) {
-                row.rincian.forEach(item => {
-                    const subtotal = item.qty * item.berat_per_item;
-                    totalBeratKg += subtotal;
-                    htmlRincian += `
-                        <tr class="border-b border-slate-100">
-                            <td class="p-3 text-slate-800 font-medium">${item.nama}</td>
-                            <td class="p-3 text-center text-slate-600">${item.qty} ${item.satuan}</td>
-                            <td class="p-3 text-right text-slate-600">${item.berat_per_item} Kg</td>
-                            <td class="p-3 text-right font-bold text-slate-800">${subtotal} Kg</td>
-                        </tr>
-                    `;
+            try {
+                const response = await fetch(`${API_URL}/${id}/status`, {
+                    method: 'PUT',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}` 
+                    },
+                    body: JSON.stringify({ status: newStatus, catatan: '' })
                 });
-            } else {
-                htmlRincian = `<tr><td colspan="4" class="text-center p-4 text-slate-500">Tidak ada rincian barang.</td></tr>`;
+                
+                if (response.ok) {
+                    fetchData(); // Refresh tabel
+                } else {
+                    alert('Gagal mengubah status');
+                }
+            } catch (error) {
+                alert('Terjadi kesalahan koneksi');
             }
-            
-            document.getElementById('dt-rows').innerHTML = htmlRincian;
-            
-            // Footer Total
-            const totalTon = totalBeratKg / 1000;
-            document.getElementById('dt-foot').innerHTML = `
-                <tr>
-                    <td colspan="3" class="p-3 text-right font-bold text-slate-700">Total Keseluruhan:</td>
-                    <td class="p-3 text-right font-bold text-blue-700 text-lg">${totalBeratKg} Kg <br><span class="text-sm text-slate-500">(${totalTon} Ton)</span></td>
-                </tr>
-            `;
-
-            // Cek Overload untuk notifikasi di dalam modal
-            if(totalTon > row.kapasitas_max) {
-                document.getElementById('dt-overload').classList.remove('hidden');
-            } else {
-                document.getElementById('dt-overload').classList.add('hidden');
-            }
-
-            modalDetail.showModal();
         }
 
-        // Tampilkan Modal Overload (dari titik merah)
+        // 7. Logika Modal Tolak
+        const modalTolak = document.getElementById('modalTolak');
+        const modalOverload = document.getElementById('modalOverload');
+        const modalDetail = document.getElementById('modalDetail');
+
+        window.bukaModalTolak = function(id) {
+            currentEditId = id;
+            document.getElementById('tolak-id').value = id;
+            document.getElementById('tolak-catatan').value = ''; 
+            modalTolak.showModal();
+        }
+
+        document.getElementById('formTolak').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('tolak-id').value;
+            const catatan = document.getElementById('tolak-catatan').value;
+
+            try {
+                const response = await fetch(`${API_URL}/${id}/status`, {
+                    method: 'PUT',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}` 
+                    },
+                    body: JSON.stringify({ status: 'ditolak', catatan: catatan })
+                });
+
+                if (response.ok) {
+                    modalTolak.close();
+                    fetchData(); // Refresh tabel
+                }
+            } catch (error) {
+                alert('Gagal menolak laporan');
+            }
+        });
+
+        // 8. Logika Modal Overload & Detail (Gunakan Data Asli)
         window.showOverloadAlert = function(namaKapal, kapasitas) {
             document.getElementById('ovl-kapal').textContent = namaKapal;
             document.getElementById('ovl-kapasitas').textContent = kapasitas;
             modalOverload.showModal();
         }
 
-        // Fungsi Ubah Status (Pending / Terima)
-        window.ubahStatus = function(id, newStatus) {
-            const index = dummyData.findIndex(d => d.id === id);
-            if (index !== -1) {
-                dummyData[index].status = newStatus;
-                if (newStatus !== 'ditolak') {
-                    dummyData[index].catatan = '';
-                }
-                filterData();
+        window.bukaDetail = function(id) {
+            const row = dataKegiatan.find(d => d.id === id);
+            if(!row) return;
+
+            // Karena data rincian belum ada di database, kita tampilkan info dasar dulu
+            document.getElementById('dt-kapal').textContent = row.nama_kapal;
+            document.getElementById('dt-jenis').textContent = row.jenis_kegiatan === 'bongkar' ? 'Bongkar Barang' : 'Muat Barang';
+            document.getElementById('dt-kapasitas').textContent = 200; // Default max sementara
+            
+            document.getElementById('dt-rows').innerHTML = `
+                <tr class="border-b border-slate-100">
+                    <td class="p-3 text-slate-800 font-medium">${row.jenis_barang}</td>
+                    <td class="p-3 text-center text-slate-600">-</td>
+                    <td class="p-3 text-right text-slate-600">-</td>
+                    <td class="p-3 text-right font-bold text-slate-800">${row.berat_ton} Ton</td>
+                </tr>
+            `;
+            
+            document.getElementById('dt-foot').innerHTML = `
+                <tr>
+                    <td colspan="3" class="p-3 text-right font-bold text-slate-700">Total Keseluruhan:</td>
+                    <td class="p-3 text-right font-bold text-blue-700 text-lg">${row.berat_ton} Ton</td>
+                </tr>
+            `;
+
+            if(row.berat_ton > 200) {
+                document.getElementById('dt-overload').classList.remove('hidden');
+            } else {
+                document.getElementById('dt-overload').classList.add('hidden');
             }
+            modalDetail.showModal();
         }
 
-        // Buka Modal Tolak
-        window.bukaModalTolak = function(id) {
-            const row = dummyData.find(d => d.id === id);
-            document.getElementById('tolak-id').value = id;
-            document.getElementById('tolak-catatan').value = row.catatan || ''; 
-            modalTolak.showModal();
-        }
+        // Tutup semua modal
+        document.getElementById('btnCloseModal').onclick = () => modalDetail.close();
+        document.getElementById('btnBatalModal').onclick = () => modalDetail.close();
 
-        // Submit Form Tolak
-        document.getElementById('formTolak').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const id = parseInt(document.getElementById('tolak-id').value);
-            const catatan = document.getElementById('tolak-catatan').value;
-
-            const index = dummyData.findIndex(d => d.id === id);
-            if (index !== -1) {
-                dummyData[index].status = 'ditolak';
-                dummyData[index].catatan = catatan;
-                modalTolak.close();
-                filterData();
-            }
-        });
-
-        // Filter Logic
-        document.getElementById('f-q').addEventListener('input', filterData);
-        document.getElementById('f-jenis').addEventListener('change', filterData);
-        document.getElementById('f-status').addEventListener('change', filterData);
-
-        function filterData() {
-            const q = document.getElementById('f-q').value.toLowerCase();
-            const jenis = document.getElementById('f-jenis').value;
-            const status = document.getElementById('f-status').value;
-
-            const filtered = dummyData.filter(row => {
-                const matchQ = row.nama_kapal.toLowerCase().includes(q);
-                const matchJenis = jenis === '' || row.jenis_kegiatan === jenis;
-                const matchStatus = status === '' || row.status === status;
-                return matchQ && matchJenis && matchStatus;
-            });
-
-            renderTable(filtered);
-        }
-
-        // Render awal
-        renderTable(dummyData);
-
+        // 9. Panggil Data Saat Halaman Dimuat
+        fetchData();
     </script>
 </body>
 </html>
