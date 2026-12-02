@@ -1,0 +1,12 @@
+{
+  "name": "frontend-bongkar-muat",
+  "version": "1.0.0",
+  "description": "Frontend aplikasi bongkar muat",
+  "main": "index.html",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./public/css/style.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}

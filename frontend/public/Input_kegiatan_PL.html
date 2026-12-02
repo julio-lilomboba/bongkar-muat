@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Input Kegiatan - Petugas Lapangan</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-100 min-h-screen font-sans pb-24">
+
+    <!-- Topbar Mobile -->
+    <header class="bg-sky-600 text-white p-3 shadow-md sticky top-0 z-40 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <!-- Tombol Kembali ke Dashboard -->
+            <a href="dashboard_PL.html" class="bg-white/20 hover:bg-white/30 p-2 rounded-lg transition" title="Kembali ke Dashboard">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+            </a>
+            
+            <!-- Info User -->
+            <div>
+                <h1 class="text-[10px] font-medium text-sky-100 uppercase tracking-wider">Input Kegiatan</h1>
+                <p class="text-sm font-bold" id="namaUser">Memuat...</p>
+            </div>
+        </div>
+        
+    </header>
+
+    <main class="max-w-md mx-auto p-4 mt-2">
+        
+        <!-- 1. INFO KAPAL -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 mb-4">
+            <h2 class="text-lg font-bold text-slate-800 mb-3 border-b pb-2">Info Kapal</h2>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kapal</label>
+                    <input type="text" id="in-kapal" required placeholder="Contoh: KM. Nusantara" 
+                        class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-sm transition">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Kegiatan</label>
+                        <select id="in-jenis-kegiatan" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-sm bg-white">
+                            <option value="bongkar">Bongkar</option>
+                            <option value="muat">Muat</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Dermaga</label>
+                        <select id="in-dermaga" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-sm bg-white">
+                            <option value="Dermaga 1">Dermaga 1</option>
+                            <option value="Dermaga 2">Dermaga 2</option>
+                            <option value="Dermaga 3">Dermaga 3</option>
+                            <option value="Dermaga 4">Dermaga 4</option>
+                            <option value="Dermaga 5">Dermaga 5</option>
+                            <option value="Dermaga 6">Dermaga 6</option>
+                            <option value="Dermaga 7">Dermaga 7</option>
+                            <option value="Dermaga 8">Dermaga 8</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. DAFTAR BARANG (Hasil Render JS) -->
+        <div class="mb-4">
+            <div class="flex justify-between items-end mb-2 px-1">
+                <h2 class="text-lg font-bold text-slate-800">Rincian Barang</h2>
+                <span class="text-xs font-bold text-sky-600 bg-sky-100 px-2 py-1 rounded" id="jumlahItem">0 Item</span>
+            </div>
+            
+            <div id="listBarangContainer" class="space-y-3">
+                <!-- Empty State Awal -->
+                <div id="emptyState" class="bg-white border-2 border-dashed border-slate-300 rounded-2xl p-8 text-center text-slate-400">
+                    <svg class="w-12 h-12 mx-auto mb-2 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                    <p class="text-sm font-medium">Belum ada barang</p>
+                    <p class="text-xs">Klik tombol di bawah untuk menambah.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tombol Tambah Barang -->
+        <button type="button" onclick="bukaModalBarang()" class="w-full bg-white border-2 border-sky-500 text-sky-600 py-3 rounded-xl font-bold shadow-sm hover:bg-sky-50 active:scale-95 transition flex justify-center items-center mb-6">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            Tambah Data Barang
+        </button>
+
+        <!-- 3. KOTAK TOTAL (Sticky di Bawah) -->
+        <div class="fixed bottom-0 left-0 w-full bg-white border-t border-slate-200 p-4 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] z-40">
+            <div class="max-w-md mx-auto flex items-center justify-between">
+                <div>
+                    <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Total Muatan</p>
+                    <h3 class="text-2xl font-bold text-sky-700" id="grandTotalText">0.00 Ton</h3>
+                </div>
+                <button onclick="submitData()" class="bg-sky-600 hover:bg-sky-700 text-white px-6 py-3 rounded-xl font-bold shadow-md active:scale-95 transition">
+                    Kirim Laporan
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL TAMBAH BARANG -->
+    <dialog id="modalBarang" class="rounded-2xl p-0 w-[90%] max-w-sm backdrop:bg-slate-900/60 fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 shadow-2xl">
+        <form id="formBarang" class="bg-white flex flex-col rounded-2xl overflow-hidden">
+            <div class="p-4 border-b border-slate-200 flex justify-between items-center bg-slate-50">
+                <h2 class="text-base font-bold text-slate-800">Tambah Barang</h2>
+                <button type="button" onclick="tutupModalBarang()" class="text-slate-400 hover:text-red-500 p-1">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <div class="p-4 space-y-4">
+                <!-- Nama Pemilik -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pemilik Barang</label>
+                    <input type="text" id="in-pemilik" required placeholder="Contoh: Pak Ari" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none text-sm">
+                </div>
+
+                <!-- Pilih Barang (Simulasi dari Database Master) -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Barang (Master Data)</label>
+                    <select id="in-barang" required onchange="updateFaktor()" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none text-sm bg-white">
+                        <option value="" disabled selected>-- Pilih Barang --</option>
+                        <!-- Data ini nanti diambil dari API Backend. Saat ini dummy: -->
+                        <option value="Nabati|Dos|0.02">Nabati (Kemasan Dos)</option>
+                        <option value="Beras|Karung|0.05">Beras (Kemasan Karung)</option>
+                        <option value="Apel|Buah|0.01">Apel (Kemasan Buah)</option>
+                        <option value="Semen|Sak|0.05">Semen (Kemasan Sak)</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <!-- Kuantitas -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah (Qty)</label>
+                        <input type="number" id="in-qty" required min="1" placeholder="0" oninput="kalkulasiModal()" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none text-sm">
+                    </div>
+                    <!-- Faktor (Readonly) -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Faktor Berat</label>
+                        <input type="text" id="in-faktor" readonly class="w-full px-3 py-2 border border-slate-200 bg-slate-100 rounded-lg text-slate-600 font-bold outline-none text-sm">
+                    </div>
+                </div>
+
+                <!-- Subtotal Preview -->
+                <div class="bg-sky-50 border border-sky-100 p-3 rounded-lg flex justify-between items-center">
+                    <span class="text-xs font-bold text-sky-800">Subtotal Berat:</span>
+                    <span class="text-lg font-bold text-sky-700" id="in-subtotal">0.00 Ton</span>
+                </div>
+            </div>
+
+            <div class="p-4 border-t border-slate-200 flex justify-end gap-2 bg-slate-50">
+                <button type="button" onclick="tutupModalBarang()" class="px-4 py-2 text-slate-600 bg-white border border-slate-300 rounded-lg text-sm font-bold">Batal</button>
+                <button type="submit" class="px-4 py-2 bg-sky-600 text-white rounded-lg text-sm font-bold shadow-sm active:scale-95">Tambahkan</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Script Keamanan & Logika -->
+    <script>
+        // Cek Login & Role
+        const token = localStorage.getItem('token');
+        const user = JSON.parse(localStorage.getItem('user'));
+
+        if (!token || !user || user.role !== 'petugas_lapangan') {
+            window.location.href = 'index.html';
+        } else {
+            document.getElementById('namaUser').textContent = user.nama_lengkap;
+        }
+
+        // Logout
+        document.getElementById('btnLogout').addEventListener('click', () => {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        });
+
+        // --- LOGIKA STATE & UI ---
+        
+        // Array untuk menyimpan daftar barang yang diinput (State)
+        let listDataBarang = [];
+        const modalBarang = document.getElementById('modalBarang');
+
+        // 1. Fungsi Buka/Tutup Modal
+        function bukaModalBarang() {
+            document.getElementById('formBarang').reset();
+            document.getElementById('in-faktor').value = '';
+            document.getElementById('in-subtotal').textContent = '0.00 Ton';
+            modalBarang.showModal();
+        }
+
+        function tutupModalBarang() {
+            modalBarang.close();
+        }
+
+        // 2. Update Faktor saat Dropdown Barang diganti
+        function updateFaktor() {
+            const select = document.getElementById('in-barang');
+            const value = select.value; // Format: "Nama|Kemasan|Faktor"
+            
+            if (value) {
+                const parts = value.split('|');
+                document.getElementById('in-faktor').value = parts[2] + ' Ton';
+            } else {
+                document.getElementById('in-faktor').value = '';
+            }
+            kalkulasiModal();
+        }
+
+        // 3. Kalkulasi Subtotal di dalam Modal
+        function kalkulasiModal() {
+            const select = document.getElementById('in-barang').value;
+            const qty = parseFloat(document.getElementById('in-qty').value) || 0;
+            
+            if (select) {
+                const faktor = parseFloat(select.split('|')[2]);
+                const subtotal = qty * faktor;
+                document.getElementById('in-subtotal').textContent = `${subtotal.toFixed(2)} Ton`;
+            }
+        }
+
+        // 4. Submit Form Modal (Tambahkan ke List)
+        document.getElementById('formBarang').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const pemilik = document.getElementById('in-pemilik').value;
+            const selectVal = document.getElementById('in-barang').value;
+            const qty = parseFloat(document.getElementById('in-qty').value);
+            
+            const parts = selectVal.split('|');
+            const namaBarang = parts[0];
+            const kemasan = parts[1];
+            const faktor = parseFloat(parts[2]);
+            const subtotal = qty * faktor;
+
+            // Masukkan ke array state
+            listDataBarang.push({
+                id: Date.now(), // ID unik sementara
+                pemilik: pemilik,
+                nama: namaBarang,
+                kemasan: kemasan,
+                faktor: faktor,
+                qty: qty,
+                subtotal: subtotal
+            });
+
+            tutupModalBarang();
+            renderList();
+        });
+
+        // 5. Hapus Barang dari List
+        function hapusBarang(id) {
+            if(confirm('Hapus barang ini dari laporan?')) {
+                listDataBarang = listDataBarang.filter(item => item.id !== id);
+                renderList();
+            }
+        }
+
+        // 6. Render List ke UI & Hitung Grand Total
+        function renderList() {
+            const container = document.getElementById('listBarangContainer');
+            const emptyState = document.getElementById('emptyState');
+            const grandTotalText = document.getElementById('grandTotalText');
+            const jumlahItem = document.getElementById('jumlahItem');
+
+            // Jika kosong
+            if (listDataBarang.length === 0) {
+                emptyState.style.display = 'block';
+                grandTotalText.textContent = '0.00 Ton';
+                jumlahItem.textContent = '0 Item';
+                // Hapus semua kartu barang
+                const cards = container.querySelectorAll('.barang-card');
+                cards.forEach(card => card.remove());
+                return;
+            }
+
+            // Jika ada isinya
+            emptyState.style.display = 'none';
+            let grandTotal = 0;
+            
+            // Hapus kartu lama (kecuali empty state)
+            const cards = container.querySelectorAll('.barang-card');
+            cards.forEach(card => card.remove());
+
+            // Render dari array
+            listDataBarang.forEach(item => {
+                grandTotal += item.subtotal;
+                
+                const cardHTML = `
+                    <div class="barang-card bg-white rounded-xl shadow-sm border border-slate-200 p-4 relative mb-3 animate-fade-in">
+                        <button onclick="hapusBarang(${item.id})" class="absolute top-3 right-3 text-red-400 hover:text-red-600 bg-red-50 p-1.5 rounded-md transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        </button>
+                        
+                        <p class="text-xs text-slate-500 font-bold mb-1">Pemilik: <span class="text-slate-800">${item.pemilik}</span></p>
+                        <h4 class="font-bold text-slate-800 text-lg mb-1">${item.nama}</h4>
+                        
+                        <div class="flex justify-between items-end mt-3">
+                            <div class="text-sm text-slate-600">
+                                ${item.qty} ${item.kemasan} &times; ${item.faktor} Ton
+                            </div>
+                            <div class="font-bold text-sky-600 text-lg">
+                                ${item.subtotal.toFixed(2)} Ton
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', cardHTML);
+            });
+
+            // Update Grand Total & Badge
+            grandTotalText.textContent = `${grandTotal.toFixed(2)} Ton`;
+            jumlahItem.textContent = `${listDataBarang.length} Item`;
+        }
+
+        // 7. Fungsi Kirim Laporan
+        function submitData() {
+            const namaKapal = document.getElementById('in-kapal').value;
+            
+            if(!namaKapal) {
+                return alert('Harap isi Nama Kapal terlebih dahulu!');
+            }
+
+            if(listDataBarang.length === 0) {
+                return alert('Harap tambahkan minimal 1 barang sebelum mengirim laporan!');
+            }
+
+            // Simulasi kirim ke backend
+            const payload = {
+                kapal: namaKapal,
+                kegiatan: document.getElementById('in-jenis-kegiatan').value,
+                dermaga: document.getElementById('in-dermaga').value,
+                barang: listDataBarang
+            };
+
+            console.log("Data yang dikirim ke Backend:", payload);
+            alert(`✅ Laporan berhasil dikirim!\nTotal: ${document.getElementById('grandTotalText').textContent}\n\n(Silakan hubungkan ke API Backend)`);
+            
+            // Reset Form & State
+            listDataBarang = [];
+            renderList();
+            document.getElementById('in-kapal').value = '';
+        }
+
+    </script>
+</body>
+</html>

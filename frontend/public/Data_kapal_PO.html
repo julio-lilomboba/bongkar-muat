@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Kapal - Pelindo</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 min-h-screen font-sans flex overflow-hidden">
+
+    <!-- Sidebar Kiri -->
+    <aside class="w-64 bg-blue-950 text-white flex-col shadow-2xl hidden md:flex z-20">
+        <div class="h-20 flex items-center px-6 border-b border-blue-900 bg-white">
+            <img src="Aset/Pelindo-scaled.png" alt="Logo Pelindo" class="h-12 w-auto object-contain transition-transform duration-300 hover:scale-105">
+        </div>
+        
+        <nav class="flex-1 p-4 space-y-1 mt-4 overflow-y-auto">
+            <!-- Link Dashboard -->
+            <a href="dashboard_PO.html" class="flex items-center space-x-3 py-3 px-4 hover:bg-blue-900 rounded-lg transition-all duration-300 text-blue-200 hover:text-white transform hover:translate-x-1">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                <span>Dashboard</span>
+            </a>
+            
+            <!-- Link Data Kegiatan -->
+            <a href="Verifikasi.html" class="flex items-center space-x-3 py-3 px-4 hover:bg-blue-900 rounded-lg transition-all duration-300 text-blue-200 hover:text-white transform hover:translate-x-1">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                <span>Verifikasi</span>
+            </a>
+            
+            <!-- Menu Aktif (Data Kapal) -->
+            <a href="Data_kapal_PO.html" class="flex items-center space-x-3 py-3 px-4 bg-blue-800 text-white rounded-lg font-medium transition-all duration-300 border-l-4 border-sky-400 cursor-default">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                <span>Data Kapal</span>
+            </a>
+            
+            <!-- Link Data Barang -->
+            <a href="Data_barang_PO.html" class="flex items-center space-x-3 py-3 px-4 hover:bg-blue-900 rounded-lg transition-all duration-300 text-blue-200 hover:text-white transform hover:translate-x-1">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                <span>Data Barang</span>
+            </a>
+
+            <!-- Link Laporan -->
+            <a href="laporan.html" class="flex items-center space-x-3 py-3 px-4 hover:bg-blue-900 rounded-lg transition-all duration-300 text-blue-200 hover:text-white transform hover:translate-x-1">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                <span>Laporan</span>
+            </a>
+
+            <!-- Link Profil -->
+            <a href="profil_po.html" class="flex items-center space-x-3 py-3 px-4 hover:bg-blue-900 rounded-lg transition-all duration-300 text-blue-200 hover:text-white transform hover:translate-x-1">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                <span>Profil</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-blue-900">
+            <button id="btnLogout" class="w-full bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-lg transition-all duration-300 active:scale-95 hover:shadow-lg font-medium flex justify-center items-center group">
+                <svg class="w-5 h-5 mr-2 transform transition-transform duration-300 group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Area Utama -->
+    <main class="flex-1 flex flex-col h-screen">
+        <!-- Topbar -->
+        <header class="bg-white shadow-sm h-20 flex items-center justify-between px-8 z-10 border-b border-slate-200">
+            <h2 class="text-2xl font-bold text-slate-800">Data Kapal</h2>
+            <div class="flex items-center space-x-4 bg-slate-50 px-4 py-2 rounded-full border border-slate-200">
+                <span class="text-sm text-slate-600">Halo, <strong id="namaUser" class="text-blue-700">Memuat...</strong></span>
+                <div class="w-10 h-10 bg-sky-500 rounded-full flex items-center justify-center text-white font-bold shadow-inner" id="inisialUser">-</div>
+            </div>
+        </header>
+
+        <!-- Konten -->
+        <div class="flex-1 overflow-y-auto p-8">
+            
+            <!-- Top Bar Action & Statistik -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                <!-- Kartu Total Kapal -->
+                <div class="bg-white px-6 py-4 rounded-xl shadow-sm border border-slate-200 border-l-4 border-l-blue-500 min-w-[200px] transition-all duration-300 hover:shadow-md hover:-translate-y-1">
+                    <p class="text-slate-500 text-sm font-semibold uppercase tracking-wider mb-1">Total Kapal</p>
+                    <h4 class="text-3xl font-bold text-slate-800" id="totalKapal">0 <span class="text-sm font-normal text-slate-500">Unit</span></h4>
+                </div>
+
+                <!-- Tombol Tambah (Hanya muncul untuk Operasional) -->
+                <button id="btnTambahKapal" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-bold shadow-md transition-all duration-300 active:scale-95 flex items-center group hidden md:flex">
+                    <svg class="w-5 h-5 mr-2 transform transition-transform duration-300 group-hover:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                    Tambah Kapal Baru
+                </button>
+            </div>
+
+            <!-- BARU: Status Keterisian Dermaga -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 mb-6">
+                <h3 class="font-bold text-lg text-slate-800 mb-4 border-b pb-2">Status Keterisian Dermaga</h3>
+                <div id="dermagaGrid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3">
+                    <!-- Kotak dermaga akan di-render oleh JavaScript -->
+                </div>
+            </div>
+
+            <!-- Tabel Data Kapal -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <!-- Header Tabel dengan Pencarian -->
+                <div class="p-6 border-b border-slate-200 bg-slate-50 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <h3 class="font-bold text-lg text-slate-800">Daftar Kapal Terdaftar</h3>
+                    
+                    <!-- Input Pencarian -->
+                    <div class="relative w-full md:w-72">
+                        <input type="text" id="searchKapal" placeholder="Cari nama kapal..." 
+                            class="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition text-sm">
+                        <svg class="w-5 h-5 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-white text-slate-500 text-sm border-b border-slate-200">
+                                <th class="p-4 font-semibold">No</th>
+                                <th class="p-4 font-semibold">Nama Kapal</th>
+                                <th class="p-4 font-semibold">Destinasi</th>
+                                <th class="p-4 font-semibold">Kapasitas</th>
+                                <th class="p-4 font-semibold">Dermaga</th>
+                                <th class="p-4 font-semibold text-center" id="th-aksi">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rows">
+                            <!-- Data akan di-render di sini oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Empty State -->
+                <div id="emptyState" class="p-12 text-center flex flex-col items-center justify-center text-slate-400 hidden">
+                    <svg class="w-16 h-16 mb-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                    <p class="text-lg font-medium text-slate-500" id="emptyTitle">Belum ada data kapal</p>
+                    <p class="text-sm mt-1" id="emptyDesc">Silakan tambahkan data kapal baru.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Tambah/Edit Kapal -->
+    <dialog id="modalKapal" class="rounded-xl p-0 w-full max-w-md backdrop:bg-slate-900/50 fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 shadow-2xl">
+        <form id="formKapal" class="bg-white flex flex-col">
+            <div class="p-5 border-b border-slate-200 flex justify-between items-center bg-slate-50 rounded-t-xl">
+                <h2 class="text-lg font-bold text-slate-800" id="modalTitle">Tambah Kapal Baru</h2>
+                <button type="button" id="btnCloseModal" class="text-slate-400 hover:text-red-500 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            
+            <div class="p-5 space-y-4">
+                <input type="hidden" id="k-id">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Nama Kapal</label>
+                    <input type="text" id="k-nama" required placeholder="Contoh: KM. Nusantara" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Destinasi (Asal - Tujuan)</label>
+                    <input type="text" id="k-destinasi" required placeholder="Contoh: Manado - Talaud" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Kapasitas Muatan</label>
+                    <input type="text" id="k-kapasitas" required placeholder="Contoh: 1500 Ton" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Dermaga</label>
+                    <select id="k-dermaga" required class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
+                        <option value="Dermaga 1">Dermaga 1</option>
+                        <option value="Dermaga 2">Dermaga 2</option>
+                        <option value="Dermaga 3">Dermaga 3</option>
+                        <option value="Dermaga 4">Dermaga 4</option>
+                        <option value="Dermaga 5">Dermaga 5</option>
+                        <option value="Dermaga 6">Dermaga 6</option>
+                        <option value="Dermaga 7">Dermaga 7</option>
+                        <option value="Dermaga 8">Dermaga 8</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="p-5 border-t border-slate-200 flex justify-end gap-3 bg-slate-50 rounded-b-xl">
+                <button type="button" id="btnBatal" class="px-4 py-2 text-slate-600 bg-white border border-slate-300 rounded-lg hover:bg-slate-100 transition font-medium">Batal</button>
+                <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium shadow-sm active:scale-95">Simpan</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Script Keamanan & Logika -->
+    <script>
+        // Cek Login & Role
+        const token = localStorage.getItem('token');
+        const user = JSON.parse(localStorage.getItem('user'));
+
+        if (!token || !user) {
+            window.location.href = 'index.html';
+        } else {
+            document.getElementById('namaUser').textContent = user.nama_lengkap;
+            document.getElementById('inisialUser').textContent = user.nama_lengkap.charAt(0).toUpperCase();
+            
+            // Jika yang login adalah Petugas Lapangan, sembunyikan kolom Aksi dan Tombol Tambah
+            if (user.role === 'petugas_lapangan') {
+                document.getElementById('th-aksi').style.display = 'none';
+                document.getElementById('btnTambahKapal').style.display = 'none';
+            }
+        }
+
+        // Logout
+        document.getElementById('btnLogout').addEventListener('click', () => {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        });
+
+        // --- LOGIKA DATA KAPAL ---
+        
+        // Dummy Data
+        let dataKapal = [
+            { id: 1, nama: 'KM. Nusantara', destinasi: 'Manado - Talaud', kapasitas: '1500 Ton', dermaga: 'Dermaga 1' },
+            { id: 2, nama: 'KM. Bahari', destinasi: 'Bitung - Makassar', kapasitas: '3000 Ton', dermaga: 'Dermaga 3' },
+            { id: 3, nama: 'KM. Samudra', destinasi: 'Manado - Jakarta', kapasitas: '5000 Ton', dermaga: 'Dermaga 5' },
+            { id: 4, nama: 'KM. Cakrawala', destinasi: 'Manado - Sitaro', kapasitas: '1000 Ton', dermaga: 'Dermaga 1' }
+        ];
+
+        const tableBody = document.getElementById('rows');
+        const emptyState = document.getElementById('emptyState');
+        const totalKapal = document.getElementById('totalKapal');
+        const modalKapal = document.getElementById('modalKapal');
+        const formKapal = document.getElementById('formKapal');
+        const searchInput = document.getElementById('searchKapal');
+        const dermagaGrid = document.getElementById('dermagaGrid');
+
+        // Fungsi Render Status Dermaga
+        function renderDermaga() {
+            let html = '';
+            // Looping dari Dermaga 1 sampai 8
+            for (let i = 1; i <= 8; i++) {
+                const namaDermaga = `Dermaga ${i}`;
+                // Hitung berapa kapal yang ada di dermaga ini
+                const jumlahKapal = dataKapal.filter(k => k.dermaga === namaDermaga).length;
+                
+                // Cek apakah ada kapal atau kosong
+                const isTerisi = jumlahKapal > 0;
+                
+                // Styling beda untuk yang terisi dan kosong
+                const bgClass = isTerisi ? 'bg-blue-50 border-blue-200' : 'bg-slate-50 border-slate-200';
+                const textClass = isTerisi ? 'text-blue-700' : 'text-slate-400';
+                const dotClass = isTerisi ? 'bg-blue-500 animate-pulse' : 'bg-slate-300';
+
+                html += `
+                    <div class="border rounded-lg p-3 flex flex-col items-center justify-center transition-all duration-300 hover:shadow-md cursor-default ${bgClass}">
+                        <div class="flex items-center space-x-1.5 mb-1">
+                            <span class="w-2 h-2 rounded-full ${dotClass}"></span>
+                            <span class="text-xs font-bold ${textClass}">${namaDermaga}</span>
+                        </div>
+                        <div class="flex items-baseline space-x-1">
+                            <span class="text-2xl font-bold ${textClass}">${jumlahKapal}</span>
+                            <span class="text-[10px] text-slate-500">Kapal</span>
+                        </div>
+                    </div>
+                `;
+            }
+            dermagaGrid.innerHTML = html;
+        }
+
+        // Fungsi Render Tabel (Menerima data yang sudah difilter)
+        function renderTable(data) {
+            // Update Total Kapal berdasarkan data yang ditampilkan
+            totalKapal.innerHTML = `${data.length} <span class="text-sm font-normal text-slate-500">Unit</span>`;
+            
+            if (data.length === 0) {
+                tableBody.innerHTML = '';
+                emptyState.style.display = 'flex';
+                
+                // Ubah teks empty state jika sedang mencari
+                if (searchInput.value.trim() !== '') {
+                    document.getElementById('emptyTitle').textContent = 'Kapal tidak ditemukan';
+                    document.getElementById('emptyDesc').textContent = 'Coba gunakan kata kunci pencarian lain.';
+                } else {
+                    document.getElementById('emptyTitle').textContent = 'Belum ada data kapal';
+                    document.getElementById('emptyDesc').textContent = 'Silakan tambahkan data kapal baru.';
+                }
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            let html = '';
+            data.forEach((row, index) => {
+                const isLapangan = user.role === 'petugas_lapangan';
+                html += `
+                    <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors duration-200">
+                        <td class="p-4 text-sm text-slate-500">${index + 1}</td>
+                        <td class="p-4 font-medium text-slate-800">${row.nama}</td>
+                        <td class="p-4 text-sm text-slate-600">${row.destinasi}</td>
+                        <td class="p-4 text-sm text-slate-600">${row.kapasitas}</td>
+                        <td class="p-4 text-sm text-slate-600 font-semibold text-blue-600">${row.dermaga}</td>
+                        ${!isLapangan ? `
+                        <td class="p-4 text-center space-x-2">
+                            <button onclick="bukaModalEdit(${row.id})" class="text-blue-600 hover:text-blue-800 text-sm font-semibold transition">Ubah</button>
+                            <button onclick="hapusKapal(${row.id})" class="text-red-500 hover:text-red-700 text-sm font-semibold transition">Hapus</button>
+                        </td>` : ''}
+                    </tr>
+                `;
+            });
+            tableBody.innerHTML = html;
+        }
+
+        // Fungsi Filter Pencarian
+        function filterData() {
+            const query = searchInput.value.toLowerCase();
+            const filteredData = dataKapal.filter(kapal => 
+                kapal.nama.toLowerCase().includes(query)
+            );
+            renderTable(filteredData);
+            
+            // Render Dermaga selalu menggunakan dataKapal utuh (tidak terfilter)
+            renderDermaga(); 
+        }
+
+        // Event Listener untuk Input Pencarian (Realtime)
+        searchInput.addEventListener('input', filterData);
+
+        // Buka Modal Tambah
+        document.getElementById('btnTambahKapal').onclick = () => {
+            formKapal.reset();
+            document.getElementById('k-id').value = '';
+            document.getElementById('modalTitle').textContent = 'Tambah Kapal Baru';
+            modalKapal.showModal();
+        }
+
+        // Buka Modal Edit
+        window.bukaModalEdit = function(id) {
+            const row = dataKapal.find(d => d.id === id);
+            if(!row) return;
+
+            document.getElementById('k-id').value = row.id;
+            document.getElementById('k-nama').value = row.nama;
+            document.getElementById('k-destinasi').value = row.destinasi;
+            document.getElementById('k-kapasitas').value = row.kapasitas;
+            document.getElementById('k-dermaga').value = row.dermaga;
+            
+            document.getElementById('modalTitle').textContent = 'Ubah Data Kapal';
+            modalKapal.showModal();
+        }
+
+        // Hapus Data
+        window.hapusKapal = function(id) {
+            if(confirm('Apakah Anda yakin ingin menghapus kapal ini?')) {
+                dataKapal = dataKapal.filter(d => d.id !== id);
+                filterData(); // Panggil filterData agar status dermaga & tabel terupdate
+                alert('Data kapal berhasil dihapus (Simulasi).');
+            }
+        }
+
+        // Tutup Modal
+        document.getElementById('btnCloseModal').onclick = () => modalKapal.close();
+        document.getElementById('btnBatal').onclick = () => modalKapal.close();
+
+        // Submit Form (Tambah / Edit)
+        formKapal.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('k-id').value;
+            const nama = document.getElementById('k-nama').value;
+            const destinasi = document.getElementById('k-destinasi').value;
+            const kapasitas = document.getElementById('k-kapasitas').value;
+            const dermaga = document.getElementById('k-dermaga').value;
+
+            if (id) {
+                // Mode Edit
+                const index = dataKapal.findIndex(d => d.id == id);
+                if (index !== -1) {
+                    dataKapal[index] = { id: parseInt(id), nama, destinasi, kapasitas, dermaga };
+                }
+            } else {
+                // Mode Tambah
+                const newId = dataKapal.length > 0 ? Math.max(...dataKapal.map(d => d.id)) + 1 : 1;
+                dataKapal.push({ id: newId, nama, destinasi, kapasitas, dermaga });
+            }
+
+            // Kosongkan pencarian agar data baru langsung terlihat
+            searchInput.value = ''; 
+            
+            filterData();
+            modalKapal.close();
+            alert('Data berhasil disimpan (Simulasi).');
+        });
+
+        // Render pertama kali
+        filterData();
+
+    </script>
+</body>
+</html>
