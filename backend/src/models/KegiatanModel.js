@@ -34,6 +34,16 @@ class KegiatanModel {
         const result = await db.query(query, [status, catatan, id]);
         return result.rows[0];
     }
+        // Tambahkan method ini di dalam class KegiatanModel
+    static async getByPetugasId(petugas_id) {
+        const query = `
+            SELECT * FROM kegiatan 
+            WHERE petugas_id = $1 
+            ORDER BY created_at DESC
+        `;
+        const result = await db.query(query, [petugas_id]);
+        return result.rows;
+    }
 }
 
 module.exports = KegiatanModel;

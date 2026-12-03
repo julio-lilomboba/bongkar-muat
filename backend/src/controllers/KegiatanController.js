@@ -38,6 +38,16 @@ class KegiatanController {
             res.status(500).json({ message: 'Gagal memverifikasi laporan' });
         }
     }
+        // Tambahkan method ini di dalam class KegiatanController
+    async getMyHistory(req, res) {
+        try {
+            const data = await KegiatanModel.getByPetugasId(req.user.id);
+            res.json(data);
+        } catch (error) {
+            console.error(error);
+            res.status(500).json({ message: 'Gagal mengambil riwayat pengiriman' });
+        }
+    }
 }
 
 module.exports = new KegiatanController();

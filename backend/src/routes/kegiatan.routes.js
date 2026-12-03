@@ -12,4 +12,7 @@ router.get('/', verifyToken, (req, res) => kegiatanController.getAll(req, res));
 // Rute untuk Operasional (Verifikasi Terima/Tolak)
 router.put('/:id/status', verifyToken, authorizeRole(['petugas_operasional']), (req, res) => kegiatanController.verifikasi(req, res));
 
+// Tambahkan route ini (letakkan di atas route '/:id/status' agar tidak bentrok)
+router.get('/my-history', verifyToken, authorizeRole(['petugas_lapangan']), (req, res) => kegiatanController.getMyHistory(req, res));
+
 module.exports = router;
