@@ -15,4 +15,10 @@ router.put('/:id/status', verifyToken, authorizeRole(['petugas_operasional']), (
 // Tambahkan route ini (letakkan di atas route '/:id/status' agar tidak bentrok)
 router.get('/my-history', verifyToken, authorizeRole(['petugas_lapangan']), (req, res) => kegiatanController.getMyHistory(req, res));
 
+router.post('/bulk', verifyToken, authorizeRole(['petugas_lapangan']), (req, res) => kegiatanController.createBulk(req, res));
+
+router.put('/:id', verifyToken, authorizeRole(['petugas_lapangan']), (req, res) => kegiatanController.updateRevisi(req, res));
+
+router.put('/:id/status', verifyToken, authorizeRole(['petugas_operasional']), (req, res) => kegiatanController.verifikasi(req, res));
+
 module.exports = router;

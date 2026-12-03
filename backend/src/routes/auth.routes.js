@@ -1,8 +1,10 @@
 const express = require('express');
 const router = express.Router();
-const authController = require('../controllers/AuthController');
+const AuthController = require('../controllers/AuthController');
+const { verifyToken } = require('../middleware/auth');
 
-// Gunakan arrow function agar 'this' di dalam class tidak error
-router.post('/login', (req, res) => authController.login(req, res));
+router.post('/login', AuthController.login);
+router.put('/profil', verifyToken, AuthController.updateProfil);
+router.put('/password', verifyToken, AuthController.updatePassword);
 
 module.exports = router;

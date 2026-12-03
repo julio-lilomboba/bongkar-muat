@@ -6,100 +6,100 @@
     <title>Input Kegiatan - Petugas Lapangan</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="bg-slate-100 min-h-screen font-sans pb-24">
+<body class="bg-slate-100 min-h-screen font-sans pb-28">
 
     <!-- Topbar Mobile -->
-    <header class="bg-sky-600 text-white p-3 shadow-md sticky top-0 z-40 flex justify-between items-center">
+    <header class="bg-sky-600 text-white p-3.5 shadow-md sticky top-0 z-40 flex justify-between items-center">
         <div class="flex items-center space-x-3">
-            <a href="dashboard_PL.html" class="bg-white/20 hover:bg-white/30 p-2 rounded-lg transition" title="Kembali ke Dashboard">
+            <a href="dashboard_PL.html" class="bg-white/20 hover:bg-white/30 p-2.5 rounded-lg transition" title="Kembali ke Dashboard">
                 <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
                 </svg>
             </a>
             <div>
-                <h1 class="text-[10px] font-medium text-sky-100 uppercase tracking-wider">Input Kegiatan</h1>
-                <p class="text-sm font-bold" id="namaUser">Memuat...</p>
+                <h1 class="text-xs font-medium text-sky-100 uppercase tracking-wider">Input Kegiatan</h1>
+                <p class="text-base font-bold" id="namaUser">Memuat...</p>
             </div>
         </div>
         
-        <a href="riwayat_PL.html" class="bg-white/20 hover:bg-white/30 px-3 py-2 rounded-lg transition flex items-center space-x-1.5" title="Riwayat Pengiriman">
+        <a href="riwayat_PL.html" class="bg-white/20 hover:bg-white/30 px-3.5 py-2 rounded-lg transition flex items-center space-x-1.5" title="Riwayat Pengiriman">
             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
             </svg>
-            <span class="text-xs font-bold">Riwayat</span>
+            <span class="text-sm font-bold">Riwayat</span>
         </a>
     </header>
 
     <main class="max-w-md mx-auto p-4 mt-2">
         
         <!-- 1. FORM INFO KAPAL -->
-        <div id="infoKapalSection" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 mb-4 transition-all duration-300">
+        <div id="infoKapalSection" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 mb-5 transition-all duration-300">
             <h2 class="text-lg font-bold text-slate-800 mb-3 border-b pb-2">Info Kapal</h2>
             
-            <div class="space-y-3" id="formInfoKapal">
+            <div class="space-y-3.5" id="formInfoKapal">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Kapal</label>
-                    <select id="in-kapal" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-sm bg-white transition">
+                    <label class="block text-sm font-bold text-slate-700 mb-1">Pilih Kapal</label>
+                    <select id="in-kapal" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-base bg-white transition">
                         <option value="" disabled selected>-- Memuat Data Kapal... --</option>
                     </select>
                 </div>
                 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Pelabuhan Asal</label>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">Pelabuhan Asal</label>
                         <input type="text" id="in-asal" required placeholder="Contoh: Manado" pattern="^[a-zA-Z\s]+$" title="Hanya boleh berisi huruf"
-                            class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-sm transition">
+                            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-base transition">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Pelabuhan Tujuan</label>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">Pelabuhan Tujuan</label>
                         <input type="text" id="in-tujuan" required placeholder="Contoh: Bitung" pattern="^[a-zA-Z\s]+$" title="Hanya boleh berisi huruf"
-                            class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-sm transition">
+                            class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-base transition">
                     </div>
                 </div>
                 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal (Hari Ini)</label>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">Tanggal (Hari Ini)</label>
                         <input type="text" id="in-tanggal" readonly 
-                            class="w-full px-3 py-2.5 border border-slate-200 bg-slate-100 rounded-xl text-slate-500 text-sm cursor-not-allowed outline-none">
+                            class="w-full px-3.5 py-2.5 border border-slate-200 bg-slate-100 rounded-xl text-slate-600 text-base cursor-not-allowed outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Dermaga</label>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">Dermaga</label>
                         <input type="text" id="in-dermaga" readonly placeholder="Otomatis" 
-                            class="w-full px-3 py-2.5 border border-slate-200 bg-slate-100 rounded-xl text-slate-500 text-sm cursor-not-allowed outline-none">
+                            class="w-full px-3.5 py-2.5 border border-slate-200 bg-slate-100 rounded-xl text-slate-600 text-base cursor-not-allowed outline-none">
                     </div>
                 </div>
                 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Kegiatan</label>
-                    <select id="in-jenis-kegiatan" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-sm bg-white">
+                    <label class="block text-sm font-bold text-slate-700 mb-1">Kegiatan</label>
+                    <select id="in-jenis-kegiatan" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-base bg-white">
                         <option value="bongkar">Bongkar</option>
                         <option value="muat">Muat</option>
                     </select>
                 </div>
 
-                <button type="button" onclick="simpanInfoKapal()" id="btnSimpanInfo" class="w-full mt-2 bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-xl font-bold shadow-md active:scale-95 transition-all">
+                <button type="button" onclick="simpanInfoKapal()" id="btnSimpanInfo" class="w-full mt-2 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl text-base font-bold shadow-md active:scale-95 transition-all">
                     Simpan Info Kapal
                 </button>
             </div>
         </div>
 
         <!-- 2. DAFTAR BARANG (GROUPED CARDS) -->
-        <div class="mb-4">
-            <div class="flex justify-between items-end mb-2 px-1">
+        <div class="mb-5">
+            <div class="flex justify-between items-center mb-3 px-1">
                 <h2 class="text-lg font-bold text-slate-800">Rincian Barang</h2>
-                <span class="text-xs font-bold text-sky-600 bg-sky-100 px-2 py-1 rounded" id="jumlahItem">0 Item</span>
+                <span class="text-sm font-bold text-sky-600 bg-sky-100 px-3 py-1 rounded-lg" id="jumlahItem">0 Item</span>
             </div>
             
             <!-- Info Kapal Tersimpan -->
-            <div id="savedInfoKapal" class="hidden bg-green-50 border border-green-200 rounded-xl p-4 mb-3 relative">
+            <div id="savedInfoKapal" class="hidden bg-green-50 border border-green-200 rounded-xl p-4 mb-4 relative">
                 <div class="flex items-start">
-                    <div class="bg-green-500 rounded-full p-1 mt-0.5 mr-3 flex-shrink-0">
-                        <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                    <div class="bg-green-500 rounded-full p-1.5 mt-0.5 mr-3 flex-shrink-0">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
                     </div>
                     <div class="w-full">
-                        <h3 class="text-sm font-bold text-green-800">Info Kapal Tersimpan</h3>
-                        <div class="grid grid-cols-2 gap-x-2 gap-y-1 text-xs text-green-700 mt-2">
+                        <h3 class="text-base font-bold text-green-800">Info Kapal Tersimpan</h3>
+                        <div class="grid grid-cols-2 gap-x-2 gap-y-1.5 text-sm text-green-700 mt-2">
                             <div><span class="font-semibold">Kapal:</span> <span id="txt-kapal"></span></div>
                             <div><span class="font-semibold">Dermaga:</span> <span id="txt-dermaga"></span></div>
                             <div><span class="font-semibold">Asal:</span> <span id="txt-asal"></span></div>
@@ -112,22 +112,22 @@
             </div>
 
             <!-- Container Grup Pemilik -->
-            <div id="groupedContainer" class="space-y-3">
+            <div id="groupedContainer" class="space-y-4">
                 <!-- Di-render oleh JS -->
             </div>
 
             <!-- Empty State Awal -->
             <div id="emptyState" class="bg-white border-2 border-dashed border-slate-300 rounded-2xl p-8 text-center text-slate-400">
                 <svg class="w-12 h-12 mx-auto mb-2 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
-                <p class="text-sm font-medium">Belum ada barang</p>
-                <p class="text-xs">Isi Info Kapal terlebih dahulu.</p>
+                <p class="text-base font-medium">Belum ada barang</p>
+                <p class="text-sm mt-1">Isi Info Kapal terlebih dahulu.</p>
             </div>
         </div>
 
-        <!-- Tombol Tambah Barang -->
-        <button type="button" id="btnTambahBarang" onclick="bukaModalBarang()" disabled class="w-full bg-slate-300 text-slate-500 border-2 border-slate-300 py-3 rounded-xl font-bold shadow-sm transition flex justify-center items-center mb-6 cursor-not-allowed">
+        <!-- Tombol Tambah Barang Utama -->
+        <button type="button" id="btnTambahBarang" onclick="bukaModalBarang()" disabled class="w-full bg-slate-300 text-slate-500 border-2 border-slate-300 py-3.5 rounded-xl text-base font-bold shadow-sm transition flex justify-center items-center mb-6 cursor-not-allowed">
             <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-            Tambah Data Barang
+            Tambah Pemilik / Barang Baru
         </button>
 
         <!-- 3. KOTAK TOTAL (Sticky di Bawah) -->
@@ -137,33 +137,33 @@
                     <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Total Muatan</p>
                     <h3 class="text-2xl font-bold text-sky-700" id="grandTotalText">0.00 Ton</h3>
                 </div>
-                <button id="btnKirim" onclick="submitData()" disabled class="bg-slate-300 text-slate-500 px-6 py-3 rounded-xl font-bold shadow-md cursor-not-allowed transition">
+                <button id="btnKirim" onclick="submitData()" disabled class="bg-slate-300 text-slate-500 px-6 py-3.5 rounded-xl text-base font-bold shadow-md cursor-not-allowed transition">
                     Kirim Laporan
                 </button>
             </div>
         </div>
     </main>
 
-    <!-- MODAL TAMBAH BARANG -->
-    <dialog id="modalBarang" class="rounded-2xl p-0 w-[90%] max-w-sm backdrop:bg-slate-900/60 fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 shadow-2xl">
+    <!-- MODAL TAMBAH / EDIT BARANG -->
+    <dialog id="modalBarang" class="rounded-2xl p-0 w-[92%] max-w-sm backdrop:bg-slate-900/60 fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 shadow-2xl">
         <form id="formBarang" class="bg-white flex flex-col rounded-2xl overflow-hidden">
             <div class="p-4 border-b border-slate-200 flex justify-between items-center bg-slate-50">
-                <h2 class="text-base font-bold text-slate-800">Tambah Barang</h2>
+                <h2 id="modalBarangTitle" class="text-lg font-bold text-slate-800">Tambah Barang</h2>
                 <button type="button" onclick="tutupModalBarang()" class="text-slate-400 hover:text-red-500 p-1">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
             
-            <div class="p-4 space-y-3">
+            <div class="p-4 space-y-3.5">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pemilik Barang</label>
-                    <input type="text" id="in-pemilik" required placeholder="Contoh: Pak Ari" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none text-sm">
-                    <p class="text-[10px] text-slate-500 mt-1">*Jika nama ini sudah ada di daftar, barang akan otomatis digabungkan ke nama tersebut.</p>
+                    <label class="block text-sm font-bold text-slate-700 mb-1">Nama Pemilik Barang</label>
+                    <input type="text" id="in-pemilik" required placeholder="Contoh: Pak Ari" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none text-base">
+                    <p class="text-xs text-slate-500 mt-1">*Jika nama ini sudah ada di daftar, barang otomatis digabungkan ke pemilik tersebut.</p>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Barang</label>
-                    <select id="in-barang" required onchange="updateFaktor()" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none text-sm bg-white">
+                    <label class="block text-sm font-bold text-slate-700 mb-1">Jenis Barang</label>
+                    <select id="in-barang" required onchange="updateFaktor()" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none text-base bg-white">
                         <option value="" disabled selected>-- Pilih Barang --</option>
                         <option value="Air mineral (Aqua)|Dos|0.05">Air mineral (Aqua)</option>
                         <option value="Produk Nabati|Dos|0.02">Produk Nabati</option>
@@ -174,39 +174,44 @@
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Kemasan</label>
-                        <input type="number" id="in-qty" required min="1" placeholder="0" oninput="kalkulasiModal()" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none text-sm">
+                        <label class="block text-sm font-bold text-slate-700 mb-1">Jumlah Kemasan</label>
+                        <input type="number" id="in-qty" required min="1" placeholder="0" oninput="kalkulasiModal()" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none text-base">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Satuan & Ton/M3</label>
-                        <input type="text" id="in-faktor" readonly class="w-full px-3 py-2 border border-slate-200 bg-slate-100 rounded-lg text-slate-600 font-bold outline-none text-sm">
+                        <label class="block text-sm font-bold text-slate-700 mb-1">Satuan & Ton/M3</label>
+                        <input type="text" id="in-faktor" readonly class="w-full px-3.5 py-2.5 border border-slate-200 bg-slate-100 rounded-lg text-slate-600 font-bold outline-none text-sm">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan (Kondisi)</label>
-                    <select id="in-ket" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none text-sm bg-white">
+                    <label class="block text-sm font-bold text-slate-700 mb-1">Keterangan (Kondisi)</label>
+                    <select id="in-ket" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none text-base bg-white">
                         <option value="Baik">Baik</option>
                         <option value="Rusak Ringan">Rusak Ringan</option>
                         <option value="Rusak Berat">Rusak Berat</option>
                     </select>
                 </div>
 
-                <div class="bg-sky-50 border border-sky-100 p-3 rounded-lg flex justify-between items-center mt-2">
-                    <span class="text-xs font-bold text-sky-800">Subtotal Berat:</span>
+                <div class="bg-sky-50 border border-sky-100 p-3.5 rounded-lg flex justify-between items-center mt-2">
+                    <span class="text-sm font-bold text-sky-800">Subtotal Berat:</span>
                     <span class="text-lg font-bold text-sky-700" id="in-subtotal">0.00 Ton</span>
                 </div>
             </div>
 
             <div class="p-4 border-t border-slate-200 flex justify-end gap-2 bg-slate-50">
-                <button type="button" onclick="tutupModalBarang()" class="px-4 py-2 text-slate-600 bg-white border border-slate-300 rounded-lg text-sm font-bold">Batal</button>
-                <button type="submit" class="px-4 py-2 bg-sky-600 text-white rounded-lg text-sm font-bold shadow-sm active:scale-95">Tambahkan</button>
+                <button type="button" onclick="tutupModalBarang()" class="px-4 py-2.5 text-slate-600 bg-white border border-slate-300 rounded-lg text-sm font-bold">Batal</button>
+                <button type="submit" id="btnSubmitModal" class="px-5 py-2.5 bg-sky-600 text-white rounded-lg text-sm font-bold shadow-sm active:scale-95">Tambahkan</button>
             </div>
         </form>
     </dialog>
 
     <!-- Script Logika -->
     <script>
+        const host = window.location.hostname || 'localhost';
+        const API_BASE_URL = window.location.port === '3000'
+            ? '/api'
+            : `http://${host}:3000/api`;
+
         const token = localStorage.getItem('token');
         const user = JSON.parse(localStorage.getItem('user'));
 
@@ -214,6 +219,15 @@
             window.location.href = 'index.html';
         } else {
             document.getElementById('namaUser').textContent = user.nama_lengkap;
+        }
+
+        function escapeHtml(text) {
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
         }
 
         const today = new Date();
@@ -224,7 +238,7 @@
 
         async function loadDataKapal() {
             try {
-                const response = await fetch('http://localhost:3000/api/kapal', {
+                const response = await fetch(`${API_BASE_URL}/kapal`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
                 const dataKapal = await response.json();
@@ -255,8 +269,8 @@
 
         function simpanInfoKapal() {
             const kapal = document.getElementById('in-kapal').value;
-            const asal = document.getElementById('in-asal').value;
-            const tujuan = document.getElementById('in-tujuan').value;
+            const asal = document.getElementById('in-asal').value.trim();
+            const tujuan = document.getElementById('in-tujuan').value.trim();
             const dermaga = document.getElementById('in-dermaga').value;
             const kegiatan = document.getElementById('in-jenis-kegiatan').value;
             const tanggal = document.getElementById('in-tanggal').value;
@@ -290,20 +304,61 @@
             btnTambah.classList.add('bg-white', 'border-sky-500', 'text-sky-600', 'hover:bg-sky-50', 'active:scale-95');
         }
 
-        // --- LOGIKA GROUPED DATA ---
-        // Menggunakan Object dengan Key = Nama Pemilik (agar otomatis digabung)
+        // --- LOGIKA GROUPED DATA (TAMBAH, EDIT, HAPUS) ---
         let groupedDataBarang = {}; 
+        let editingItemState = null; // Menyimpan { pemilikAsal, id } saat mode edit
         const modalBarang = document.getElementById('modalBarang');
 
+        // Buka modal baru (kosong)
         function bukaModalBarang() {
             if (!infoKapalTersimpan) return alert('Simpan Info Kapal terlebih dahulu!');
+            editingItemState = null;
+            document.getElementById('modalBarangTitle').textContent = 'Tambah Barang';
+            document.getElementById('btnSubmitModal').textContent = 'Tambahkan';
             document.getElementById('formBarang').reset();
             document.getElementById('in-faktor').value = '';
             document.getElementById('in-subtotal').textContent = '0.00 Ton';
             modalBarang.showModal();
         }
 
+        // Buka modal tambah barang khusus pemilik tertentu (dari tombol + Tambah di samping jumlah barang)
+        function bukaModalTambahUntukPemilik(pemilik) {
+            if (!infoKapalTersimpan) return alert('Simpan Info Kapal terlebih dahulu!');
+            editingItemState = null;
+            document.getElementById('modalBarangTitle').textContent = 'Tambah Barang';
+            document.getElementById('btnSubmitModal').textContent = 'Tambahkan';
+            document.getElementById('formBarang').reset();
+            document.getElementById('in-pemilik').value = pemilik;
+            document.getElementById('in-faktor').value = '';
+            document.getElementById('in-subtotal').textContent = '0.00 Ton';
+            modalBarang.showModal();
+            document.getElementById('in-barang').focus();
+        }
+
+        // Buka modal edit barang yang sudah diisi
+        function bukaModalEdit(pemilik, id) {
+            const items = groupedDataBarang[pemilik];
+            if (!items) return;
+
+            const item = items.find(i => i.id === id);
+            if (!item) return;
+
+            editingItemState = { pemilikAsal: pemilik, id: id };
+            document.getElementById('modalBarangTitle').textContent = 'Edit Barang';
+            document.getElementById('btnSubmitModal').textContent = 'Simpan Perubahan';
+
+            document.getElementById('in-pemilik').value = pemilik;
+            document.getElementById('in-barang').value = `${item.nama}|${item.kemasan}|${item.faktor}`;
+            updateFaktor();
+            document.getElementById('in-qty').value = item.qty;
+            document.getElementById('in-ket').value = item.ket;
+            kalkulasiModal();
+
+            modalBarang.showModal();
+        }
+
         function tutupModalBarang() {
+            editingItemState = null;
             modalBarang.close();
         }
 
@@ -331,7 +386,6 @@
         document.getElementById('formBarang').addEventListener('submit', (e) => {
             e.preventDefault();
             const pemilikRaw = document.getElementById('in-pemilik').value;
-            // Normalisasi nama (Hapus spasi depan/belakang, Title Case) agar Pak Ari dan pak ari dianggap sama
             const pemilik = pemilikRaw.trim().replace(/\w\S*/g, (w) => (w.replace(/^\w/, (c) => c.toUpperCase())));
 
             const selectVal = document.getElementById('in-barang').value;
@@ -343,8 +397,8 @@
             const kemasan = parts[1];
             const faktor = parseFloat(parts[2]);
 
-            const newItem = {
-                id: Date.now(),
+            const itemData = {
+                id: editingItemState ? editingItemState.id : Date.now(),
                 nama: namaBarang,
                 kemasan: kemasan,
                 faktor: faktor,
@@ -353,24 +407,50 @@
                 ket: ket
             };
 
-            // Cek apakah pemilik sudah ada di object
-            if (!groupedDataBarang[pemilik]) {
-                groupedDataBarang[pemilik] = []; // Buat array baru jika belum ada
+            if (editingItemState) {
+                // Hapus data lama dari pemilik asal (jika nama pemilik berubah, otomatis pindah grup)
+                const { pemilikAsal, id } = editingItemState;
+                if (groupedDataBarang[pemilikAsal]) {
+                    groupedDataBarang[pemilikAsal] = groupedDataBarang[pemilikAsal].filter(i => i.id !== id);
+                    if (groupedDataBarang[pemilikAsal].length === 0) {
+                        delete groupedDataBarang[pemilikAsal];
+                    }
+                }
             }
-            
-            // Masukkan barang ke dalam array milik pemilik tersebut
-            groupedDataBarang[pemilik].push(newItem);
+
+            if (!groupedDataBarang[pemilik]) {
+                groupedDataBarang[pemilik] = [];
+            }
+            groupedDataBarang[pemilik].push(itemData);
 
             tutupModalBarang();
             renderGroupedList();
         });
 
+        // Event delegation untuk tombol Tambah per Pemilik, Edit, dan Hapus
+        document.getElementById('groupedContainer').addEventListener('click', (e) => {
+            const btnTambahPemilik = e.target.closest('.btn-tambah-pemilik');
+            if (btnTambahPemilik) {
+                bukaModalTambahUntukPemilik(btnTambahPemilik.dataset.pemilik);
+                return;
+            }
+
+            const btnEdit = e.target.closest('.btn-edit-barang');
+            if (btnEdit) {
+                bukaModalEdit(btnEdit.dataset.pemilik, Number(btnEdit.dataset.id));
+                return;
+            }
+
+            const btnHapus = e.target.closest('.btn-hapus-barang');
+            if (btnHapus) {
+                hapusBarang(btnHapus.dataset.pemilik, Number(btnHapus.dataset.id));
+            }
+        });
+
         function hapusBarang(pemilik, id) {
-            if(confirm('Hapus barang ini dari daftar?')) {
-                // Filter array milik pemilik untuk membuang barang dengan ID tersebut
+            if (confirm('Hapus barang ini dari daftar?')) {
                 groupedDataBarang[pemilik] = groupedDataBarang[pemilik].filter(item => item.id !== id);
                 
-                // Jika barang milik pemilik habis, hapus nama pemilik dari object
                 if (groupedDataBarang[pemilik].length === 0) {
                     delete groupedDataBarang[pemilik];
                 }
@@ -406,57 +486,68 @@
             let totalItem = 0;
             let html = '';
 
-            // Looping setiap pemilik
             owners.forEach(pemilik => {
                 const items = groupedDataBarang[pemilik];
+                const safePemilik = escapeHtml(pemilik);
                 let subtotalPemilik = 0;
-                
-                // Looping barang milik pemilik tersebut
                 let rowsHtml = '';
+
                 items.forEach(item => {
                     grandTotal += item.subtotal;
                     subtotalPemilik += item.subtotal;
                     totalItem++;
 
                     const badgeKet = item.ket === 'Baik' 
-                        ? '<span class="text-green-600 font-bold text-[10px]">Baik</span>' 
-                        : '<span class="text-orange-500 font-bold text-[10px]">Rusak</span>';
+                        ? '<span class="text-green-600 font-bold text-xs">Baik</span>' 
+                        : `<span class="text-orange-500 font-bold text-xs">${escapeHtml(item.ket)}</span>`;
 
                     rowsHtml += `
-                        <div class="flex justify-between items-center py-2 border-b border-slate-100 last:border-0">
+                        <div class="flex justify-between items-center py-3 border-b border-slate-100 last:border-0 gap-2">
                             <div class="flex-1">
-                                <p class="font-semibold text-slate-800 text-sm">${item.nama}</p>
-                                <p class="text-xs text-slate-500">${item.qty} ${item.kemasan} &times; ${item.faktor} Ton</p>
+                                <p class="font-bold text-slate-800 text-base">${escapeHtml(item.nama)}</p>
+                                <p class="text-sm text-slate-500 mt-0.5">${item.qty} ${escapeHtml(item.kemasan)} &times; ${item.faktor} Ton</p>
                             </div>
-                            <div class="text-right flex items-center space-x-3">
-                                <div>
-                                    <p class="font-bold text-sky-600 text-sm">${item.subtotal.toFixed(2)} Ton</p>
+                            <div class="text-right flex items-center space-x-2">
+                                <div class="mr-1">
+                                    <p class="font-bold text-sky-600 text-base">${item.subtotal.toFixed(2)} Ton</p>
                                     <div class="text-right mt-0.5">${badgeKet}</div>
                                 </div>
-                                <button onclick="hapusBarang('${pemilik}', ${item.id})" class="text-red-400 hover:text-red-600 bg-red-50 p-1.5 rounded transition">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                <button type="button" data-pemilik="${safePemilik}" data-id="${item.id}" class="btn-edit-barang text-blue-600 bg-blue-50 p-2 rounded-lg transition active:scale-95" title="Edit barang">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                                    </svg>
+                                </button>
+                                <button type="button" data-pemilik="${safePemilik}" data-id="${item.id}" class="btn-hapus-barang text-red-500 bg-red-50 p-2 rounded-lg transition active:scale-95" title="Hapus barang">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                    </svg>
                                 </button>
                             </div>
                         </div>
                     `;
                 });
 
-                // Card untuk 1 Pemilik
                 html += `
-                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden mb-3 animate-fade-in">
-                        <div class="bg-blue-50 px-4 py-2.5 border-b border-blue-100 flex justify-between items-center">
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden animate-fade-in">
+                        <div class="bg-blue-50 px-4 py-3 border-b border-blue-100 flex justify-between items-center gap-2">
                             <div class="flex items-center space-x-2">
-                                <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-                                <h3 class="font-bold text-blue-800 text-sm">${pemilik}</h3>
+                                <svg class="w-5 h-5 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                                <h3 class="font-bold text-blue-800 text-base">${safePemilik}</h3>
                             </div>
-                            <span class="text-xs font-bold text-blue-600 bg-blue-100 px-2 py-0.5 rounded">${items.length} Barang</span>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs font-bold text-blue-600 bg-blue-100 px-2.5 py-1 rounded-lg">${items.length} Barang</span>
+                                <button type="button" data-pemilik="${safePemilik}" class="btn-tambah-pemilik bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-2.5 py-1 rounded-lg flex items-center space-x-1 shadow-sm active:scale-95 transition" title="Tambah barang untuk ${safePemilik}">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                                    <span>Tambah</span>
+                                </button>
+                            </div>
                         </div>
                         <div class="px-4 py-1">
                             ${rowsHtml}
                         </div>
-                        <div class="bg-slate-50 px-4 py-2 border-t border-slate-100 flex justify-between items-center">
-                            <span class="text-xs font-semibold text-slate-500">Subtotal ${pemilik}</span>
-                            <span class="font-bold text-slate-800 text-sm">${subtotalPemilik.toFixed(2)} Ton</span>
+                        <div class="bg-slate-50 px-4 py-2.5 border-t border-slate-100 flex justify-between items-center">
+                            <span class="text-sm font-semibold text-slate-600">Subtotal ${safePemilik}</span>
+                            <span class="font-bold text-slate-800 text-base">${subtotalPemilik.toFixed(2)} Ton</span>
                         </div>
                     </div>
                 `;
@@ -472,7 +563,7 @@
             btnKirim.classList.add('bg-sky-600', 'hover:bg-sky-700', 'text-white');
         }
 
-        // --- KIRIM LAPORAN KE BACKEND (FLATTEN DATA) ---
+        // --- KIRIM LAPORAN KE BACKEND (BULK INSERT) ---
         async function submitData() {
             if (!infoKapalTersimpan) return alert('Simpan Info Kapal terlebih dahulu!');
             if (Object.keys(groupedDataBarang).length === 0) return alert('Tambahkan minimal 1 barang!');
@@ -483,37 +574,38 @@
             btnSubmit.disabled = true;
 
             try {
-                // Kita harus meratakan (flatten) data grup menjadi baris-baris terpisah untuk database
+                const itemsPayload = [];
+                const infoRute = `Asal: ${infoKapalTersimpan.asal}, Tujuan: ${infoKapalTersimpan.tujuan}, Tgl: ${infoKapalTersimpan.tanggal}, Dermaga: ${infoKapalTersimpan.dermaga}`;
+
                 for (const pemilik in groupedDataBarang) {
                     const items = groupedDataBarang[pemilik];
                     
-                    for (let item of items) {
-                        const infoTambahan = `Pemilik: ${pemilik}, Ket: ${item.ket}`;
-                        const stringBarang = `${item.nama} (${infoTambahan})`;
-                        const infoRute = `Asal: ${infoKapalTersimpan.asal}, Tujuan: ${infoKapalTersimpan.tujuan}, Tgl: ${infoKapalTersimpan.tanggal}, Dermaga: ${infoKapalTersimpan.dermaga}`;
+                    for (const item of items) {
+                        const stringBarang = `${item.nama} - ${item.qty} ${item.kemasan} (Pemilik: ${pemilik}, Ket: ${item.ket})`;
 
-                        const payload = {
+                        itemsPayload.push({
                             nama_kapal: infoKapalTersimpan.kapal,
                             jenis_kegiatan: infoKapalTersimpan.kegiatan,
                             jenis_barang: stringBarang,
-                            berat_ton: item.subtotal,
+                            berat_ton: Number(item.subtotal.toFixed(2)),
                             catatan: infoRute
-                        };
-
-                        const response = await fetch('http://localhost:3000/api/kegiatan', {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json',
-                                'Authorization': `Bearer ${token}`
-                            },
-                            body: JSON.stringify(payload)
                         });
-
-                        if (!response.ok) throw new Error('Gagal mengirim data');
                     }
                 }
 
-                alert(`✅ Semua Laporan berhasil dikirim ke Operasional!`);
+                const response = await fetch(`${API_BASE_URL}/kegiatan/bulk`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ items: itemsPayload })
+                });
+
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.message || 'Gagal mengirim data');
+
+                alert(`✅ ${result.message}`);
                 window.location.reload(); 
                 
             } catch (error) {

@@ -7,14 +7,16 @@ const { verifyToken, authorizeRole } = require('../middleware/auth');
 router.get('/ringkasan', verifyToken, authorizeRole(['petugas_operasional']), async (req, res) => {
     try {
         // Menggunakan sintaks PostgreSQL (CURRENT_DATE)
-        const resultHari = await db.query(`
-            SELECT COUNT(*) AS total,
-                   COALESCE(SUM(CASE WHEN jenis_kegiatan = 'bongkar' THEN 1 ELSE 0 END), 0) AS bongkar,
-                   COALESCE(SUM(CASE WHEN jenis_kegiatan = 'muat' THEN 1 ELSE 0 END), 0) AS muat,
-                   COALESCE(SUM(berat_ton), 0) AS total_berat
-            FROM kegiatan
-            WHERE DATE(created_at) = CURRENT_DATE
-        `);
+       // Ubah bagian agregasi di GET /ringkasan
+const resultHari = await db.query(`
+    SELECT COUNT(*) AS total,
+           COALESCE(SUM(CASE WHEN jenis_kegiatan = 'bongkar' THEN 1 ELSE 0 END), 0) AS bongkar,
+           COALESCE(SUM(CASE WHEN jenis_kegiatan = 'muat' THEN 1 ELSE 0 END), 0) AS muat,
+           COALESCE(SUM(CASE WHEN status != 'ditolak' THEN berat_ton ELSE 0 END), 0) AS total_berat,
+           COALESCE(SUM(CASE WHEN status = 'disetujui' THEN berat_ton ELSE 0 END), 0) AS berat_terverifikasi
+    FROM kegiatan
+    WHERE DATE(created_at) = CURRENT_DATE
+`);
 
         const resultKapal = await db.query(`SELECT COUNT(*) AS bersandar FROM kapal`);
 

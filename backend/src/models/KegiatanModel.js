@@ -44,6 +44,33 @@ class KegiatanModel {
         const result = await db.query(query, [petugas_id]);
         return result.rows;
     }
+    // Update data kegiatan yang ditolak oleh petugas lapangan
+    async updateRevisi(id, petugasId, data) {
+        const query = `
+            UPDATE kegiatan
+            SET nama_kapal = $1,
+                jenis_kegiatan = $2,
+                jenis_barang = $3,
+                berat_ton = $4,
+                status = 'pending',
+                catatan = $5
+            WHERE id = $6
+              AND petugas_id = $7
+              AND LOWER(status) IN ('ditolak', 'rejected')
+            RETURNING *
+        `;
+        const values = [
+            data.nama_kapal,
+            data.jenis_kegiatan,
+            data.jenis_barang,
+            data.berat_ton,
+            data.catatan,
+            id,
+            petugasId
+        ];
+        const result = await db.query(query, values);
+        return result.rows[0];
+    }
 }
 
 module.exports = KegiatanModel;
