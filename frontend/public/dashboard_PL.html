@@ -14,7 +14,7 @@
 
     <!-- Bilah Atas -->
     <header class="bg-sky-600 text-white p-4 shadow-md sticky top-0 z-40">
-        <div class="max-w-4xl mx-auto flex justify-between items-center">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
             <div class="flex items-center space-x-3">
                 <div class="bg-white/20 p-2.5 rounded-xl">
                     <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -41,7 +41,7 @@
         </div>
     </header>
 
-    <main class="max-w-4xl mx-auto p-4 mt-2 space-y-5">
+    <main class="max-w-5xl mx-auto p-4 mt-2 space-y-5">
 
         <!-- Spanduk Tanggal & Status -->
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
@@ -54,7 +54,7 @@
             </span>
         </div>
 
-        <!-- Peringatan Jika Ada Laporan Ditolak Operasional -->
+        <!-- Peringatan Jika Ada Laporan Kapal Ditolak Operasional -->
         <div id="alertDitolak" class="hidden bg-red-50 border-2 border-red-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-sm">
             <div class="flex items-start space-x-3">
                 <div class="bg-red-500 text-white p-2 rounded-xl flex-shrink-0 mt-0.5">
@@ -64,7 +64,7 @@
                 </div>
                 <div>
                     <h3 class="text-base font-bold text-red-800">
-                        Ada <span id="jumlahDitolakText">0</span> Laporan Ditolak Operasional
+                        Ada <span id="jumlahDitolakText">0</span> Laporan Kapal Ditolak Operasional
                     </h3>
                     <p class="text-sm text-red-700 mt-0.5">Silakan periksa alasan penolakan, perbaiki data, dan kirim ulang laporan.</p>
                 </div>
@@ -104,12 +104,12 @@
             </a>
         </div>
 
-        <!-- Statistik Ringkas -->
+        <!-- Statistik Ringkas (Berbasis Laporan per Kapal) -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
             <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
                 <p class="text-sm font-bold text-slate-500">Laporan Hari Ini</p>
                 <p class="text-2xl font-bold text-slate-800 mt-1" id="statHariIni">0</p>
-                <p class="text-xs text-slate-400 mt-1">Data tercatat</p>
+                <p class="text-xs text-slate-400 mt-1">Kapal hari ini</p>
             </div>
 
             <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
@@ -121,13 +121,13 @@
             <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
                 <p class="text-sm font-bold text-slate-500">Menunggu</p>
                 <p class="text-2xl font-bold text-amber-600 mt-1" id="statMenunggu">0</p>
-                <p class="text-xs text-slate-400 mt-1">Menunggu verifikasi</p>
+                <p class="text-xs text-slate-400 mt-1">Kapal menunggu verifikasi</p>
             </div>
 
             <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
                 <p class="text-sm font-bold text-slate-500">Disetujui</p>
                 <p class="text-2xl font-bold text-green-600 mt-1" id="statDisetujui">0</p>
-                <p class="text-xs text-slate-400 mt-1">Terverifikasi operasional</p>
+                <p class="text-xs text-slate-400 mt-1">Kapal terverifikasi</p>
             </div>
         </div>
 
@@ -145,12 +145,12 @@
                     <thead>
                         <tr class="bg-slate-50/60 border-b border-slate-200 text-slate-600 text-sm uppercase">
                             <th class="py-3.5 px-4 font-bold">Kapal & Kegiatan</th>
-                            <th class="py-3.5 px-4 font-bold">Rincian Barang</th>
+                            <th class="py-3.5 px-4 font-bold">Jumlah Barang</th>
                             <th class="py-3.5 px-4 font-bold text-right">Tonase</th>
                             <th class="py-3.5 px-4 font-bold text-center">Status</th>
                         </tr>
                     </thead>
-                    <tbody id="tabelTerbaruBody" class="divide-y divide-slate-100 text-base text-slate-700">
+                    <tbody id="tabelTerbaruBody" class="divide-y divide-slate-200 text-base text-slate-700">
                         <tr>
                             <td colspan="4" class="py-10 text-center text-slate-400">Memuat data terbaru...</td>
                         </tr>
@@ -206,6 +206,15 @@
                    d.getDate() === now.getDate();
         }
 
+        function getKunciTanggal(isoString) {
+            if (!isoString) return 'tanpa-tanggal';
+            const d = new Date(isoString);
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
         function isStatusDitolak(status) {
             const s = String(status || '').toLowerCase();
             return s === 'ditolak' || s === 'rejected';
@@ -213,7 +222,73 @@
 
         function isStatusDisetujui(status) {
             const s = String(status || '').toLowerCase();
-            return s === 'disetujui' || s === 'verified' || s === 'approved';
+            return s === 'disetujui' || s === 'diterima' || s === 'verified' || s === 'approved';
+        }
+
+        // Uraikan string jenis_barang agar jumlah kemasan & nama barang dapat dihitung
+        function parseRincianBarang(str) {
+            const text = String(str || '');
+            const matchBaru = text.match(/^(.+?)\s*-\s*(\d+)\s+([a-zA-Z]+)\s*\(Pemilik:\s*(.+?),\s*Ket:\s*(.+?)\)$/i);
+            if (matchBaru) {
+                return {
+                    nama: matchBaru[1].trim(),
+                    qty: Number(matchBaru[2]),
+                    kemasan: matchBaru[3].trim(),
+                    pemilik: matchBaru[4].trim(),
+                    ket: matchBaru[5].trim()
+                };
+            }
+
+            const matchLama = text.match(/^(.+?)\s*\(Pemilik(?:\/Merk)?:\s*(.+?),\s*Ket:\s*(.+?)\)$/i);
+            if (matchLama) {
+                return {
+                    nama: matchLama[1].trim(),
+                    qty: 0,
+                    kemasan: '',
+                    pemilik: matchLama[2].trim(),
+                    ket: matchLama[3].trim()
+                };
+            }
+
+            return { nama: text, qty: 0, kemasan: '', pemilik: '', ket: 'Baik' };
+        }
+
+        // Kelompokkan item menjadi 1 laporan per Kapal + Kegiatan + Tanggal
+        function kelompokkanPerKapal(daftarItem) {
+            const petaGrup = new Map();
+
+            daftarItem.forEach(item => {
+                const namaKapalNorm = String(item.nama_kapal || '').trim().toUpperCase();
+                const kegiatanNorm = String(item.jenis_kegiatan || '').trim().toLowerCase();
+                const tglNorm = getKunciTanggal(item.created_at);
+                const key = `${namaKapalNorm}|${kegiatanNorm}|${tglNorm}`;
+
+                if (!petaGrup.has(key)) {
+                    petaGrup.set(key, {
+                        nama_kapal: item.nama_kapal,
+                        jenis_kegiatan: item.jenis_kegiatan,
+                        created_at: item.created_at,
+                        items: [],
+                        total_ton: 0,
+                        total_kemasan: 0
+                    });
+                }
+
+                const grup = petaGrup.get(key);
+                const parsed = parseRincianBarang(item.jenis_barang);
+
+                grup.items.push({ ...item, parsed });
+                grup.total_ton += Number(item.berat_ton) || 0;
+                grup.total_kemasan += parsed.qty || 0;
+
+                if (item.created_at && new Date(item.created_at) > new Date(grup.created_at)) {
+                    grup.created_at = item.created_at;
+                }
+            });
+
+            return Array.from(petaGrup.values()).sort(
+                (a, b) => new Date(b.created_at) - new Date(a.created_at)
+            );
         }
 
         async function loadDashboardData() {
@@ -236,34 +311,43 @@
                     ? rawData.filter(item => !item.petugas_id || Number(item.petugas_id) === Number(user.id))
                     : [];
 
-                // Hitung statistik & jumlah kapal unik dari riwayat
-                let hariIni = 0;
+                // Kelompokkan seluruh data berdasarkan kapal
+                const semuaGrupKapal = kelompokkanPerKapal(data);
+
+                // Hitung statistik berdasarkan laporan per kapal
+                let laporanHariIni = 0;
                 const daftarKapalUnik = new Set();
                 let menunggu = 0;
                 let disetujui = 0;
                 let ditolak = 0;
 
-                data.forEach(item => {
-                    if (isSameDay(item.created_at)) hariIni++;
-                    if (item.nama_kapal) {
-                        daftarKapalUnik.add(item.nama_kapal.trim().toUpperCase());
+                semuaGrupKapal.forEach(grup => {
+                    if (isSameDay(grup.created_at)) {
+                        laporanHariIni++;
+                    }
+                    if (grup.nama_kapal) {
+                        daftarKapalUnik.add(grup.nama_kapal.trim().toUpperCase());
                     }
 
-                    if (isStatusDitolak(item.status)) {
+                    const totalItem = grup.items.length;
+                    const itemDitolak = grup.items.filter(it => isStatusDitolak(it.status)).length;
+                    const itemDisetujui = grup.items.filter(it => isStatusDisetujui(it.status)).length;
+
+                    if (itemDitolak > 0) {
                         ditolak++;
-                    } else if (isStatusDisetujui(item.status)) {
+                    } else if (itemDisetujui === totalItem) {
                         disetujui++;
                     } else {
                         menunggu++;
                     }
                 });
 
-                document.getElementById('statHariIni').textContent = hariIni;
+                document.getElementById('statHariIni').textContent = laporanHariIni;
                 document.getElementById('statJumlahKapal').textContent = daftarKapalUnik.size;
                 document.getElementById('statMenunggu').textContent = menunggu;
                 document.getElementById('statDisetujui').textContent = disetujui;
 
-                // Tampilkan peringatan jika ada laporan ditolak
+                // Tampilkan peringatan jika ada laporan kapal yang ditolak
                 if (ditolak > 0) {
                     document.getElementById('alertDitolak').classList.remove('hidden');
                     document.getElementById('jumlahDitolakText').textContent = ditolak;
@@ -273,9 +357,10 @@
                     badgeMenu.textContent = `${ditolak} Ditolak`;
                 }
 
-                // Render 6 data terbaru
-                const terbaru = data.slice(0, 6);
-                if (terbaru.length === 0) {
+                // Tampilkan 6 pengiriman kapal terbaru
+                const grupTerbaru = semuaGrupKapal.slice(0, 6);
+
+                if (grupTerbaru.length === 0) {
                     tbody.innerHTML = `
                         <tr>
                             <td colspan="4" class="py-10 text-center text-base text-slate-400">
@@ -286,32 +371,59 @@
                     return;
                 }
 
-                tbody.innerHTML = terbaru.map(item => {
-                    const statusTolak = isStatusDitolak(item.status);
-                    const statusSetuju = isStatusDisetujui(item.status);
+                tbody.innerHTML = grupTerbaru.map(grup => {
+                    const totalItem = grup.items.length;
+                    const jumlahDitolak = grup.items.filter(it => isStatusDitolak(it.status)).length;
+                    const jumlahDisetujui = grup.items.filter(it => isStatusDisetujui(it.status)).length;
 
                     let badge = '';
-                    if (statusTolak) {
-                        badge = `<a href="riwayat_PL.html" class="inline-block px-3 py-1 rounded-full text-sm font-bold bg-red-100 text-red-700 hover:bg-red-200">Ditolak (Ubah)</a>`;
-                    } else if (statusSetuju) {
+                    if (jumlahDitolak > 0) {
+                        const labelTolak = jumlahDitolak === totalItem
+                            ? 'Ditolak (Ubah)'
+                            : `${jumlahDitolak}/${totalItem} Ditolak (Ubah)`;
+                        badge = `<a href="riwayat_PL.html" class="inline-block px-3 py-1 rounded-full text-sm font-bold bg-red-100 text-red-700 hover:bg-red-200">${labelTolak}</a>`;
+                    } else if (jumlahDisetujui === totalItem) {
                         badge = `<span class="inline-block px-3 py-1 rounded-full text-sm font-bold bg-green-100 text-green-700">Disetujui</span>`;
+                    } else if (jumlahDisetujui > 0) {
+                        badge = `<span class="inline-block px-3 py-1 rounded-full text-sm font-bold bg-sky-100 text-sky-700">${jumlahDisetujui}/${totalItem} Disetujui</span>`;
                     } else {
                         badge = `<span class="inline-block px-3 py-1 rounded-full text-sm font-bold bg-amber-100 text-amber-700">Menunggu</span>`;
                     }
 
+                    const infoKemasan = grup.total_kemasan > 0
+                        ? ` &bull; ${grup.total_kemasan} Kemasan`
+                        : '';
+
+                    const daftarBarangRingkas = grup.items.map((it, i) => {
+                        const p = it.parsed;
+                        const labelQty = p.qty > 0 ? ` - ${p.qty} ${escapeHtml(p.kemasan)}` : '';
+                        return `
+                            <li class="text-sm text-slate-700 ${i > 0 ? 'mt-1 pt-1 border-t border-slate-100' : ''}">
+                                <span class="font-bold text-slate-400 mr-1">${i + 1}.</span>
+                                <span class="font-semibold text-slate-800">${escapeHtml(p.nama)}${labelQty}</span>
+                            </li>
+                        `;
+                    }).join('');
+
                     return `
-                        <tr class="hover:bg-slate-50/80 transition ${statusTolak ? 'bg-red-50/30' : ''}">
+                        <tr class="hover:bg-slate-50/80 transition ${jumlahDitolak > 0 ? 'bg-red-50/30' : ''}">
                             <td class="py-4 px-4 align-top">
-                                <p class="font-bold text-slate-800 text-base">${escapeHtml(item.nama_kapal)}</p>
-                                <span class="inline-block mt-1 text-xs font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-600">
-                                    ${escapeHtml(item.jenis_kegiatan)}
+                                <p class="font-bold text-slate-800 text-base">${escapeHtml(grup.nama_kapal)}</p>
+                                <span class="inline-block mt-1 text-xs font-bold uppercase px-2.5 py-0.5 rounded-lg ${grup.jenis_kegiatan === 'bongkar' ? 'bg-indigo-50 text-indigo-700' : 'bg-cyan-50 text-cyan-700'}">
+                                    ${escapeHtml(grup.jenis_kegiatan)}
                                 </span>
                             </td>
-                            <td class="py-4 px-4 align-top text-base text-slate-700 font-medium">
-                                ${escapeHtml(item.jenis_barang)}
+                            <td class="py-4 px-4 align-top">
+                                <div class="inline-flex items-center px-3 py-1 rounded-lg bg-sky-50 text-sky-800 border border-sky-200 text-sm font-bold mb-1.5">
+                                    ${totalItem} Jenis Barang${infoKemasan}
+                                </div>
+                                <ul>
+                                    ${daftarBarangRingkas}
+                                </ul>
                             </td>
-                            <td class="py-4 px-4 text-right whitespace-nowrap font-bold text-sky-700 align-top text-base">
-                                ${Number(item.berat_ton).toFixed(2)} Ton
+                            <td class="py-4 px-4 text-right whitespace-nowrap align-top">
+                                <p class="font-bold text-sky-700 text-base">${grup.total_ton.toFixed(2)} Ton</p>
+                                <p class="text-xs text-slate-400 mt-0.5">Total ${totalItem} item</p>
                             </td>
                             <td class="py-4 px-4 text-center align-top whitespace-nowrap">
                                 ${badge}
