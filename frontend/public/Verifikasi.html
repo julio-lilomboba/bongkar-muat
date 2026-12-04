@@ -14,11 +14,18 @@
             font-size: 16px;
         }
 
-        /* Tipografi Bilah Samping: besar, tegas, dan modern */
+        /* Kunci ukuran & ketebalan bilah samping agar identik di seluruh halaman */
+        .sidebar-fixed {
+            width: 16rem;
+            min-width: 16rem;
+            max-width: 16rem;
+            flex-shrink: 0;
+        }
+
         .sidebar-menu-item {
-            font-size: 1.0625rem; /* 17px */
-            line-height: 1.6rem;
-            font-weight: 700;
+            font-size: 1.0625rem !important; /* 17px */
+            line-height: 1.6rem !important;
+            font-weight: 700 !important;
             letter-spacing: 0.01em;
         }
     </style>
@@ -26,7 +33,7 @@
 <body class="bg-slate-100 min-h-screen font-sans flex overflow-hidden antialiased text-slate-900">
 
     <!-- Bilah Samping Kiri -->
-    <aside class="w-64 bg-blue-950 text-white flex-col shadow-2xl hidden md:flex z-20">
+    <aside class="sidebar-fixed w-64 flex-shrink-0 bg-blue-950 text-white flex-col shadow-2xl hidden md:flex z-20">
         <div class="h-20 flex items-center px-6 border-b border-blue-900 bg-white">
             <img src="Aset/Pelindo-scaled.png" alt="Logo Pelindo" class="h-12 w-auto object-contain transition-transform duration-300 hover:scale-105">
         </div>
@@ -67,7 +74,7 @@
     </aside>
 
     <!-- Area Utama -->
-    <main class="flex-1 flex flex-col h-screen">
+    <main class="flex-1 min-w-0 flex flex-col h-screen">
         <!-- Bilah Atas -->
         <header class="bg-white shadow-sm h-20 flex items-center justify-between px-8 z-10 border-b border-slate-200">
             <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Verifikasi Laporan Lapangan</h2>
@@ -138,7 +145,7 @@
                 <div class="p-6 border-b border-slate-200 flex flex-wrap justify-between items-center gap-3 bg-slate-50">
                     <div>
                         <h3 class="font-bold text-xl text-slate-900">Daftar Antrean Pemeriksaan</h3>
-                        <p class="text-sm font-semibold text-slate-800 mt-1">Periksa kesesuaian jumlah barang dan tonase sebelum menyetujui atau menolak laporan.</p>
+                        <p class="text-sm font-semibold text-slate-800 mt-1">Periksa kesesuaian jumlah barang dan batas kapasitas kapal sebelum menyetujui atau menolak laporan.</p>
                     </div>
                     <button type="button" onclick="muatDataVerifikasi()" class="bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 px-4 py-2.5 rounded-xl text-base font-bold shadow-sm transition flex items-center gap-2">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -156,7 +163,7 @@
                                 <th class="p-4 font-bold">Waktu & Petugas</th>
                                 <th class="p-4 font-bold">Kapal & Rute</th>
                                 <th class="p-4 font-bold">Rincian Muatan</th>
-                                <th class="p-4 font-bold text-right">Total Tonase</th>
+                                <th class="p-4 font-bold text-right">Kapasitas Kapal</th>
                                 <th class="p-4 font-bold">Status</th>
                                 <th class="p-4 font-bold text-center w-56">Tindakan</th>
                             </tr>
@@ -185,7 +192,7 @@
 
             <div class="p-5 space-y-3">
                 <label class="block text-base font-bold text-slate-900">Alasan Penolakan / Catatan Perbaikan</label>
-                <textarea id="inputAlasanTolak" rows="3" required placeholder="Contoh: Jumlah kemasan atau tonase melebihi batas normal, harap periksa kembali." class="w-full p-3.5 border border-slate-300 rounded-xl text-base font-semibold text-slate-900 placeholder-slate-500 focus:ring-2 focus:ring-red-500 outline-none"></textarea>
+                <textarea id="inputAlasanTolak" rows="3" required placeholder="Contoh: Jumlah kemasan atau tonase melebihi batas kapasitas kapal, harap periksa kembali." class="w-full p-3.5 border border-slate-300 rounded-xl text-base font-semibold text-slate-900 placeholder-slate-500 focus:ring-2 focus:ring-red-500 outline-none"></textarea>
                 <p class="text-sm font-semibold text-slate-800">Catatan ini akan dikirimkan langsung ke Petugas Lapangan agar laporan segera diperbaiki.</p>
             </div>
 
@@ -211,7 +218,7 @@
                 <div id="isiModalDetail" class="space-y-3"></div>
             </div>
 
-            <div class="p-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center">
+            <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap justify-between items-center gap-3">
                 <div class="text-base font-bold text-slate-900" id="ringkasanModalDetail">-</div>
                 <button type="button" onclick="document.getElementById('modalDetailBarang').close()" class="px-5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-base font-bold">Tutup</button>
             </div>
@@ -253,6 +260,39 @@
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#039;');
+        }
+
+        function normalisasiKeyKapal(nama) {
+            return String(nama || '')
+                .trim()
+                .toLowerCase()
+                .replace(/^km\.\s*/i, 'km. ')
+                .replace(/\s+/g, ' ');
+        }
+
+        function parseKapasitasTon(kapasitasRaw) {
+            const teks = String(kapasitasRaw || '').replace(/\s*ton\s*$/i, '').trim();
+            if (!teks) return 0;
+
+            let bersih = teks;
+            if (bersih.includes('.') && bersih.includes(',')) {
+                bersih = bersih.replace(/\./g, '').replace(',', '.');
+            } else if (/^\d{1,3}(\.\d{3})+$/.test(bersih)) {
+                bersih = bersih.replace(/\./g, '');
+            } else if (/^\d{1,3}(,\d{3})+$/.test(bersih)) {
+                bersih = bersih.replace(/,/g, '');
+            } else {
+                bersih = bersih.replace(',', '.');
+            }
+
+            const angka = parseFloat(bersih);
+            return isNaN(angka) ? 0 : angka;
+        }
+
+        function formatKapasitasTeks(kapasitasRaw) {
+            const teks = String(kapasitasRaw || '').trim();
+            if (!teks) return '';
+            return /ton/i.test(teks) ? teks : `${teks} Ton`;
         }
 
         function toLocalDateStr(isoString) {
@@ -337,7 +377,10 @@
                 const itemParsed = parseItemString(row.jenis_barang, row.berat_ton);
 
                 if (!groups[groupKey]) {
-                    const infoMasterKapal = petaKapal[String(row.nama_kapal || '').trim().toLowerCase()];
+                    const infoMasterKapal = petaKapal[normalisasiKeyKapal(row.nama_kapal)];
+                    const kapasitasRaw = infoMasterKapal?.kapasitas || '';
+                    const kapasitasNum = parseKapasitasTon(kapasitasRaw);
+
                     groups[groupKey] = {
                         groupKey,
                         ids: [],
@@ -345,6 +388,10 @@
                         tanggalLokal: toLocalDateStr(row.created_at),
                         nama_kapal: row.nama_kapal,
                         dermaga_master: infoMasterKapal?.dermaga || '',
+                        kapasitas_teks: formatKapasitasTeks(kapasitasRaw),
+                        kapasitas_num: kapasitasNum,
+                        melebihi_kapasitas: false,
+                        selisih_kapasitas: 0,
                         nama_petugas: row.nama_petugas || row.nama_lengkap || `Petugas #${row.petugas_id || '-'}`,
                         jenis_kegiatan: String(row.jenis_kegiatan || '').toLowerCase(),
                         status: statusLower,
@@ -368,7 +415,15 @@
                 });
             });
 
-            return Object.values(groups).sort((a, b) => new Date(b.waktu) - new Date(a.waktu));
+            return Object.values(groups)
+                .map(group => {
+                    if (group.kapasitas_num > 0 && group.total_berat > group.kapasitas_num) {
+                        group.melebihi_kapasitas = true;
+                        group.selisih_kapasitas = group.total_berat - group.kapasitas_num;
+                    }
+                    return group;
+                })
+                .sort((a, b) => new Date(b.waktu) - new Date(a.waktu));
         }
 
         function updateRingkasanKartu() {
@@ -459,6 +514,33 @@
                     `;
                 }
 
+                // Tampilan Kolom Kapasitas Kapal + Perbandingan Muatan
+                let kolomKapasitasHtml = '';
+                if (group.kapasitas_num > 0) {
+                    if (group.melebihi_kapasitas) {
+                        kolomKapasitasHtml = `
+                            <p class="font-bold text-slate-900 text-lg">${escapeHtml(group.kapasitas_teks)}</p>
+                            <p class="text-sm font-bold text-red-700 mt-0.5">Muatan: ${group.total_berat.toFixed(2)} Ton</p>
+                            <span class="inline-block mt-1.5 bg-red-100 border border-red-300 text-red-900 px-2.5 py-1 rounded-full text-xs font-bold">
+                                Melebihi Kapasitas (+${group.selisih_kapasitas.toFixed(2)} Ton)
+                            </span>
+                        `;
+                    } else {
+                        kolomKapasitasHtml = `
+                            <p class="font-bold text-sky-800 text-lg">${escapeHtml(group.kapasitas_teks)}</p>
+                            <p class="text-sm font-bold text-slate-800 mt-0.5">Muatan: ${group.total_berat.toFixed(2)} Ton</p>
+                            <span class="inline-block mt-1 bg-green-100 text-green-900 px-2.5 py-0.5 rounded-full text-xs font-bold">
+                                Sesuai Kapasitas
+                            </span>
+                        `;
+                    }
+                } else {
+                    kolomKapasitasHtml = `
+                        <p class="font-bold text-slate-700 text-base">Belum diatur</p>
+                        <p class="text-sm font-bold text-sky-800 mt-0.5">Muatan: ${group.total_berat.toFixed(2)} Ton</p>
+                    `;
+                }
+
                 const pratinjauBarang = group.items.slice(0, 3).map((item, i) => `
                     <p class="text-sm font-semibold text-slate-900 leading-relaxed">
                         ${i + 1}. ${escapeHtml(item.nama)} (${item.qty} ${escapeHtml(item.kemasan)}) — <span class="font-bold">${escapeHtml(item.pemilik)}</span>
@@ -469,19 +551,42 @@
                     ? `<p class="text-sm font-bold text-sky-700 mt-1">+ ${group.items.length - 3} jenis barang lainnya...</p>`
                     : '';
 
-                const tombolAksi = isPending
-                    ? `<div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
-                           <button type="button" data-key="${escapeHtml(group.groupKey)}" class="btn-setujui bg-green-600 hover:bg-green-700 text-white px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition active:scale-95">
-                               Setujui
-                           </button>
-                           <button type="button" data-key="${escapeHtml(group.groupKey)}" class="btn-tolak bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition active:scale-95">
-                               Tolak
-                           </button>
-                       </div>`
-                    : `<span class="text-sm font-bold text-slate-800">Selesai Diperiksa</span>`;
+                let tombolAksi = '<span class="text-sm font-bold text-slate-800">Selesai Diperiksa</span>';
+                if (isPending) {
+                    if (group.melebihi_kapasitas) {
+                        tombolAksi = `
+                            <div class="flex flex-col items-center justify-center gap-2">
+                                <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+                                    <button type="button" disabled title="Laporan tidak dapat disetujui karena muatan melebihi kapasitas kapal" class="bg-slate-300 text-slate-600 px-4 py-2.5 rounded-xl text-sm font-bold cursor-not-allowed">
+                                        Setujui
+                                    </button>
+                                    <button type="button" data-key="${escapeHtml(group.groupKey)}" class="btn-tolak bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition active:scale-95">
+                                        Tolak
+                                    </button>
+                                </div>
+                                <p class="text-xs font-bold text-red-700 text-center">Wajib ditolak (melebihi kapasitas)</p>
+                            </div>
+                        `;
+                    } else {
+                        tombolAksi = `
+                            <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+                                <button type="button" data-key="${escapeHtml(group.groupKey)}" class="btn-setujui bg-green-600 hover:bg-green-700 text-white px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition active:scale-95">
+                                    Setujui
+                                </button>
+                                <button type="button" data-key="${escapeHtml(group.groupKey)}" class="btn-tolak bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded-xl text-sm font-bold shadow-sm transition active:scale-95">
+                                    Tolak
+                                </button>
+                            </div>
+                        `;
+                    }
+                }
+
+                const warnaBaris = (isPending && group.melebihi_kapasitas)
+                    ? 'bg-red-50/60 hover:bg-red-50'
+                    : 'hover:bg-slate-50';
 
                 return `
-                    <tr class="align-top hover:bg-slate-50 transition-colors">
+                    <tr class="align-top ${warnaBaris} transition-colors">
                         <td class="p-4 font-bold text-slate-900 text-base">${idx + 1}</td>
                         <td class="p-4 whitespace-nowrap">
                             <p class="text-base font-bold text-slate-900">${formatWaktu(group.waktu)}</p>
@@ -507,10 +612,7 @@
                             <div class="space-y-1">${pratinjauBarang}</div>
                             ${sisaBarang}
                         </td>
-                        <td class="p-4 text-right whitespace-nowrap">
-                            <p class="font-bold text-sky-800 text-lg">${group.total_berat.toFixed(2)} Ton</p>
-                            <p class="text-sm font-bold text-slate-800">${group.items.length} barang</p>
-                        </td>
+                        <td class="p-4 text-right whitespace-nowrap">${kolomKapasitasHtml}</td>
                         <td class="p-4">${statusBadge}</td>
                         <td class="p-4 text-center">${tombolAksi}</td>
                     </tr>
@@ -543,8 +645,17 @@
 
         function bukaModalTolak(group) {
             kelompokSedangDitolak = group;
-            document.getElementById('subjudulTolak').textContent = `${group.nama_kapal} (${group.items.length} jenis barang • ${group.total_berat.toFixed(2)} Ton)`;
-            document.getElementById('inputAlasanTolak').value = '';
+            const infoKapasitas = group.kapasitas_teks ? ` / Kapasitas ${group.kapasitas_teks}` : '';
+            document.getElementById('subjudulTolak').textContent =
+                `${group.nama_kapal} (${group.items.length} jenis barang • Muatan ${group.total_berat.toFixed(2)} Ton${infoKapasitas})`;
+
+            const inputAlasan = document.getElementById('inputAlasanTolak');
+            if (group.melebihi_kapasitas) {
+                inputAlasan.value = `Muatan melebihi kapasitas maksimal kapal (${group.total_berat.toFixed(2)} Ton dari kapasitas ${group.kapasitas_teks}). Harap periksa dan sesuaikan kembali jumlah muatan.`;
+            } else {
+                inputAlasan.value = '';
+            }
+
             document.getElementById('modalTolak').showModal();
         }
 
@@ -571,7 +682,13 @@
                 </div>
             `).join('');
 
-            document.getElementById('ringkasanModalDetail').textContent = `Total: ${group.total_kemasan} Kemasan (${group.total_berat.toFixed(2)} Ton)`;
+            const teksKapasitas = group.kapasitas_teks ? ` • Kapasitas Kapal: ${group.kapasitas_teks}` : '';
+            const statusKapasitas = group.melebihi_kapasitas
+                ? ` <span class="ml-2 inline-block bg-red-100 text-red-900 px-2.5 py-0.5 rounded-full text-xs font-bold">Melebihi Kapasitas</span>`
+                : '';
+
+            document.getElementById('ringkasanModalDetail').innerHTML =
+                `Total Muatan: ${group.total_kemasan} Kemasan (${group.total_berat.toFixed(2)} Ton)${escapeHtml(teksKapasitas)}${statusKapasitas}`;
             document.getElementById('modalDetailBarang').showModal();
         }
 
@@ -616,6 +733,11 @@
             if (btnSetujui) {
                 const group = petaKelompok[btnSetujui.dataset.key];
                 if (!group) return;
+
+                if (group.melebihi_kapasitas) {
+                    alert(`Laporan kapal ${group.nama_kapal} tidak dapat disetujui karena total muatan (${group.total_berat.toFixed(2)} Ton) melebihi kapasitas kapal (${group.kapasitas_teks}). Silakan tolak laporan ini.`);
+                    return;
+                }
 
                 if (!confirm(`Setujui seluruh laporan kapal ${group.nama_kapal} (${group.items.length} jenis barang)?`)) return;
 
@@ -679,7 +801,7 @@
 
                 const petaKapal = {};
                 listKapal.forEach(k => {
-                    petaKapal[String(k.nama || '').trim().toLowerCase()] = k;
+                    petaKapal[normalisasiKeyKapal(k.nama)] = k;
                 });
 
                 semuaKelompok = kelompokkanPerKapal(rawKegiatan, petaKapal);

@@ -17,13 +17,11 @@ router.get('/', verifyToken, (req, res) => kegiatanController.getAll(req, res));
 // Revisi seluruh laporan per kapal (letakkan di atas /:id)
 router.put('/revisi-bulk', verifyToken, authorizeRole(['petugas_lapangan']), (req, res) => kegiatanController.revisiBulk(req, res));
 
-// Rute untuk Petugas Lapangan (Revisi satuan)
-router.put('/:id', verifyToken, authorizeRole(['petugas_lapangan']), (req, res) => kegiatanController.updateRevisi(req, res));
-
-// Rute untuk Operasional (Verifikasi Terima/Tolak)
+// Rute untuk Operasional (Verifikasi Setujui/Tolak — dukung /status dan /verifikasi)
 router.put('/:id/status', verifyToken, authorizeRole(['petugas_operasional']), (req, res) => kegiatanController.verifikasi(req, res));
+router.put('/:id/verifikasi', verifyToken, authorizeRole(['petugas_operasional']), (req, res) => kegiatanController.verifikasi(req, res));
 
-// Rute untuk Petugas Lapangan (Revisi laporan ditolak)
+// Rute untuk Petugas Lapangan (Revisi satuan laporan ditolak)
 router.put('/:id', verifyToken, authorizeRole(['petugas_lapangan']), (req, res) => kegiatanController.updateRevisi(req, res));
 
 module.exports = router;

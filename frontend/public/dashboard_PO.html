@@ -11,13 +11,21 @@
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
             text-rendering: optimizeLegibility;
+            font-size: 16px;
         }
 
-        /* Tipografi Bilah Samping: besar, tegas, dan modern */
+        /* Kunci ukuran & ketebalan bilah samping agar identik dengan Verifikasi & Data Kapal */
+        .sidebar-fixed {
+            width: 16rem;
+            min-width: 16rem;
+            max-width: 16rem;
+            flex-shrink: 0;
+        }
+
         .sidebar-menu-item {
-            font-size: 1rem; /* 16px */
-            line-height: 1.5rem;
-            font-weight: 600;
+            font-size: 1.0625rem !important; /* 17px */
+            line-height: 1.6rem !important;
+            font-weight: 700 !important;
             letter-spacing: 0.01em;
         }
 
@@ -49,7 +57,7 @@
 <body class="bg-slate-100 min-h-screen font-sans flex overflow-hidden antialiased text-slate-900">
 
     <!-- Bilah Samping Kiri -->
-    <aside class="w-64 bg-blue-950 text-white flex-col shadow-2xl hidden md:flex z-20">
+    <aside class="sidebar-fixed w-64 flex-shrink-0 bg-blue-950 text-white flex-col shadow-2xl hidden md:flex z-20">
         <div class="h-20 flex items-center px-6 border-b border-blue-900 bg-white">
             <img src="Aset/Pelindo-scaled.png" alt="Logo Pelindo" class="h-12 w-auto object-contain transition-transform duration-300 hover:scale-105">
         </div>
@@ -90,12 +98,12 @@
     </aside>
 
     <!-- Area Utama -->
-    <main class="flex-1 flex flex-col h-screen">
+    <main class="flex-1 min-w-0 flex flex-col h-screen">
         <!-- Bilah Atas -->
         <header class="bg-white shadow-sm h-20 flex items-center justify-between px-8 z-10 border-b border-slate-200">
             <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Ringkasan Operasional</h2>
             <div class="flex items-center space-x-4 bg-slate-50 hover:bg-white px-4 py-2 rounded-full border border-slate-300 transition-colors duration-300 cursor-default">
-                <span class="text-sm font-semibold text-slate-800">Selamat datang, <strong id="namaUser" class="text-blue-700 font-bold">Memuat...</strong></span>
+                <span class="text-base font-semibold text-slate-800">Selamat datang, <strong id="namaUser" class="text-blue-700 font-bold">Memuat...</strong></span>
                 <div class="w-10 h-10 bg-sky-600 rounded-full flex items-center justify-center text-white text-base font-bold shadow-inner transition-transform duration-300 hover:scale-110" id="inisialUser">-</div>
             </div>
         </header>
@@ -115,8 +123,8 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                 <!-- Kartu Jumlah Kapal -->
                 <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-l-4 border-l-blue-600 transition-all duration-300 hover:shadow-md hover:-translate-y-1">
-                    <p class="text-slate-800 text-sm font-bold uppercase tracking-wider mb-1.5">Jumlah Kapal</p>
-                    <h4 class="text-3xl font-bold text-slate-900"><span id="statKapalHariIni">0</span> <span class="text-base font-semibold text-slate-700">Hari ini</span></h4>
+                    <p class="text-slate-900 text-sm font-bold uppercase tracking-wider mb-1.5">Jumlah Kapal</p>
+                    <h4 class="text-3xl font-bold text-slate-900"><span id="statKapalHariIni">0</span> <span class="text-base font-bold text-slate-800">Hari ini</span></h4>
                 </div>
                 
                 <!-- Kartu Jumlah Laporan -->
@@ -129,8 +137,8 @@
 
                     <div class="flex justify-between items-start">
                         <div>
-                            <p class="text-slate-800 text-sm font-bold uppercase tracking-wider mb-1.5 group-hover:text-sky-700 transition-colors">Jumlah Laporan</p>
-                            <h4 class="text-3xl font-bold text-slate-900"><span id="statLaporanHariIni">0</span> <span class="text-base font-semibold text-slate-700">Hari ini</span></h4>
+                            <p class="text-slate-900 text-sm font-bold uppercase tracking-wider mb-1.5 group-hover:text-sky-700 transition-colors">Jumlah Laporan</p>
+                            <h4 class="text-3xl font-bold text-slate-900"><span id="statLaporanHariIni">0</span> <span class="text-base font-bold text-slate-800">Hari ini</span></h4>
                         </div>
                         <div class="bg-sky-100 text-sky-700 p-2.5 rounded-lg group-hover:bg-sky-600 group-hover:text-white transition-colors duration-300">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
@@ -143,8 +151,8 @@
 
                 <!-- Kartu Belum Diverifikasi -->
                 <a href="Verifikasi.html" class="block bg-white p-6 rounded-xl shadow-sm border border-slate-200 border-l-4 border-l-orange-500 transition-all duration-300 hover:shadow-md hover:-translate-y-1">
-                    <p class="text-slate-800 text-sm font-bold uppercase tracking-wider mb-1.5">Belum Diverifikasi</p>
-                    <h4 class="text-3xl font-bold text-orange-600"><span id="statBelumVerifikasi">0</span> <span class="text-base font-semibold text-slate-700">Laporan</span></h4>
+                    <p class="text-slate-900 text-sm font-bold uppercase tracking-wider mb-1.5">Belum Diverifikasi</p>
+                    <h4 class="text-3xl font-bold text-orange-600"><span id="statBelumVerifikasi">0</span> <span class="text-base font-bold text-slate-800">Laporan</span></h4>
                 </a>
             </div>
 
@@ -153,19 +161,19 @@
                 
                 <!-- 1. Diagram Bulat: Sebaran Kapal per Dermaga -->
                 <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 transition-all duration-300 hover:shadow-md flex flex-col">
-                    <h3 class="font-bold text-lg text-slate-900 mb-4 border-b border-slate-200 pb-3">Sebaran Kapal per Dermaga</h3>
+                    <h3 class="font-bold text-xl text-slate-900 mb-4 border-b border-slate-200 pb-3">Sebaran Kapal per Dermaga</h3>
                     
                     <div class="flex flex-col md:flex-row items-center justify-center gap-8 flex-1">
                         <!-- Diagram Donat -->
                         <div id="donutChart" class="donut-chart shadow-lg">
                             <div class="donut-inner">
                                 <span id="donutTotalKapal" class="text-3xl font-bold text-slate-900">0</span>
-                                <span class="text-xs text-slate-800 font-bold">Total Kapal</span>
+                                <span class="text-xs text-slate-900 font-bold">Total Kapal</span>
                             </div>
                         </div>
                         
                         <!-- Keterangan Dermaga -->
-                        <div id="donutLegend" class="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm font-bold text-slate-800">
+                        <div id="donutLegend" class="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm font-bold text-slate-900">
                             <div class="flex items-center"><span class="w-3.5 h-3.5 bg-blue-500 rounded-full mr-2"></span> Dermaga 1 (0)</div>
                             <div class="flex items-center"><span class="w-3.5 h-3.5 bg-sky-500 rounded-full mr-2"></span> Dermaga 2 (0)</div>
                             <div class="flex items-center"><span class="w-3.5 h-3.5 bg-indigo-500 rounded-full mr-2"></span> Dermaga 3 (0)</div>
@@ -180,7 +188,7 @@
 
                 <!-- 2. Rekap Status Verifikasi -->
                 <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 transition-all duration-300 hover:shadow-md flex flex-col">
-                    <h3 class="font-bold text-lg text-slate-900 mb-4 border-b border-slate-200 pb-3">Rekap Status Verifikasi</h3>
+                    <h3 class="font-bold text-xl text-slate-900 mb-4 border-b border-slate-200 pb-3">Rekap Status Verifikasi</h3>
                     
                     <div class="flex-1 flex flex-row items-center justify-around gap-4 py-4">
                         
@@ -228,9 +236,9 @@
             <!-- Tabel Data -->
             <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
                 <div class="p-6 border-b border-slate-200 flex justify-between items-center bg-slate-50">
-                    <h3 class="font-bold text-lg text-slate-900">Laporan Terbaru Petugas Lapangan</h3>
+                    <h3 class="font-bold text-xl text-slate-900">Laporan Terbaru Petugas Lapangan</h3>
                     
-                    <a href="laporan.html" class="group text-sm bg-blue-600 text-white hover:bg-blue-700 px-5 py-2.5 rounded-lg font-bold shadow-sm transition-all duration-300 active:scale-95 flex items-center">
+                    <a href="laporan.html" class="group text-base bg-blue-700 text-white hover:bg-blue-800 px-5 py-2.5 rounded-xl font-bold shadow-sm transition-all duration-300 active:scale-95 flex items-center">
                         Lihat Semua Laporan
                         <svg class="w-4 h-4 ml-2 transform transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
                     </a>
@@ -238,7 +246,7 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="bg-slate-100 text-slate-900 text-sm border-b border-slate-300">
+                            <tr class="bg-slate-100 text-slate-900 text-base border-b border-slate-300">
                                 <th class="p-4 font-bold">Waktu</th>
                                 <th class="p-4 font-bold">Nama Kapal</th>
                                 <th class="p-4 font-bold">Jenis Kegiatan</th>
@@ -246,9 +254,9 @@
                                 <th class="p-4 font-bold">Keterangan</th>
                             </tr>
                         </thead>
-                        <tbody id="tabelLaporanTerbaru">
+                        <tbody id="tabelLaporanTerbaru" class="divide-y divide-slate-200 text-slate-900 text-base">
                             <tr>
-                                <td colspan="5" class="p-10 text-center text-slate-800 font-semibold">Memuat data beranda...</td>
+                                <td colspan="5" class="p-10 text-center text-slate-900 font-bold text-lg">Memuat data beranda...</td>
                             </tr>
                         </tbody>
                     </table>
@@ -478,10 +486,10 @@
                 tbody.innerHTML = `
                     <tr>
                         <td colspan="5" class="p-12 text-center">
-                            <div class="flex flex-col items-center justify-center text-slate-700">
+                            <div class="flex flex-col items-center justify-center text-slate-800">
                                 <svg class="w-16 h-16 mb-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"></path></svg>
-                                <p class="text-lg font-bold text-slate-900">Belum ada data laporan</p>
-                                <p class="text-sm mt-1 font-medium text-slate-700">Data dari petugas lapangan akan muncul di sini.</p>
+                                <p class="text-xl font-bold text-slate-900">Belum ada data laporan</p>
+                                <p class="text-base mt-1 font-semibold text-slate-800">Data dari petugas lapangan akan muncul di sini.</p>
                             </div>
                         </td>
                     </tr>
@@ -491,40 +499,40 @@
 
             tbody.innerHTML = limaTerbaru.map(row => {
                 const badgeKegiatan = row.jenis_kegiatan === 'bongkar'
-                    ? '<span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-bold uppercase">Bongkar</span>'
-                    : '<span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-xs font-bold uppercase">Muat</span>';
+                    ? '<span class="bg-green-100 text-green-900 px-3 py-1 rounded-md text-sm font-bold uppercase">Bongkar</span>'
+                    : '<span class="bg-orange-100 text-orange-900 px-3 py-1 rounded-md text-sm font-bold uppercase">Muat</span>';
 
                 const kapalInfo = petaKapal[String(row.nama_kapal || '').trim().toLowerCase()];
                 const dermagaTeks = kapalInfo?.dermaga
-                    ? `<span class="block text-xs font-semibold text-slate-700 mt-0.5">${escapeHtml(kapalInfo.dermaga)}</span>`
+                    ? `<span class="block text-sm font-bold text-slate-800 mt-0.5">${escapeHtml(kapalInfo.dermaga)}</span>`
                     : '';
 
                 const { rute, alasanPenolakan } = parseKeteranganLaporan(row.catatan);
 
-                let badgeStatus = '<span class="inline-block bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full text-xs font-bold">Menunggu Verifikasi</span>';
+                let badgeStatus = '<span class="inline-block bg-amber-100 text-amber-900 px-3 py-1 rounded-full text-sm font-bold">Menunggu Verifikasi</span>';
                 if (['disetujui', 'diterima', 'approved', 'verified', 'selesai'].includes(row.status)) {
-                    badgeStatus = '<span class="inline-block bg-green-100 text-green-800 px-2.5 py-0.5 rounded-full text-xs font-bold">Diterima</span>';
+                    badgeStatus = '<span class="inline-block bg-green-100 text-green-900 px-3 py-1 rounded-full text-sm font-bold">Diterima</span>';
                 } else if (['ditolak', 'rejected'].includes(row.status)) {
-                    badgeStatus = '<span class="inline-block bg-red-100 text-red-800 px-2.5 py-0.5 rounded-full text-xs font-bold">Ditolak</span>';
+                    badgeStatus = '<span class="inline-block bg-red-100 text-red-900 px-3 py-1 rounded-full text-sm font-bold">Ditolak</span>';
                 }
 
                 const detailKeterangan = alasanPenolakan
-                    ? `<p class="text-xs font-semibold text-red-700 mt-1">Alasan: ${escapeHtml(alasanPenolakan)}</p>`
+                    ? `<p class="text-sm font-bold text-red-700 mt-1.5">Alasan: ${escapeHtml(alasanPenolakan)}</p>`
                     : (rute
-                        ? `<p class="text-xs font-semibold text-slate-800 mt-1">Rute: ${escapeHtml(rute)}</p>`
-                        : `<p class="text-xs font-semibold text-slate-700 mt-1">Laporan aktivitas ${escapeHtml(row.jenis_kegiatan)}</p>`);
+                        ? `<p class="text-sm font-bold text-slate-800 mt-1.5">Rute: ${escapeHtml(rute)}</p>`
+                        : `<p class="text-sm font-semibold text-slate-800 mt-1.5">Laporan aktivitas ${escapeHtml(row.jenis_kegiatan)}</p>`);
 
                 return `
-                    <tr class="border-b border-slate-200 hover:bg-slate-50 transition-colors">
-                        <td class="p-4 text-sm font-semibold text-slate-800 whitespace-nowrap">${formatWaktu(row.waktu)}</td>
-                        <td class="p-4 font-bold text-slate-900">
+                    <tr class="hover:bg-slate-50 transition-colors">
+                        <td class="p-4 text-base font-bold text-slate-900 whitespace-nowrap">${formatWaktu(row.waktu)}</td>
+                        <td class="p-4 font-bold text-slate-900 text-lg">
                             ${escapeHtml(row.nama_kapal)}
                             ${dermagaTeks}
                         </td>
                         <td class="p-4">${badgeKegiatan}</td>
                         <td class="p-4">
-                            <span class="font-bold text-slate-900">${row.jumlah_jenis} Jenis (${row.total_kemasan} Kemasan)</span>
-                            <span class="block text-xs text-sky-700 font-bold mt-0.5">${row.total_berat.toFixed(2)} Ton</span>
+                            <span class="font-bold text-slate-900 text-base">${row.jumlah_jenis} Jenis (${row.total_kemasan} Kemasan)</span>
+                            <span class="block text-sm text-sky-800 font-bold mt-0.5">${row.total_berat.toFixed(2)} Ton</span>
                         </td>
                         <td class="p-4">
                             ${badgeStatus}
@@ -579,7 +587,7 @@
                 console.error('Gagal memuat data beranda:', error);
                 document.getElementById('tabelLaporanTerbaru').innerHTML = `
                     <tr>
-                        <td colspan="5" class="p-8 text-center text-red-700 font-bold">
+                        <td colspan="5" class="p-8 text-center text-red-700 font-bold text-lg">
                             Gagal memuat data beranda: ${escapeHtml(error.message)}
                         </td>
                     </tr>

@@ -6,6 +6,29 @@
     <title>Laporan Kegiatan - Pelindo</title>
     <link rel="stylesheet" href="css/style.css">
     <style>
+        /* Penajaman render teks di seluruh layar */
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            font-size: 16px;
+        }
+
+        /* Kunci ukuran & ketebalan bilah samping agar identik di seluruh halaman */
+        .sidebar-fixed {
+            width: 16rem;
+            min-width: 16rem;
+            max-width: 16rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar-menu-item {
+            font-size: 1.0625rem !important; /* 17px */
+            line-height: 1.6rem !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.01em;
+        }
+
         dialog.modal-pelindo {
             position: fixed;
             inset: 0;
@@ -29,66 +52,64 @@
 
         @media print {
             aside, header, .no-print { display: none !important; }
-            body { background-color: white !important; }
+            body { background-color: white !important; overflow: visible !important; }
             main { overflow: visible !important; height: auto !important; }
             .print-area { box-shadow: none !important; border: none !important; }
             dialog { display: none !important; }
         }
     </style>
 </head>
-<body class="bg-slate-50 min-h-screen font-sans flex overflow-hidden">
+<body class="bg-slate-100 min-h-screen font-sans flex overflow-hidden antialiased text-slate-900">
 
-    <!-- Sidebar Kiri -->
-    <aside class="w-64 bg-blue-950 text-white flex-col shadow-2xl hidden md:flex z-20">
+    <!-- Bilah Samping Kiri -->
+    <aside class="sidebar-fixed w-64 flex-shrink-0 bg-blue-950 text-white flex-col shadow-2xl hidden md:flex z-20">
         <div class="h-20 flex items-center px-6 border-b border-blue-900 bg-white">
             <img src="Aset/Pelindo-scaled.png" alt="Logo Pelindo" class="h-12 w-auto object-contain transition-transform duration-300 hover:scale-105">
         </div>
         
-        <nav class="flex-1 p-4 space-y-1 mt-4 overflow-y-auto">
-            <a href="dashboard_PO.html" class="flex items-center space-x-3 py-3 px-4 hover:bg-blue-900 rounded-lg transition-all duration-300 text-blue-200 hover:text-white transform hover:translate-x-1">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-                <span>Dashboard</span>
+        <nav class="flex-1 p-4 space-y-2 mt-3 overflow-y-auto">
+            <a href="dashboard_PO.html" class="sidebar-menu-item flex items-center space-x-3.5 py-3.5 px-4 hover:bg-blue-900 rounded-xl transition-all duration-300 text-white transform hover:translate-x-1">
+                <svg class="w-6 h-6 text-sky-300 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                <span>Beranda</span>
             </a>
-            <a href="Verifikasi.html" class="flex items-center space-x-3 py-3 px-4 hover:bg-blue-900 rounded-lg transition-all duration-300 text-blue-200 hover:text-white transform hover:translate-x-1">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+            <a href="Verifikasi.html" class="sidebar-menu-item flex items-center space-x-3.5 py-3.5 px-4 hover:bg-blue-900 rounded-xl transition-all duration-300 text-white transform hover:translate-x-1">
+                <svg class="w-6 h-6 text-sky-300 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
                 <span>Verifikasi</span>
             </a>
-            <a href="Data_kapal_PO.html" class="flex items-center space-x-3 py-3 px-4 hover:bg-blue-900 rounded-lg transition-all duration-300 text-blue-200 hover:text-white transform hover:translate-x-1">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+            <a href="Data_kapal_PO.html" class="sidebar-menu-item flex items-center space-x-3.5 py-3.5 px-4 hover:bg-blue-900 rounded-xl transition-all duration-300 text-white transform hover:translate-x-1">
+                <svg class="w-6 h-6 text-sky-300 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
                 <span>Data Kapal</span>
             </a>
-            <a href="Data_barang_PO.html" class="flex items-center space-x-3 py-3 px-4 hover:bg-blue-900 rounded-lg transition-all duration-300 text-blue-200 hover:text-white transform hover:translate-x-1">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+            <a href="Data_barang_PO.html" class="sidebar-menu-item flex items-center space-x-3.5 py-3.5 px-4 hover:bg-blue-900 rounded-xl transition-all duration-300 text-white transform hover:translate-x-1">
+                <svg class="w-6 h-6 text-sky-300 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
                 <span>Data Barang</span>
             </a>
-            
-            <!-- Menu Aktif (Laporan) -->
-            <a href="laporan.html" class="flex items-center space-x-3 py-3 px-4 bg-blue-800 text-white rounded-lg font-medium transition-all duration-300 border-l-4 border-sky-400 cursor-default">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            <a href="laporan.html" class="sidebar-menu-item flex items-center space-x-3.5 py-3.5 px-4 bg-blue-800 text-white rounded-xl font-bold shadow-md transition-all duration-300 border-l-4 border-sky-400 cursor-default">
+                <svg class="w-6 h-6 text-sky-300 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                 <span>Laporan</span>
             </a>
-            
-            <a href="profil_po.html" class="flex items-center space-x-3 py-3 px-4 hover:bg-blue-900 rounded-lg transition-all duration-300 text-blue-200 hover:text-white transform hover:translate-x-1">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+            <a href="profil_PO.html" class="sidebar-menu-item flex items-center space-x-3.5 py-3.5 px-4 hover:bg-blue-900 rounded-xl transition-all duration-300 text-white transform hover:translate-x-1">
+                <svg class="w-6 h-6 text-sky-300 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
                 <span>Profil</span>
             </a>
         </nav>
+
         <div class="p-4 border-t border-blue-900">
-            <button id="btnLogout" class="w-full bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-lg transition-all duration-300 active:scale-95 hover:shadow-lg font-medium flex justify-center items-center group">
-                <svg class="w-5 h-5 mr-2 transform transition-transform duration-300 group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
-                Logout
+            <button id="btnLogout" class="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl transition-all duration-300 active:scale-95 hover:shadow-lg text-base font-bold tracking-wide flex justify-center items-center group">
+                <svg class="w-5 h-5 mr-2.5 transform transition-transform duration-300 group-hover:-translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                Keluar
             </button>
         </div>
     </aside>
 
     <!-- Area Utama -->
-    <main class="flex-1 flex flex-col h-screen overflow-hidden">
-        <!-- Topbar -->
+    <main class="flex-1 min-w-0 flex flex-col h-screen overflow-hidden">
+        <!-- Bilah Atas -->
         <header class="bg-white shadow-sm h-20 flex items-center justify-between px-8 z-10 border-b border-slate-200 no-print">
-            <h2 class="text-2xl font-bold text-slate-800">Laporan Kegiatan</h2>
-            <div class="flex items-center space-x-4 bg-slate-50 px-4 py-2 rounded-full border border-slate-200">
-                <span class="text-sm text-slate-600">Halo, <strong id="namaUser" class="text-blue-700">Memuat...</strong></span>
-                <div class="w-10 h-10 bg-sky-500 rounded-full flex items-center justify-center text-white font-bold shadow-inner" id="inisialUser">-</div>
+            <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Laporan Kegiatan Bongkar Muat</h2>
+            <div class="flex items-center space-x-4 bg-slate-50 hover:bg-white px-4 py-2 rounded-full border border-slate-300 transition-colors duration-300 cursor-default">
+                <span class="text-base font-semibold text-slate-800">Petugas: <strong id="namaUser" class="text-blue-700 font-bold">Memuat...</strong></span>
+                <div class="w-10 h-10 bg-sky-600 rounded-full flex items-center justify-center text-white text-base font-bold shadow-inner transition-transform duration-300 hover:scale-110" id="inisialUser">-</div>
             </div>
         </header>
 
@@ -96,26 +117,42 @@
         <div class="flex-1 overflow-y-auto p-8">
             
             <!-- Filter & Aksi -->
-            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 mb-6 flex flex-col lg:flex-row justify-between items-end gap-4 no-print">
-                <div class="flex flex-col sm:flex-row flex-wrap gap-4 w-full lg:w-auto">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 mb-6 flex flex-col xl:flex-row justify-between items-end gap-4 no-print">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 w-full xl:w-auto flex-1">
                     <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1" for="f-dari">Dari Tanggal</label>
-                        <input type="date" id="f-dari" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
+                        <label class="block text-sm font-bold text-slate-900 mb-1.5" for="f-dari">Dari Tanggal</label>
+                        <input type="date" id="f-dari" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-base font-semibold text-slate-900 focus:ring-2 focus:ring-sky-500 outline-none transition bg-white">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1" for="f-sampai">Sampai Tanggal</label>
-                        <input type="date" id="f-sampai" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
+                        <label class="block text-sm font-bold text-slate-900 mb-1.5" for="f-sampai">Sampai Tanggal</label>
+                        <input type="date" id="f-sampai" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-base font-semibold text-slate-900 focus:ring-2 focus:ring-sky-500 outline-none transition bg-white">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1" for="f-status">Status Laporan</label>
-                        <select id="f-status" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition bg-white">
+                        <label class="block text-sm font-bold text-slate-900 mb-1.5" for="f-status">Status Verifikasi</label>
+                        <select id="f-status" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-base font-bold text-slate-900 focus:ring-2 focus:ring-sky-500 outline-none transition bg-white">
                             <option value="terverifikasi">Terverifikasi (Disetujui)</option>
                             <option value="semua">Semua (Kecuali Ditolak)</option>
                         </select>
                     </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-900 mb-1.5" for="f-kegiatan">Kegiatan</label>
+                        <select id="f-kegiatan" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-base font-bold text-slate-900 focus:ring-2 focus:ring-sky-500 outline-none transition bg-white">
+                            <option value="semua">Semua Kegiatan</option>
+                            <option value="bongkar">Bongkar</option>
+                            <option value="muat">Muat</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-900 mb-1.5" for="f-pembayaran">Pembayaran</label>
+                        <select id="f-pembayaran" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-base font-bold text-slate-900 focus:ring-2 focus:ring-sky-500 outline-none transition bg-white">
+                            <option value="semua">Semua Status</option>
+                            <option value="Lunas">Lunas</option>
+                            <option value="Belum Lunas">Belum Lunas</option>
+                        </select>
+                    </div>
                 </div>
-                <button id="btnCetak" class="w-full lg:w-auto bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg font-bold shadow-md transition-all duration-300 active:scale-95 flex items-center justify-center group">
-                    <svg class="w-5 h-5 mr-2 transform transition-transform group-hover:-translate-y-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                <button id="btnCetak" class="w-full xl:w-auto bg-blue-700 hover:bg-blue-800 text-white px-6 py-2.5 rounded-xl text-base font-bold shadow-md transition-all duration-300 active:scale-95 flex items-center justify-center group whitespace-nowrap">
+                    <svg class="w-5 h-5 mr-2 transform transition-transform group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
                     Cetak Laporan
                 </button>
             </div>
@@ -123,88 +160,92 @@
             <!-- Area Laporan -->
             <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden print-area">
                 <!-- Header Laporan -->
-                <div class="p-6 border-b border-slate-200 text-center">
-                    <h3 class="text-2xl font-bold text-slate-800 uppercase tracking-widest mb-1">Laporan Bongkar Muat</h3>
-                    <p class="text-slate-600 font-medium">PT Pelabuhan Indonesia (Persero) Regional 4 Cabang Manado</p>
-                    <p class="text-sm text-slate-500 mt-2" id="periodeTeks">Periode: ...</p>
+                <div class="p-6 border-b border-slate-200 text-center bg-slate-50">
+                    <h3 class="text-2xl font-bold text-slate-900 uppercase tracking-widest mb-1">Laporan Bongkar Muat</h3>
+                    <p class="text-slate-800 font-bold">PT Pelabuhan Indonesia (Persero) Regional 4 Cabang Manado</p>
+                    <p class="text-sm font-semibold text-slate-700 mt-2" id="periodeTeks">Periode: ...</p>
                 </div>
 
                 <!-- Tabel Laporan -->
                 <div class="overflow-x-auto p-4">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="bg-slate-100 text-slate-700 text-sm border-y border-slate-300">
-                                <th class="p-3 font-semibold border-r border-slate-200">Waktu</th>
-                                <th class="p-3 font-semibold border-r border-slate-200">Nama Kapal</th>
-                                <th class="p-3 font-semibold border-r border-slate-200">Kegiatan</th>
-                                <th class="p-3 font-semibold border-r border-slate-200">Dermaga</th>
-                                <th class="p-3 font-semibold text-right border-r border-slate-200">Jumlah Barang</th>
-                                <th class="p-3 font-semibold text-right border-r border-slate-200">Berat Total</th>
-                                <th class="p-3 font-semibold text-right border-r border-slate-200">Harga Total</th>
-                                <th class="p-3 font-semibold text-center border-r border-slate-200">Keterangan</th>
-                                <th class="p-3 font-semibold text-center no-print">Aksi</th>
+                            <tr class="bg-slate-100 text-slate-900 text-base border-y border-slate-300">
+                                <th class="p-3.5 font-bold border-r border-slate-200">Waktu</th>
+                                <th class="p-3.5 font-bold border-r border-slate-200">Nama Kapal & Rute</th>
+                                <th class="p-3.5 font-bold border-r border-slate-200">Kegiatan</th>
+                                <th class="p-3.5 font-bold border-r border-slate-200">Dermaga</th>
+                                <th class="p-3.5 font-bold text-right border-r border-slate-200">Jumlah Barang</th>
+                                <th class="p-3.5 font-bold text-right border-r border-slate-200">Berat Total</th>
+                                <th class="p-3.5 font-bold text-right border-r border-slate-200">Harga Total</th>
+                                <th class="p-3.5 font-bold text-center border-r border-slate-200">Keterangan</th>
+                                <th class="p-3.5 font-bold text-center no-print">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody id="rows">
+                        <tbody id="rows" class="text-base text-slate-900">
                             <tr>
-                                <td colspan="9" class="p-8 text-center text-slate-400">Memuat data laporan...</td>
+                                <td colspan="9" class="p-10 text-center text-slate-900 font-bold text-lg">Memuat data laporan...</td>
                             </tr>
                         </tbody>
-                        <tfoot id="foot" class="bg-slate-50 border-b-2 border-slate-400">
+                        <tfoot id="foot" class="bg-slate-100 border-y-2 border-slate-400 text-base">
                             <!-- Total -->
                         </tfoot>
                     </table>
                 </div>
                 
                 <!-- Empty State -->
-                <div id="emptyState" class="p-12 text-center flex flex-col items-center justify-center text-slate-400 hidden">
-                    <svg class="w-16 h-16 mb-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                    <p class="text-lg font-medium text-slate-500">Tidak ada data laporan</p>
-                    <p class="text-sm mt-1">Belum ada kegiatan yang sesuai pada periode atau filter ini.</p>
+                <div id="emptyState" class="p-12 text-center flex flex-col items-center justify-center text-slate-600 hidden">
+                    <svg class="w-16 h-16 mb-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    <p class="text-xl font-bold text-slate-900">Tidak ada data laporan</p>
+                    <p class="text-base font-semibold text-slate-700 mt-1">Belum ada kegiatan yang sesuai pada periode atau filter ini.</p>
                 </div>
             </div>
         </div>
     </main>
 
     <!-- Modal Detail Rincian Barang & Status -->
-    <dialog id="modalDetail" class="modal-pelindo rounded-xl p-0 w-[94%] max-w-lg shadow-2xl">
-        <div class="bg-white modal-box-flex rounded-xl overflow-hidden">
+    <dialog id="modalDetail" class="modal-pelindo rounded-2xl p-0 w-[94%] max-w-xl shadow-2xl border border-slate-200">
+        <div class="bg-white modal-box-flex rounded-2xl overflow-hidden">
             <!-- Header Modal -->
             <div class="p-5 border-b border-slate-200 flex justify-between items-center bg-slate-50 flex-shrink-0">
                 <div>
-                    <h2 class="text-lg font-bold text-slate-800">Detail Barang & Status</h2>
-                    <p class="text-xs text-slate-500 mt-0.5" id="modal-subjudul">-</p>
+                    <h2 class="text-xl font-bold text-slate-900">Detail Barang & Status Pembayaran</h2>
+                    <p class="text-sm font-bold text-slate-700 mt-0.5" id="modal-subjudul">-</p>
                 </div>
-                <button type="button" id="btnCloseModal" class="text-slate-400 hover:text-red-500 transition">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                </button>
+                <button type="button" id="btnCloseModal" class="text-slate-700 hover:text-red-600 transition p-1 font-bold text-lg">✕</button>
             </div>
             
             <!-- Body Modal -->
-            <div class="p-5 modal-scroll-area">
-                <h3 class="font-bold text-slate-700 mb-2 border-b pb-1">Rincian Barang:</h3>
-                <ul id="modal-rincian" class="list-disc list-inside text-sm text-slate-700 space-y-1.5 mb-4">
-                    <!-- Rincian akan dimuat di sini -->
-                </ul>
+            <div class="p-5 modal-scroll-area space-y-4">
+                <div id="modal-info-kapal" class="bg-sky-50 border border-sky-200 rounded-xl p-3.5 text-sm font-bold text-sky-950">
+                    -
+                </div>
 
-                <div class="bg-slate-50 p-4 rounded-lg space-y-2 border border-slate-200 mb-4">
-                    <div class="flex justify-between text-sm">
-                        <span class="text-slate-500">Total Barang:</span>
-                        <span id="modal-total-qty" class="font-bold text-slate-800">0</span>
+                <div>
+                    <h3 class="font-bold text-base text-slate-900 mb-2 border-b border-slate-200 pb-1.5">Rincian Muatan Barang:</h3>
+                    <ul id="modal-rincian" class="list-disc list-inside text-base text-slate-900 space-y-2">
+                        <!-- Rincian akan dimuat di sini -->
+                    </ul>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-xl space-y-2 border border-slate-300">
+                    <div class="flex justify-between text-base">
+                        <span class="font-semibold text-slate-700">Total Barang:</span>
+                        <span id="modal-total-qty" class="font-bold text-slate-900">0</span>
                     </div>
-                    <div class="flex justify-between text-sm">
-                        <span class="text-slate-500">Berat Total:</span>
-                        <span id="modal-total-berat" class="font-bold text-slate-800">0 Ton</span>
+                    <div class="flex justify-between text-base">
+                        <span class="font-semibold text-slate-700">Berat Total:</span>
+                        <span id="modal-total-berat" class="font-bold text-slate-900">0 Ton</span>
                     </div>
-                    <div class="flex justify-between text-sm border-t pt-2 mt-2">
-                        <span class="text-slate-500">Harga Total:</span>
-                        <span id="modal-total-harga" class="font-bold text-blue-700">Rp 0</span>
+                    <div class="flex justify-between text-base border-t border-slate-300 pt-2 mt-2">
+                        <span class="font-bold text-slate-900">Harga Total:</span>
+                        <span id="modal-total-harga" class="font-bold text-blue-700 text-lg">Rp 0</span>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-sm font-bold text-slate-700 mb-1" for="modal-status">Ubah Status Pembayaran:</label>
-                    <select id="modal-status" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition font-medium bg-white">
+                    <label class="block text-base font-bold text-slate-900 mb-1.5" for="modal-status">Ubah Status Pembayaran:</label>
+                    <select id="modal-status" class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-base font-bold text-slate-900 focus:ring-2 focus:ring-sky-500 outline-none transition bg-white">
                         <option value="Belum Lunas">Belum Lunas</option>
                         <option value="Lunas">Lunas</option>
                     </select>
@@ -212,9 +253,9 @@
             </div>
 
             <!-- Footer Modal -->
-            <div class="p-5 border-t border-slate-200 flex justify-end gap-3 bg-slate-50 flex-shrink-0">
-                <button type="button" id="btnBatalModal" class="px-4 py-2 text-slate-600 bg-white border border-slate-300 rounded-lg hover:bg-slate-100 transition font-medium">Batal</button>
-                <button type="button" id="btnSimpanStatus" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium shadow-sm active:scale-95">Simpan Status</button>
+            <div class="p-4 border-t border-slate-200 flex justify-end gap-3 bg-slate-50 flex-shrink-0">
+                <button type="button" id="btnBatalModal" class="px-5 py-2.5 text-slate-900 bg-white border border-slate-300 rounded-xl hover:bg-slate-100 transition text-base font-bold">Batal</button>
+                <button type="button" id="btnSimpanStatus" class="px-5 py-2.5 bg-blue-700 text-white rounded-xl hover:bg-blue-800 transition text-base font-bold shadow-sm active:scale-95">Simpan Status</button>
             </div>
         </div>
     </dialog>
@@ -266,6 +307,20 @@
                 .replace(/'/g, '&#039;');
         }
 
+        function normalisasiKeyKapal(nama) {
+            return String(nama || '')
+                .trim()
+                .toLowerCase()
+                .replace(/^km\.\s*/i, 'km. ')
+                .replace(/\s+/g, ' ');
+        }
+
+        function formatKapasitasTeks(kapasitasRaw) {
+            const teks = String(kapasitasRaw || '').trim();
+            if (!teks) return '';
+            return /ton/i.test(teks) ? teks : `${teks} Ton`;
+        }
+
         // Ambil tanggal lokal YYYY-MM-DD (menghindari pergeseran zona waktu UTC)
         function toLocalDateStr(isoString) {
             const d = new Date(isoString);
@@ -301,15 +356,29 @@
             }).format(Number(angka) || 0);
         }
 
-        function ekstrakDermaga(catatan, namaKapal) {
+        function ekstrakInfoKapal(catatan, namaKapal) {
+            const infoMaster = petaKapal[normalisasiKeyKapal(namaKapal)] || {};
+            let dermaga = '';
+            let rute = '';
+
             if (catatan) {
-                const match = catatan.match(/Dermaga:\s*([^,\n]+)/i);
-                if (match && match[1]) {
-                    return match[1].trim();
+                const matchDermaga = catatan.match(/Dermaga:\s*([^,|\n]+)/i);
+                if (matchDermaga && matchDermaga[1]) {
+                    dermaga = matchDermaga[1].trim();
+                }
+
+                const matchAsal = catatan.match(/Asal:\s*([^,|\n]+)/i);
+                const matchTujuan = catatan.match(/Tujuan:\s*([^,|\n]+)/i);
+                if (matchAsal && matchTujuan) {
+                    rute = `${matchAsal[1].trim()} - ${matchTujuan[1].trim()}`;
                 }
             }
-            const infoKapal = petaKapal[String(namaKapal || '').trim().toLowerCase()];
-            return infoKapal?.dermaga || '-';
+
+            return {
+                dermaga: dermaga || infoMaster.dermaga || '-',
+                destinasi: rute || infoMaster.destinasi || '',
+                kapasitas: formatKapasitasTeks(infoMaster.kapasitas)
+            };
         }
 
         // Mengurai string jenis_barang: "Nama Barang - 12 Dos (Pemilik: Anya, Ket: Baik)"
@@ -359,20 +428,25 @@
                     ? ''
                     : `${toLocalDateStr(row.created_at)} ${String(waktuObj.getHours()).padStart(2, '0')}:${String(waktuObj.getMinutes()).padStart(2, '0')}`;
 
-                const groupKey = `${row.nama_kapal}|${row.jenis_kegiatan}|${row.petugas_id || ''}|${row.catatan || ''}|${waktuKey}`;
+                const statusVerif = String(row.status || 'pending').toLowerCase();
+                const groupKey = `${row.nama_kapal}|${row.jenis_kegiatan}|${row.petugas_id || ''}|${statusVerif}|${waktuKey}`;
+                const legacyKey = `${row.nama_kapal}|${row.jenis_kegiatan}|${row.petugas_id || ''}|${row.catatan || ''}|${waktuKey}`;
                 const itemParsed = parseRincianBarang(row.jenis_barang, row.berat_ton);
 
                 if (!groups[groupKey]) {
+                    const infoKapal = ekstrakInfoKapal(row.catatan, row.nama_kapal);
                     groups[groupKey] = {
                         id: groupKey,
                         waktu: row.created_at,
                         nama_kapal: row.nama_kapal,
                         jenis_kegiatan: String(row.jenis_kegiatan || '').toLowerCase(),
-                        dermaga: ekstrakDermaga(row.catatan, row.nama_kapal),
-                        nama_petugas: row.nama_petugas || '-',
+                        dermaga: infoKapal.dermaga,
+                        destinasi: infoKapal.destinasi,
+                        kapasitas: infoKapal.kapasitas,
+                        nama_petugas: row.nama_petugas || row.nama_lengkap || '-',
                         catatan: row.catatan || '-',
-                        status_verifikasi: String(row.status || 'pending').toLowerCase(),
-                        status: statusPembayaranMap[groupKey] || 'Belum Lunas',
+                        status_verifikasi: statusVerif,
+                        status: statusPembayaranMap[groupKey] || statusPembayaranMap[legacyKey] || 'Belum Lunas',
                         berat_ton: 0,
                         harga_total: 0,
                         rincian: []
@@ -391,29 +465,25 @@
             try {
                 const headers = { 'Authorization': `Bearer ${token}` };
 
-                // 1. Muat Master Barang (untuk harga satuan)
-                const kandidatBarang = [`${API_BASE_URL}/jenis-barang`, `${API_BASE_URL}/jenis_barang`, `${API_BASE_URL}/barang`];
-                for (const url of kandidatBarang) {
-                    const resBarang = await fetch(url, { headers });
-                    if (resBarang.ok) {
-                        const jsonBarang = await resBarang.json();
-                        const listBarang = Array.isArray(jsonBarang) ? jsonBarang : (jsonBarang.data || []);
-                        petaMasterBarang = {};
-                        listBarang.forEach(b => {
-                            petaMasterBarang[String(b.nama || '').trim().toLowerCase()] = b;
-                        });
-                        break;
-                    }
+                // 1. Muat Master Barang (untuk harga satuan per kemasan)
+                const resBarang = await fetch(`${API_BASE_URL}/jenis-barang`, { headers });
+                if (resBarang.ok) {
+                    const jsonBarang = await resBarang.json();
+                    const listBarang = Array.isArray(jsonBarang) ? jsonBarang : (jsonBarang.data || []);
+                    petaMasterBarang = {};
+                    listBarang.forEach(b => {
+                        petaMasterBarang[String(b.nama || '').trim().toLowerCase()] = b;
+                    });
                 }
 
-                // 2. Muat Master Kapal (cadangan info dermaga)
+                // 2. Muat Master Kapal (untuk destinasi, kapasitas kapal, dan dermaga)
                 const resKapal = await fetch(`${API_BASE_URL}/kapal`, { headers });
                 if (resKapal.ok) {
                     const jsonKapal = await resKapal.json();
                     const listKapal = Array.isArray(jsonKapal) ? jsonKapal : (jsonKapal.data || []);
                     petaKapal = {};
                     listKapal.forEach(k => {
-                        petaKapal[String(k.nama || '').trim().toLowerCase()] = k;
+                        petaKapal[normalisasiKeyKapal(k.nama)] = k;
                     });
                 }
 
@@ -431,7 +501,7 @@
                 console.error(error);
                 tableBody.innerHTML = `
                     <tr>
-                        <td colspan="9" class="p-8 text-center text-red-500 font-medium">
+                        <td colspan="9" class="p-8 text-center text-red-700 font-bold text-lg">
                             Gagal memuat laporan: ${escapeHtml(error.message)}
                         </td>
                     </tr>
@@ -466,26 +536,34 @@
                 totalSemuaBarang += totalQty;
 
                 const badgeJenis = row.jenis_kegiatan === 'bongkar' 
-                    ? '<span class="text-green-600 font-bold uppercase text-xs">Bongkar</span>'
-                    : '<span class="text-orange-500 font-bold uppercase text-xs">Muat</span>';
+                    ? '<span class="inline-block bg-green-100 text-green-900 px-2.5 py-1 rounded-md font-bold uppercase text-xs">Bongkar</span>'
+                    : '<span class="inline-block bg-orange-100 text-orange-900 px-2.5 py-1 rounded-md font-bold uppercase text-xs">Muat</span>';
 
                 const badgeStatus = row.status === 'Lunas'
-                    ? '<span class="bg-green-100 text-green-700 py-1 px-3 rounded-full text-xs font-bold">Lunas</span>'
-                    : '<span class="bg-red-100 text-red-700 py-1 px-3 rounded-full text-xs font-bold">Belum Lunas</span>';
+                    ? '<span class="inline-block bg-green-100 text-green-900 py-1 px-3 rounded-full text-xs font-bold">Lunas</span>'
+                    : '<span class="inline-block bg-red-100 text-red-900 py-1 px-3 rounded-full text-xs font-bold">Belum Lunas</span>';
+
+                const infoSubKapal = [
+                    row.destinasi ? `Rute: ${escapeHtml(row.destinasi)}` : '',
+                    row.kapasitas ? `Kapasitas: ${escapeHtml(row.kapasitas)}` : ''
+                ].filter(Boolean).join(' • ');
 
                 html += `
-                    <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors duration-200">
-                        <td class="p-3 text-sm text-slate-700 whitespace-nowrap border-r border-slate-200">${formatTanggal(row.waktu)}</td>
-                        <td class="p-3 font-medium text-slate-800 border-r border-slate-200">${escapeHtml(row.nama_kapal)}</td>
-                        <td class="p-3 border-r border-slate-200">${badgeJenis}</td>
-                        <td class="p-3 text-sm text-slate-600 border-r border-slate-200">${escapeHtml(row.dermaga)}</td>
-                        <td class="p-3 font-medium text-slate-800 text-right border-r border-slate-200">${totalQty} Kemasan</td>
-                        <td class="p-3 font-medium text-slate-800 text-right border-r border-slate-200">${row.berat_ton.toFixed(2)} Ton</td>
-                        <td class="p-3 font-medium text-slate-800 text-right border-r border-slate-200">${formatRupiah(row.harga_total)}</td>
-                        <td class="p-3 text-center border-r border-slate-200">${badgeStatus}</td>
-                        <td class="p-3 text-center no-print">
-                            <button type="button" data-id="${escapeHtml(row.id)}" class="btn-detail text-slate-400 hover:text-blue-600 transition-transform duration-200 hover:scale-125" title="Lihat Rincian">
-                                <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                    <tr class="border-b border-slate-200 hover:bg-slate-50 transition-colors duration-200">
+                        <td class="p-3.5 text-sm font-semibold text-slate-900 whitespace-nowrap border-r border-slate-200">${formatTanggal(row.waktu)}</td>
+                        <td class="p-3.5 border-r border-slate-200">
+                            <p class="font-bold text-slate-900">${escapeHtml(row.nama_kapal)}</p>
+                            ${infoSubKapal ? `<p class="text-xs font-semibold text-slate-700 mt-0.5">${infoSubKapal}</p>` : ''}
+                        </td>
+                        <td class="p-3.5 border-r border-slate-200">${badgeJenis}</td>
+                        <td class="p-3.5 text-sm font-bold text-slate-900 border-r border-slate-200 whitespace-nowrap">${escapeHtml(row.dermaga)}</td>
+                        <td class="p-3.5 font-bold text-slate-900 text-right border-r border-slate-200 whitespace-nowrap">${totalQty} Kemasan</td>
+                        <td class="p-3.5 font-bold text-slate-900 text-right border-r border-slate-200 whitespace-nowrap">${row.berat_ton.toFixed(2)} Ton</td>
+                        <td class="p-3.5 font-bold text-green-800 text-right border-r border-slate-200 whitespace-nowrap">${formatRupiah(row.harga_total)}</td>
+                        <td class="p-3.5 text-center border-r border-slate-200 whitespace-nowrap">${badgeStatus}</td>
+                        <td class="p-3.5 text-center no-print">
+                            <button type="button" data-id="${escapeHtml(row.id)}" class="btn-detail text-slate-600 hover:text-blue-700 transition-transform duration-200 hover:scale-125" title="Lihat Rincian & Status Pembayaran">
+                                <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                             </button>
                         </td>
                     </tr>
@@ -496,10 +574,10 @@
             // Footer (Total)
             tableFoot.innerHTML = `
                 <tr>
-                    <td colspan="4" class="p-3 text-right font-bold text-slate-800 uppercase border-r border-slate-200">Total</td>
-                    <td class="p-3 text-right font-bold text-slate-800 border-r border-slate-200">${totalSemuaBarang} Kemasan</td>
-                    <td class="p-3 text-right font-bold text-slate-800 border-r border-slate-200">${totalBerat.toFixed(2)} Ton</td>
-                    <td class="p-3 text-right font-bold text-blue-700 border-r border-slate-200">${formatRupiah(totalHarga)}</td>
+                    <td colspan="4" class="p-3.5 text-right font-bold text-slate-900 uppercase border-r border-slate-200">Total Keseluruhan</td>
+                    <td class="p-3.5 text-right font-bold text-slate-900 border-r border-slate-200 whitespace-nowrap">${totalSemuaBarang} Kemasan</td>
+                    <td class="p-3.5 text-right font-bold text-slate-900 border-r border-slate-200 whitespace-nowrap">${totalBerat.toFixed(2)} Ton</td>
+                    <td class="p-3.5 text-right font-bold text-blue-800 border-r border-slate-200 whitespace-nowrap">${formatRupiah(totalHarga)}</td>
                     <td class="border-r border-slate-200"></td>
                     <td class="no-print"></td>
                 </tr>
@@ -521,10 +599,17 @@
             currentEditId = id;
             document.getElementById('modal-subjudul').textContent = `${row.nama_kapal} • ${row.dermaga} (${formatTanggal(row.waktu)})`;
 
+            const detailKapalList = [
+                `Kegiatan: ${row.jenis_kegiatan.toUpperCase()}`,
+                row.destinasi ? `Destinasi: ${row.destinasi}` : '',
+                row.kapasitas ? `Kapasitas Kapal: ${row.kapasitas}` : ''
+            ].filter(Boolean);
+            document.getElementById('modal-info-kapal').textContent = detailKapalList.join('  •  ');
+
             const rincianHtml = row.rincian.map(item => {
                 const infoPemilik = item.pemilik ? ` — Pemilik: <strong>${escapeHtml(item.pemilik)}</strong>` : '';
                 const infoHarga = item.harga_satuan > 0
-                    ? ` <span class="text-slate-500">( ${formatRupiah(item.harga_satuan)} = ${formatRupiah(item.subtotal_harga)})</span>`
+                    ? ` <span class="text-slate-700 font-semibold">( ${formatRupiah(item.harga_satuan)} = ${formatRupiah(item.subtotal_harga)})</span>`
                     : '';
                 return `<li><strong>${item.qty} ${escapeHtml(item.kemasan)}</strong> ${escapeHtml(item.nama)}${infoPemilik}${infoHarga}</li>`;
             }).join('');
@@ -559,6 +644,8 @@
             const dari = document.getElementById('f-dari').value;
             const sampai = document.getElementById('f-sampai').value;
             const modeStatus = document.getElementById('f-status').value;
+            const modeKegiatan = document.getElementById('f-kegiatan').value;
+            const modePembayaran = document.getElementById('f-pembayaran').value;
 
             const filtered = laporanData.filter(row => {
                 const tglRow = toLocalDateStr(row.waktu);
@@ -573,7 +660,10 @@
                     ? isDisetujui
                     : !isDitolak;
 
-                return matchDari && matchSampai && matchStatus;
+                const matchKegiatan = modeKegiatan === 'semua' || row.jenis_kegiatan === modeKegiatan;
+                const matchPembayaran = modePembayaran === 'semua' || row.status === modePembayaran;
+
+                return matchDari && matchSampai && matchStatus && matchKegiatan && matchPembayaran;
             });
 
             filtered.sort((a, b) => new Date(b.waktu) - new Date(a.waktu));
@@ -589,6 +679,8 @@
         document.getElementById('f-dari').addEventListener('change', filterData);
         document.getElementById('f-sampai').addEventListener('change', filterData);
         document.getElementById('f-status').addEventListener('change', filterData);
+        document.getElementById('f-kegiatan').addEventListener('change', filterData);
+        document.getElementById('f-pembayaran').addEventListener('change', filterData);
         
         document.getElementById('btnCetak').addEventListener('click', () => {
             window.print();

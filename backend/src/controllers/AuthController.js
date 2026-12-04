@@ -12,6 +12,10 @@ class AuthController extends BaseController {
         this.login = this.login.bind(this);
         this.updateProfil = this.updateProfil.bind(this);
         this.updatePassword = this.updatePassword.bind(this);
+        this.getAllPetugasLapangan = this.getAllPetugasLapangan.bind(this);
+        this.createPetugasLapangan = this.createPetugasLapangan.bind(this);
+        this.updatePetugasLapangan = this.updatePetugasLapangan.bind(this);
+        this.deletePetugasLapangan = this.deletePetugasLapangan.bind(this);
     }
 
     async login(req, res) {
@@ -68,6 +72,63 @@ class AuthController extends BaseController {
 
             await user.updatePassword(password_lama, password_baru);
             return this.sendJson(res, { message: 'Kata sandi berhasil diubah!' });
+        } catch (error) {
+            return this.sendError(res, error, 400);
+        }
+    }
+
+    async getAllPetugasLapangan(req, res) {
+        try {
+            const rows = await this.userModel.findAllPetugasLapangan();
+            return this.sendJson(res, rows);
+        } catch (error) {
+            return this.sendError(res, error, 500);
+        }
+    }
+
+    async createPetugasLapangan(req, res) {
+        try {
+            const petugas = new this.userModel({
+                username: req.body.username,
+                nama_lengkap: req.body.nama_lengkap,
+                password: req.body.password,
+                role: 'petugas_lapangan'
+            });
+
+            const saved = await petugas.savePetugasLapangan();
+            return this.sendJson(res, {
+                message: 'Petugas lapangan baru berhasil ditambahkan!',
+                data: saved.toJSON()
+            }, 201);
+        } catch (error) {
+            return this.sendError(res, error, 400);
+        }
+    }
+
+    async updatePetugasLapangan(req, res) {
+        try {
+            const petugas = new this.userModel({
+                id: req.params.id,
+                username: req.body.username,
+                nama_lengkap: req.body.nama_lengkap,
+                password: req.body.password || '',
+                role: 'petugas_lapangan'
+            });
+
+            const updated = await petugas.updatePetugasLapangan();
+            return this.sendJson(res, {
+                message: 'Data petugas lapangan berhasil diperbarui!',
+                data: updated.toJSON()
+            });
+        } catch (error) {
+            return this.sendError(res, error, 400);
+        }
+    }
+
+    async deletePetugasLapangan(req, res) {
+        try {
+            await this.userModel.deletePetugasLapangan(req.params.id);
+            return this.sendJson(res, { message: 'Akun petugas lapangan berhasil dihapus!' });
         } catch (error) {
             return this.sendError(res, error, 400);
         }

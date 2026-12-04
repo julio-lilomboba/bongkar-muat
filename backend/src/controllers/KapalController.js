@@ -32,8 +32,9 @@ class KapalController extends BaseController {
         try {
             const kapal = new this.kapalModel({
                 nama: req.body.nama,
-                dermaga: req.body.dermaga,
-                kapasitas: req.body.kapasitas
+                destinasi: req.body.destinasi,
+                kapasitas: req.body.kapasitas,
+                dermaga: req.body.dermaga
             });
 
             const saved = await kapal.save();
@@ -51,8 +52,9 @@ class KapalController extends BaseController {
             const kapal = new this.kapalModel({
                 id: req.params.id,
                 nama: req.body.nama,
-                dermaga: req.body.dermaga,
-                kapasitas: req.body.kapasitas
+                destinasi: req.body.destinasi,
+                kapasitas: req.body.kapasitas,
+                dermaga: req.body.dermaga
             });
 
             const updated = await kapal.update();

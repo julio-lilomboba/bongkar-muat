@@ -22,14 +22,20 @@ class JenisBarang extends BaseModel {
 
     // Override method validate() dari BaseModel (Polimorfisme)
     validate() {
-        if (!this.nama.trim() || !this.kemasan.trim()) {
-            throw new Error('Nama barang dan jenis kemasan wajib diisi');
+        const namaBersih = this.nama.trim();
+        const kemasanBersih = this.kemasan.trim().replace(/\s{2,}/g, ' ');
+
+        if (!namaBersih || !kemasanBersih) {
+            throw new Error('Jenis barang dan satuan kemasan wajib diisi');
+        }
+        if (!/^[A-Za-z]+(?:\s+[A-Za-z]+)*$/.test(kemasanBersih)) {
+            throw new Error('Satuan kemasan hanya boleh menggunakan huruf dan spasi tanpa angka atau simbol');
         }
         if (this.faktor_berat <= 0) {
-            throw new Error('Faktor berat (Ton) harus lebih dari 0');
+            throw new Error('Berat per kemasan (Ton) harus lebih dari 0');
         }
         if (this.harga < 0) {
-            throw new Error('Harga satuan tidak boleh bernilai negatif');
+            throw new Error('Harga per kemasan tidak boleh bernilai negatif');
         }
         return true;
     }
@@ -48,7 +54,7 @@ class JenisBarang extends BaseModel {
              VALUES ($1, $2, $3, $4, $5) RETURNING *`,
             [
                 this.nama.trim(),
-                this.kemasan.trim(),
+                this.kemasan.trim().replace(/\s{2,}/g, ' '),
                 this.faktor_berat,
                 this.harga,
                 this.kategori.trim() || 'Umum'
@@ -65,7 +71,7 @@ class JenisBarang extends BaseModel {
              WHERE id = $6 RETURNING *`,
             [
                 this.nama.trim(),
-                this.kemasan.trim(),
+                this.kemasan.trim().replace(/\s{2,}/g, ' '),
                 this.faktor_berat,
                 this.harga,
                 this.kategori.trim() || 'Umum',
