@@ -2,172 +2,63 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Riwayat Pengiriman - Petugas Lapangan</title>
     <link rel="stylesheet" href="css/style.css">
-    <style>
-        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
-    </style>
 </head>
-<body class="bg-slate-100 min-h-screen font-sans pb-14 text-base">
+<body class="bg-slate-100 min-h-screen font-sans pb-12 text-base">
 
-    <!-- Bilah Atas -->
+    <!-- Topbar -->
     <header class="bg-sky-600 text-white p-4 shadow-md sticky top-0 z-40 flex justify-between items-center">
         <div class="flex items-center space-x-3">
             <a href="dashboard_PL.html" class="bg-white/20 hover:bg-white/30 p-2.5 rounded-xl transition" title="Kembali ke Dasbor">
-                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
                 </svg>
             </a>
             <div>
-                <h1 class="text-sm font-medium text-sky-100 uppercase tracking-wider">Riwayat Pengiriman</h1>
+                <h1 class="text-xs font-bold text-sky-100 uppercase tracking-wider">Riwayat Pengiriman</h1>
                 <p class="text-lg font-bold" id="namaUser">Memuat...</p>
             </div>
         </div>
 
-        <a href="Input_kegiatan_PL.html" class="bg-white text-sky-700 hover:bg-sky-50 px-4 py-2.5 rounded-xl transition flex items-center space-x-1.5 shadow-sm">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+        <a href="Input_kegiatan_PL.html" class="bg-white text-sky-700 hover:bg-sky-50 px-4 py-2 rounded-xl font-bold text-sm shadow-sm transition flex items-center space-x-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
             </svg>
-            <span class="text-base font-bold">Catat Baru</span>
+            <span>Catat Baru</span>
         </a>
     </header>
 
-    <main class="max-w-7xl mx-auto p-4 mt-2">
-        <!-- Header & Penyaring Status -->
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div>
-                <h2 class="text-xl font-bold text-slate-800">Daftar Laporan per Kapal</h2>
-                <p class="text-base text-slate-500 mt-0.5">Seluruh barang dalam satu pengiriman kapal dikelompokkan dalam satu baris.</p>
-            </div>
-
-            <div class="flex flex-wrap gap-2" id="filterContainer">
-                <button type="button" data-filter="semua" class="filter-btn bg-sky-600 text-white px-4 py-2 rounded-xl text-base font-bold transition">
-                    Semua
-                </button>
-                <button type="button" data-filter="pending" class="filter-btn bg-slate-100 text-slate-600 hover:bg-slate-200 px-4 py-2 rounded-xl text-base font-bold transition">
-                    Menunggu
-                </button>
-                <button type="button" data-filter="disetujui" class="filter-btn bg-slate-100 text-slate-600 hover:bg-slate-200 px-4 py-2 rounded-xl text-base font-bold transition">
-                    Disetujui
-                </button>
-                <button type="button" data-filter="ditolak" class="filter-btn bg-slate-100 text-slate-600 hover:bg-slate-200 px-4 py-2 rounded-xl text-base font-bold transition">
-                    Ditolak
-                </button>
-            </div>
-        </div>
-
-        <!-- Tabel Riwayat -->
+    <main class="max-w-5xl mx-auto p-4 sm:p-6 mt-2">
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="bg-slate-50 border-b border-slate-200 text-slate-700 text-sm uppercase tracking-wider">
-                            <th class="py-4 px-4 font-bold">No</th>
-                            <th class="py-4 px-4 font-bold">Waktu</th>
-                            <th class="py-4 px-4 font-bold">Kapal & Kegiatan</th>
-                            <th class="py-4 px-4 font-bold">Jumlah Barang</th>
-                            <th class="py-4 px-4 font-bold text-right">Tonase</th>
-                            <th class="py-4 px-4 font-bold">Status & Catatan</th>
-                            <th class="py-4 px-4 font-bold text-center">Aksi</th>
+                        <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                            <th class="p-4 font-bold w-14">No</th>
+                            <th class="p-4 font-bold">Waktu</th>
+                            <th class="p-4 font-bold">Kapal & Kegiatan</th>
+                            <th class="p-4 font-bold">Jumlah Barang</th>
+                            <th class="p-4 font-bold text-right">Tonase</th>
+                            <th class="p-4 font-bold">Status & Catatan</th>
+                            <th class="p-4 font-bold text-center w-44">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody id="tabelRiwayatBody" class="divide-y divide-slate-200 text-base text-slate-700">
+                    <tbody id="rows" class="divide-y divide-slate-200 text-slate-700">
                         <tr>
-                            <td colspan="7" class="py-12 text-center text-base text-slate-400">Memuat data riwayat...</td>
+                            <td colspan="7" class="p-8 text-center text-slate-400">Memuat riwayat pengiriman...</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
+
+            <div id="emptyState" class="p-12 text-center text-slate-400 hidden">
+                <p class="text-lg font-bold text-slate-500">Belum ada riwayat pengiriman</p>
+                <p class="text-sm mt-1">Klik tombol <strong>Catat Baru</strong> untuk mulai menginput kegiatan bongkar muat.</p>
+            </div>
         </div>
     </main>
-
-    <!-- MODAL UBAH LAPORAN DITOLAK -->
-    <dialog id="modalEdit" class="rounded-2xl p-0 w-[94%] max-w-lg backdrop:bg-slate-900/60 fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 shadow-2xl">
-        <form id="formEdit" class="bg-white flex flex-col rounded-2xl overflow-hidden">
-            <div class="p-4 border-b border-slate-200 flex justify-between items-center bg-slate-50">
-                <h2 class="text-xl font-bold text-slate-800">Ubah Laporan Ditolak</h2>
-                <button type="button" onclick="tutupModalEdit()" class="text-slate-400 hover:text-red-500 p-1.5">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
-            </div>
-
-            <div class="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
-                <!-- Info Alasan Penolakan dari Operasional -->
-                <div id="boxAlasanTolak" class="bg-red-50 border border-red-200 rounded-xl p-3.5">
-                    <p class="text-sm font-bold text-red-700 uppercase">Catatan / Alasan Penolakan:</p>
-                    <p id="txtAlasanTolak" class="text-base text-red-800 mt-1">-</p>
-                </div>
-
-                <input type="hidden" id="edit-id">
-
-                <div>
-                    <label class="block text-base font-bold text-slate-700 mb-1.5">Nama Kapal</label>
-                    <select id="edit-kapal" required class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-base bg-white">
-                        <option value="" disabled>-- Pilih Kapal --</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block text-base font-bold text-slate-700 mb-1.5">Jenis Kegiatan</label>
-                    <select id="edit-kegiatan" required class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-base bg-white">
-                        <option value="bongkar">Bongkar</option>
-                        <option value="muat">Muat</option>
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block text-base font-bold text-slate-700 mb-1.5">Nama Pemilik Barang</label>
-                    <input type="text" id="edit-pemilik" required placeholder="Contoh: Pak Ari" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-base">
-                </div>
-
-                <div>
-                    <label class="block text-base font-bold text-slate-700 mb-1.5">Jenis Barang</label>
-                    <select id="edit-barang" required onchange="onUbahBarangEdit()" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-base bg-white">
-                        <option value="Air mineral (Aqua)|Dos|0.05">Air mineral (Aqua) - Dos (0.05 Ton)</option>
-                        <option value="Produk Nabati|Dos|0.02">Produk Nabati - Dos (0.02 Ton)</option>
-                        <option value="Beras|Karung|0.05">Beras - Karung (0.05 Ton)</option>
-                        <option value="Semen|Sak|0.05">Semen - Sak (0.05 Ton)</option>
-                        <option value="manual">Lainnya / Catat Manual</option>
-                    </select>
-                </div>
-
-                <div id="wrapNamaManual" class="hidden">
-                    <label class="block text-base font-bold text-slate-700 mb-1.5">Nama Barang Manual</label>
-                    <input type="text" id="edit-nama-manual" placeholder="Nama barang" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-base">
-                </div>
-
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-base font-bold text-slate-700 mb-1.5">Jumlah Kemasan</label>
-                        <input type="number" id="edit-qty" min="1" placeholder="0" oninput="hitungBeratEdit()" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-base">
-                    </div>
-                    <div>
-                        <label class="block text-base font-bold text-slate-700 mb-1.5">Total Berat (Ton)</label>
-                        <input type="number" id="edit-berat" step="0.01" min="0.01" required class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-base font-bold text-sky-700">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-base font-bold text-slate-700 mb-1.5">Keterangan (Kondisi)</label>
-                    <select id="edit-ket" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none text-base bg-white">
-                        <option value="Baik">Baik</option>
-                        <option value="Rusak Ringan">Rusak Ringan</option>
-                        <option value="Rusak Berat">Rusak Berat</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="p-4 border-t border-slate-200 flex justify-end gap-2.5 bg-slate-50">
-                <button type="button" onclick="tutupModalEdit()" class="px-5 py-3 text-slate-600 bg-white border border-slate-300 rounded-xl text-base font-bold">Batal</button>
-                <button type="submit" id="btnSimpanEdit" class="px-5 py-3 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-base font-bold shadow-sm active:scale-95">
-                    Simpan & Kirim Ulang
-                </button>
-            </div>
-        </form>
-    </dialog>
 
     <script>
         const host = window.location.hostname || 'localhost';
@@ -184,8 +75,7 @@
             document.getElementById('namaUser').textContent = user.nama_lengkap;
         }
 
-        let semuaDataRiwayat = [];
-        let filterAktif = 'semua';
+        let kelompokLaporanMap = {};
 
         function escapeHtml(text) {
             return String(text ?? '')
@@ -196,154 +86,205 @@
                 .replace(/'/g, '&#039;');
         }
 
-        function formatTanggal(isoString) {
-            if (!isoString) return '-';
-            const date = new Date(isoString);
-            return date.toLocaleString('id-ID', {
-                day: '2-digit',
-                month: 'short',
-                year: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit'
-            });
-        }
-
-        function getKunciTanggal(isoString) {
-            if (!isoString) return 'tanpa-tanggal';
+        function formatWaktu(isoString) {
             const d = new Date(isoString);
-            const y = d.getFullYear();
-            const m = String(d.getMonth() + 1).padStart(2, '0');
-            const day = String(d.getDate()).padStart(2, '0');
-            return `${y}-${m}-${day}`;
+            if (isNaN(d.getTime())) return '-';
+            const bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+            const tgl = String(d.getDate()).padStart(2, '0');
+            const bln = bulan[d.getMonth()];
+            const thn = d.getFullYear();
+            const jam = String(d.getHours()).padStart(2, '0');
+            const mnt = String(d.getMinutes()).padStart(2, '0');
+            return `${tgl} ${bln} ${thn}, ${jam}.${mnt}`;
         }
 
-        function isStatusDitolak(status) {
-            const s = String(status || '').toLowerCase();
-            return s === 'ditolak' || s === 'rejected';
-        }
+        function parseItemString(rawJenisBarang, beratTon) {
+            const teks = String(rawJenisBarang || '').trim();
+            let nama = teks;
+            let qty = 1;
+            let kemasan = 'Dos';
+            let pemilik = 'Umum';
+            let ket = 'Baik';
 
-        function isStatusDisetujui(status) {
-            const s = String(status || '').toLowerCase();
-            return s === 'disetujui' || s === 'diterima' || s === 'verified' || s === 'approved';
-        }
-
-        // Uraikan string jenis_barang menjadi komponen terstruktur
-        function parseRincianBarang(str) {
-            const text = String(str || '');
-            // Format: "Produk Nabati - 222 Dos (Pemilik: Sindi, Ket: Baik)"
-            const matchBaru = text.match(/^(.+?)\s*-\s*(\d+)\s+([a-zA-Z]+)\s*\(Pemilik:\s*(.+?),\s*Ket:\s*(.+?)\)$/i);
-            if (matchBaru) {
-                return {
-                    nama: matchBaru[1].trim(),
-                    qty: Number(matchBaru[2]),
-                    kemasan: matchBaru[3].trim(),
-                    pemilik: matchBaru[4].trim(),
-                    ket: matchBaru[5].trim()
-                };
+            const match = teks.match(/^(.+?)\s*-\s*(\d+(?:\.\d+)?)\s*([^\s(]+)(?:\s*\((.+)\))?$/);
+            if (match) {
+                nama = match[1].trim();
+                qty = Number(match[2]) || 1;
+                kemasan = match[3].trim();
+                const dalamKurung = match[4] || '';
+                const mPemilik = dalamKurung.match(/Pemilik:\s*([^,)]+)/i);
+                const mKet = dalamKurung.match(/Ket:\s*([^,)]+)/i);
+                if (mPemilik) pemilik = mPemilik[1].trim();
+                if (mKet) ket = mKet[1].trim();
             }
 
-            // Format lama tanpa angka kemasan
-            const matchLama = text.match(/^(.+?)\s*\(Pemilik(?:\/Merk)?:\s*(.+?),\s*Ket:\s*(.+?)\)$/i);
-            if (matchLama) {
-                return {
-                    nama: matchLama[1].trim(),
-                    qty: 0,
-                    kemasan: '',
-                    pemilik: matchLama[2].trim(),
-                    ket: matchLama[3].trim()
-                };
-            }
-
-            return { nama: text, qty: 0, kemasan: '', pemilik: '', ket: 'Baik' };
+            return {
+                nama,
+                qty,
+                kemasan,
+                pemilik,
+                ket,
+                berat_ton: Number(beratTon) || 0
+            };
         }
 
-        // Kelompokkan item-item menjadi 1 baris per Kapal + Kegiatan + Tanggal Pengiriman
-        function kelompokkanPerKapal(daftarItem) {
-            const petaGrup = new Map();
+        function kelompokkanPerKapal(rows) {
+            const groups = {};
 
-            daftarItem.forEach(item => {
-                const namaKapalNorm = String(item.nama_kapal || '').trim().toUpperCase();
-                const kegiatanNorm = String(item.jenis_kegiatan || '').trim().toLowerCase();
-                const tglNorm = getKunciTanggal(item.created_at);
-                const key = `${namaKapalNorm}|${kegiatanNorm}|${tglNorm}`;
+            rows.forEach(row => {
+                const d = new Date(row.created_at);
+                const waktuMenit = isNaN(d.getTime())
+                    ? ''
+                    : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 
-                if (!petaGrup.has(key)) {
-                    petaGrup.set(key, {
-                        key,
-                        nama_kapal: item.nama_kapal,
-                        jenis_kegiatan: item.jenis_kegiatan,
-                        created_at: item.created_at,
-                        items: [],
-                        total_ton: 0,
-                        total_kemasan: 0
-                    });
+                const statusLower = String(row.status || 'pending').toLowerCase();
+                const groupKey = `${row.nama_kapal}|${row.jenis_kegiatan}|${statusLower}|${waktuMenit}`;
+                const itemParsed = parseItemString(row.jenis_barang, row.berat_ton);
+
+                if (!groups[groupKey]) {
+                    groups[groupKey] = {
+                        groupKey,
+                        oldIds: [],
+                        waktu: row.created_at,
+                        nama_kapal: row.nama_kapal,
+                        jenis_kegiatan: String(row.jenis_kegiatan || '').toLowerCase(),
+                        status: statusLower,
+                        catatan: row.catatan || '',
+                        total_berat: 0,
+                        total_kemasan: 0,
+                        items: []
+                    };
                 }
 
-                const grup = petaGrup.get(key);
-                const parsed = parseRincianBarang(item.jenis_barang);
-
-                grup.items.push({
-                    ...item,
-                    parsed
+                groups[groupKey].oldIds.push(row.id);
+                groups[groupKey].total_berat += itemParsed.berat_ton;
+                groups[groupKey].total_kemasan += itemParsed.qty;
+                groups[groupKey].items.push({
+                    id: row.id,
+                    ...itemParsed
                 });
-                grup.total_ton += Number(item.berat_ton) || 0;
-                grup.total_kemasan += parsed.qty || 0;
 
-                // Simpan waktu paling baru sebagai waktu tampilan grup
-                if (item.created_at && new Date(item.created_at) > new Date(grup.created_at)) {
-                    grup.created_at = item.created_at;
+                // Ambil satu catatan penolakan representatif (bukan duplikat per item)
+                if (row.catatan && !groups[groupKey].catatan) {
+                    groups[groupKey].catatan = row.catatan;
                 }
             });
 
-            return Array.from(petaGrup.values());
+            return Object.values(groups).sort((a, b) => new Date(b.waktu) - new Date(a.waktu));
         }
 
-        async function loadKapalOptions() {
-            try {
-                const res = await fetch(`${API_BASE_URL}/kapal`, {
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
-                if (!res.ok) return;
-                const listKapal = await res.json();
-                const select = document.getElementById('edit-kapal');
-                select.innerHTML = '<option value="" disabled>-- Pilih Kapal --</option>';
-                listKapal.forEach(k => {
-                    const opt = document.createElement('option');
-                    opt.value = k.nama;
-                    opt.textContent = `${k.nama} (${k.dermaga})`;
-                    select.appendChild(opt);
-                });
-            } catch (err) {
-                console.error('Gagal memuat daftar kapal:', err);
-            }
-        }
+        async function muatRiwayat() {
+            const tbody = document.getElementById('rows');
+            const emptyState = document.getElementById('emptyState');
 
-        async function loadRiwayat() {
-            const tbody = document.getElementById('tabelRiwayatBody');
             try {
                 let res = await fetch(`${API_BASE_URL}/kegiatan/riwayat`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
-
                 if (res.status === 404) {
-                    res = await fetch(`${API_BASE_URL}/kegiatan`, {
+                    res = await fetch(`${API_BASE_URL}/kegiatan/my-history`, {
                         headers: { 'Authorization': `Bearer ${token}` }
                     });
                 }
-
-                if (!res.ok) throw new Error('Gagal mengambil data riwayat');
+                if (!res.ok) throw new Error('Gagal memuat data riwayat');
 
                 const data = await res.json();
-                semuaDataRiwayat = Array.isArray(data)
-                    ? data.filter(item => !item.petugas_id || Number(item.petugas_id) === Number(user.id))
-                    : [];
+                const rows = Array.isArray(data) ? data : (data.data || []);
+                const daftarKelompok = kelompokkanPerKapal(rows);
 
-                renderTabel();
+                kelompokLaporanMap = {};
+                daftarKelompok.forEach(g => {
+                    kelompokLaporanMap[g.groupKey] = g;
+                });
+
+                if (daftarKelompok.length === 0) {
+                    tbody.innerHTML = '';
+                    emptyState.classList.remove('hidden');
+                    return;
+                }
+
+                emptyState.classList.add('hidden');
+                tbody.innerHTML = daftarKelompok.map((group, idx) => {
+                    const isDitolak = group.status === 'ditolak' || group.status === 'rejected';
+                    const isDisetujui = ['disetujui', 'diterima', 'approved', 'verified', 'selesai'].includes(group.status);
+
+                    const badgeKegiatan = group.jenis_kegiatan === 'bongkar'
+                        ? '<span class="inline-block mt-1.5 bg-emerald-100 text-emerald-700 text-xs font-bold px-2.5 py-0.5 rounded-md uppercase">Bongkar</span>'
+                        : '<span class="inline-block mt-1.5 bg-sky-100 text-sky-700 text-xs font-bold px-2.5 py-0.5 rounded-md uppercase">Muat</span>';
+
+                    let statusHtml = '';
+                    if (isDitolak) {
+                        const alasanBersih = String(group.catatan || '')
+                            .replace(/^Alasan Penolakan:\s*/i, '')
+                            .split('|')[0]
+                            .trim();
+                        const alasanTeks = alasanBersih
+                            ? escapeHtml(alasanBersih)
+                            : 'Perlu perbaikan data sesuai catatan operasional.';
+                        statusHtml = `
+                            <span class="inline-block bg-red-100 text-red-700 text-xs font-bold px-3 py-1 rounded-full">Ditolak</span>
+                            <div class="mt-2 bg-red-50 border border-red-200 text-red-700 text-xs p-3 rounded-xl leading-relaxed">
+                                <span class="font-bold block mb-0.5">Keterangan Penolakan:</span>
+                                ${alasanTeks}
+                            </div>
+                        `;
+                    } else if (isDisetujui) {
+                        statusHtml = `
+                            <span class="inline-block bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full">Disetujui</span>
+                            ${group.catatan ? `<p class="text-xs text-slate-500 mt-1.5">${escapeHtml(group.catatan)}</p>` : ''}
+                        `;
+                    } else {
+                        statusHtml = `
+                            <span class="inline-block bg-amber-100 text-amber-700 text-xs font-bold px-3 py-1 rounded-full">Menunggu Verifikasi</span>
+                            ${group.catatan ? `<p class="text-xs text-slate-500 mt-1.5">${escapeHtml(group.catatan)}</p>` : ''}
+                        `;
+                    }
+
+                    const daftarBarangHtml = group.items.map((item, i) => `
+                        <div class="py-2 ${i > 0 ? 'border-t border-slate-100' : ''}">
+                            <p class="text-sm text-slate-800">
+                                <span class="font-bold text-slate-500">${i + 1}.</span>
+                                <span class="font-bold">${escapeHtml(item.nama)} - ${item.qty} ${escapeHtml(item.kemasan)}</span>
+                                <span class="text-slate-500">(Pemilik: ${escapeHtml(item.pemilik)}, Ket: ${escapeHtml(item.ket)})</span>
+                            </p>
+                            <p class="text-xs font-bold text-slate-700 mt-0.5 pl-4">${item.berat_ton.toFixed(2)} Ton</p>
+                        </div>
+                    `).join('');
+
+                    const tombolAksi = isDitolak
+                        ? `<button type="button" data-key="${escapeHtml(group.groupKey)}" class="btn-ubah-kapal bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm active:scale-95 transition whitespace-nowrap">
+                               Ubah Laporan
+                           </button>`
+                        : `<span class="text-xs text-slate-400 font-medium">-</span>`;
+
+                    return `
+                        <tr class="align-top hover:bg-slate-50/70 transition">
+                            <td class="p-4 font-bold text-slate-500">${idx + 1}</td>
+                            <td class="p-4 text-sm text-slate-600 whitespace-nowrap">${formatWaktu(group.waktu)}</td>
+                            <td class="p-4">
+                                <p class="font-bold text-slate-800 text-base">${escapeHtml(group.nama_kapal)}</p>
+                                ${badgeKegiatan}
+                            </td>
+                            <td class="p-4">
+                                <div class="inline-block bg-sky-50 border border-sky-200 text-sky-700 text-xs font-bold px-3 py-1 rounded-full mb-2">
+                                    ${group.items.length} Jenis Barang &bull; ${group.total_kemasan} Kemasan
+                                </div>
+                                <div>${daftarBarangHtml}</div>
+                            </td>
+                            <td class="p-4 text-right whitespace-nowrap">
+                                <p class="font-bold text-sky-700 text-base">${group.total_berat.toFixed(2)} Ton</p>
+                                <p class="text-xs text-slate-400">Total ${group.items.length} item</p>
+                            </td>
+                            <td class="p-4 max-w-xs">${statusHtml}</td>
+                            <td class="p-4 text-center">${tombolAksi}</td>
+                        </tr>
+                    `;
+                }).join('');
             } catch (error) {
                 console.error(error);
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="7" class="py-12 text-center text-base text-red-500 font-medium">
+                        <td colspan="7" class="p-8 text-center text-red-500 font-medium">
                             Gagal memuat riwayat: ${escapeHtml(error.message)}
                         </td>
                     </tr>
@@ -351,307 +292,19 @@
             }
         }
 
-        function renderTabel() {
-            const tbody = document.getElementById('tabelRiwayatBody');
-
-            // Saring item terlebih dahulu berdasarkan tab status aktif
-            const itemTersaring = semuaDataRiwayat.filter(item => {
-                if (filterAktif === 'semua') return true;
-                if (filterAktif === 'ditolak') return isStatusDitolak(item.status);
-                if (filterAktif === 'disetujui') return isStatusDisetujui(item.status);
-                return !isStatusDitolak(item.status) && !isStatusDisetujui(item.status);
-            });
-
-            // Kelompokkan seluruh item kapal menjadi satu baris per kapal
-            const grupKapal = kelompokkanPerKapal(itemTersaring);
-
-            if (grupKapal.length === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="7" class="py-12 text-center text-base text-slate-400">
-                            Belum ada data laporan untuk kategori ini.
-                        </td>
-                    </tr>
-                `;
-                return;
-            }
-
-            tbody.innerHTML = grupKapal.map((grup, idx) => {
-                const itemDitolak = grup.items.filter(it => isStatusDitolak(it.status));
-                const jumlahDitolak = itemDitolak.length;
-                const jumlahDisetujui = grup.items.filter(it => isStatusDisetujui(it.status)).length;
-                const totalItem = grup.items.length;
-
-                // Tentukan lencana status grup kapal
-                let badgeStatus = '';
-                if (jumlahDitolak === totalItem) {
-                    badgeStatus = `<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-red-100 text-red-700">Ditolak</span>`;
-                } else if (jumlahDitolak > 0) {
-                    badgeStatus = `<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-red-100 text-red-700">${jumlahDitolak} dari ${totalItem} Ditolak</span>`;
-                } else if (jumlahDisetujui === totalItem) {
-                    badgeStatus = `<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-green-100 text-green-700">Disetujui</span>`;
-                } else if (jumlahDisetujui > 0) {
-                    badgeStatus = `<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-sky-100 text-sky-700">${jumlahDisetujui}/${totalItem} Disetujui</span>`;
-                } else {
-                    badgeStatus = `<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-amber-100 text-amber-700">Menunggu</span>`;
-                }
-
-                // Ringkasan jumlah jenis & total kemasan di bagian atas kolom Jumlah Barang
-                const infoKemasan = grup.total_kemasan > 0
-                    ? ` &bull; ${grup.total_kemasan} Kemasan`
-                    : '';
-
-                // Daftar lengkap seluruh barang yang dikirimkan oleh kapal ini
-                const daftarBarangHtml = grup.items.map((it, i) => {
-                    const p = it.parsed;
-                    const itemTolak = isStatusDitolak(it.status);
-                    const labelQty = p.qty > 0 ? ` - ${p.qty} ${escapeHtml(p.kemasan)}` : '';
-                    const infoPemilikKet = (p.pemilik || p.ket)
-                        ? ` <span class="text-slate-500 text-sm">(Pemilik: ${escapeHtml(p.pemilik || '-')}, Ket: ${escapeHtml(p.ket || 'Baik')})</span>`
-                        : '';
-
-                    const badgeItemStatus = itemTolak
-                        ? `<span class="ml-2 inline-block px-2 py-0.5 text-xs font-bold rounded bg-red-100 text-red-700">Ditolak</span>`
-                        : (isStatusDisetujui(it.status) && jumlahDisetujui < totalItem
-                            ? `<span class="ml-2 inline-block px-2 py-0.5 text-xs font-bold rounded bg-green-100 text-green-700">Disetujui</span>`
-                            : '');
-
-                    return `
-                        <li class="py-1.5 ${i > 0 ? 'border-t border-slate-100' : ''} flex flex-wrap items-baseline justify-between gap-2">
-                            <div class="text-slate-800">
-                                <span class="font-bold text-slate-500 mr-1">${i + 1}.</span>
-                                <span class="font-semibold">${escapeHtml(p.nama)}${labelQty}</span>${infoPemilikKet}${badgeItemStatus}
-                            </div>
-                            <span class="text-sm font-bold text-slate-600 whitespace-nowrap">${Number(it.berat_ton).toFixed(2)} Ton</span>
-                        </li>
-                    `;
-                }).join('');
-
-                // Ambil catatan rute unik (selain catatan alasan penolakan)
-                const catatanUmumUnik = [...new Set(
-                    grup.items
-                        .filter(it => !isStatusDitolak(it.status) && it.catatan)
-                        .map(it => it.catatan.trim())
-                )];
-
-                const catatanUmumHtml = catatanUmumUnik.map(cat => `
-                    <p class="text-sm mt-2 text-slate-600 leading-relaxed">${escapeHtml(cat)}</p>
-                `).join('');
-
-                // Tampilkan alasan penolakan secara spesifik jika ada item yang ditolak
-                const catatanTolakHtml = itemDitolak.map(it => `
-                    <p class="text-sm mt-2 text-red-700 bg-red-50 border border-red-200 p-2.5 rounded-xl font-medium">
-                        <strong>Alasan (${escapeHtml(it.parsed.nama)}):</strong> ${escapeHtml(it.catatan || 'Perlu perbaikan data')}
-                    </p>
-                `).join('');
-
-                // Tombol aksi jika ada laporan ditolak dalam kapal ini
-                let tombolAksi = `<span class="text-base text-slate-400">-</span>`;
-                if (jumlahDitolak === 1) {
-                    const target = itemDitolak[0];
-                    tombolAksi = `
-                        <button type="button" data-id="${target.id}" class="btn-edit-laporan inline-flex items-center space-x-1.5 bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm active:scale-95 transition">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-                            </svg>
-                            <span>Ubah</span>
-                        </button>
-                    `;
-                } else if (jumlahDitolak > 1) {
-                    tombolAksi = `<div class="flex flex-col gap-1.5 items-center">` + itemDitolak.map(target => `
-                        <button type="button" data-id="${target.id}" class="btn-edit-laporan inline-flex items-center space-x-1 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-sm active:scale-95 transition">
-                            <span>Ubah: ${escapeHtml(target.parsed.nama)}</span>
-                        </button>
-                    `).join('') + `</div>`;
-                }
-
-                return `
-                    <tr class="hover:bg-slate-50/80 transition ${jumlahDitolak > 0 ? 'bg-red-50/25' : ''}">
-                        <td class="py-4 px-4 font-bold text-slate-500 align-top text-base">${idx + 1}</td>
-                        <td class="py-4 px-4 whitespace-nowrap text-sm text-slate-600 align-top">${formatTanggal(grup.created_at)}</td>
-                        <td class="py-4 px-4 align-top">
-                            <p class="font-bold text-slate-800 text-lg">${escapeHtml(grup.nama_kapal)}</p>
-                            <span class="inline-block mt-1.5 text-sm font-bold uppercase px-2.5 py-0.5 rounded-lg ${grup.jenis_kegiatan === 'bongkar' ? 'bg-indigo-50 text-indigo-700' : 'bg-cyan-50 text-cyan-700'}">
-                                ${escapeHtml(grup.jenis_kegiatan)}
-                            </span>
-                        </td>
-                        <td class="py-4 px-4 align-top min-w-[320px]">
-                            <div class="inline-flex items-center px-3 py-1 rounded-lg bg-sky-50 text-sky-800 border border-sky-200 text-sm font-bold mb-2">
-                                ${totalItem} Jenis Barang${infoKemasan}
-                            </div>
-                            <ul class="space-y-0.5">
-                                ${daftarBarangHtml}
-                            </ul>
-                        </td>
-                        <td class="py-4 px-4 text-right whitespace-nowrap align-top">
-                            <p class="font-bold text-sky-700 text-lg">${grup.total_ton.toFixed(2)} Ton</p>
-                            <p class="text-xs text-slate-400 mt-0.5">Total ${totalItem} item</p>
-                        </td>
-                        <td class="py-4 px-4 align-top max-w-xs">
-                            ${badgeStatus}
-                            ${catatanUmumHtml}
-                            ${catatanTolakHtml}
-                        </td>
-                        <td class="py-4 px-4 text-center align-top whitespace-nowrap">
-                            ${tombolAksi}
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        document.getElementById('filterContainer').addEventListener('click', (e) => {
-            const btn = e.target.closest('.filter-btn');
+        // Arahkan tombol "Ubah Laporan" per kapal ke halaman Input_kegiatan_PL.html dengan membawa seluruh data kapal & barang
+        document.getElementById('rows').addEventListener('click', (e) => {
+            const btn = e.target.closest('.btn-ubah-kapal');
             if (!btn) return;
 
-            filterAktif = btn.dataset.filter;
-            document.querySelectorAll('.filter-btn').forEach(b => {
-                b.classList.remove('bg-sky-600', 'text-white');
-                b.classList.add('bg-slate-100', 'text-slate-600');
-            });
-            btn.classList.remove('bg-slate-100', 'text-slate-600');
-            btn.classList.add('bg-sky-600', 'text-white');
+            const group = kelompokLaporanMap[btn.dataset.key];
+            if (!group) return;
 
-            renderTabel();
+            sessionStorage.setItem('editLaporanPL', JSON.stringify(group));
+            window.location.href = 'Input_kegiatan_PL.html?mode=edit';
         });
 
-        const modalEdit = document.getElementById('modalEdit');
-
-        document.getElementById('tabelRiwayatBody').addEventListener('click', (e) => {
-            const btn = e.target.closest('.btn-edit-laporan');
-            if (!btn) return;
-
-            const id = Number(btn.dataset.id);
-            const item = semuaDataRiwayat.find(r => Number(r.id) === id);
-            if (!item) return;
-
-            bukaModalEdit(item);
-        });
-
-        function bukaModalEdit(item) {
-            document.getElementById('edit-id').value = item.id;
-            document.getElementById('txtAlasanTolak').textContent = item.catatan || 'Tidak ada catatan spesifik dari Operasional.';
-
-            const selectKapal = document.getElementById('edit-kapal');
-            const adaKapal = Array.from(selectKapal.options).some(opt => opt.value === item.nama_kapal);
-            if (!adaKapal && item.nama_kapal) {
-                const tempOpt = document.createElement('option');
-                tempOpt.value = item.nama_kapal;
-                tempOpt.textContent = item.nama_kapal;
-                selectKapal.appendChild(tempOpt);
-            }
-            selectKapal.value = item.nama_kapal;
-            document.getElementById('edit-kegiatan').value = item.jenis_kegiatan;
-
-            const parsed = parseRincianBarang(item.jenis_barang);
-            document.getElementById('edit-pemilik').value = parsed.pemilik;
-            document.getElementById('edit-qty').value = parsed.qty || '';
-            document.getElementById('edit-berat').value = Number(item.berat_ton).toFixed(2);
-
-            const selectKet = document.getElementById('edit-ket');
-            selectKet.value = ['Baik', 'Rusak Ringan', 'Rusak Berat'].includes(parsed.ket) ? parsed.ket : 'Baik';
-
-            const selectBarang = document.getElementById('edit-barang');
-            const opsiCocok = Array.from(selectBarang.options).find(opt => opt.value.startsWith(`${parsed.nama}|`));
-
-            if (opsiCocok) {
-                selectBarang.value = opsiCocok.value;
-                document.getElementById('wrapNamaManual').classList.add('hidden');
-            } else {
-                selectBarang.value = 'manual';
-                document.getElementById('wrapNamaManual').classList.remove('hidden');
-                document.getElementById('edit-nama-manual').value = parsed.nama;
-            }
-
-            modalEdit.showModal();
-        }
-
-        function tutupModalEdit() {
-            modalEdit.close();
-        }
-
-        function onUbahBarangEdit() {
-            const val = document.getElementById('edit-barang').value;
-            const wrapManual = document.getElementById('wrapNamaManual');
-            if (val === 'manual') {
-                wrapManual.classList.remove('hidden');
-            } else {
-                wrapManual.classList.add('hidden');
-                hitungBeratEdit();
-            }
-        }
-
-        function hitungBeratEdit() {
-            const val = document.getElementById('edit-barang').value;
-            const qty = parseFloat(document.getElementById('edit-qty').value) || 0;
-            if (val !== 'manual' && qty > 0) {
-                const faktor = parseFloat(val.split('|')[2]);
-                document.getElementById('edit-berat').value = (qty * faktor).toFixed(2);
-            }
-        }
-
-        document.getElementById('formEdit').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const id = document.getElementById('edit-id').value;
-            const namaKapal = document.getElementById('edit-kapal').value;
-            const jenisKegiatan = document.getElementById('edit-kegiatan').value;
-            const pemilikRaw = document.getElementById('edit-pemilik').value.trim();
-            const pemilik = pemilikRaw.replace(/\w\S*/g, (w) => w.replace(/^\w/, (c) => c.toUpperCase()));
-            const barangVal = document.getElementById('edit-barang').value;
-            const qty = document.getElementById('edit-qty').value;
-            const beratTon = parseFloat(document.getElementById('edit-berat').value);
-            const ket = document.getElementById('edit-ket').value;
-
-            let stringBarang = '';
-            if (barangVal === 'manual') {
-                const namaManual = document.getElementById('edit-nama-manual').value.trim();
-                if (!namaManual) return alert('Harap isi nama barang!');
-                const infoQty = qty ? ` - ${qty} Kemasan` : '';
-                stringBarang = `${namaManual}${infoQty} (Pemilik: ${pemilik}, Ket: ${ket})`;
-            } else {
-                const [namaBarang, kemasan] = barangVal.split('|');
-                const infoQty = qty ? ` - ${qty} ${kemasan}` : '';
-                stringBarang = `${namaBarang}${infoQty} (Pemilik: ${pemilik}, Ket: ${ket})`;
-            }
-
-            const btnSimpan = document.getElementById('btnSimpanEdit');
-            const teksAsli = btnSimpan.textContent;
-            btnSimpan.textContent = 'Menyimpan...';
-            btnSimpan.disabled = true;
-
-            try {
-                const res = await fetch(`${API_BASE_URL}/kegiatan/${id}`, {
-                    method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${token}`
-                    },
-                    body: JSON.stringify({
-                        nama_kapal: namaKapal,
-                        jenis_kegiatan: jenisKegiatan,
-                        jenis_barang: stringBarang,
-                        berat_ton: beratTon,
-                        catatan: 'Revisi dikirim ulang oleh petugas lapangan'
-                    })
-                });
-
-                const result = await res.json();
-                if (!res.ok) throw new Error(result.message || 'Gagal memperbarui laporan');
-
-                alert(`✅ ${result.message}`);
-                tutupModalEdit();
-                loadRiwayat();
-            } catch (error) {
-                console.error(error);
-                alert(`❌ ${error.message}`);
-            } finally {
-                btnSimpan.textContent = teksAsli;
-                btnSimpan.disabled = false;
-            }
-        });
-
-        loadKapalOptions();
-        loadRiwayat();
+        muatRiwayat();
     </script>
 </body>
 </html>

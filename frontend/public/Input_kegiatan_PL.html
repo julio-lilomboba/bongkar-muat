@@ -11,13 +11,13 @@
     <!-- Topbar Mobile -->
     <header class="bg-sky-600 text-white p-3.5 shadow-md sticky top-0 z-40 flex justify-between items-center">
         <div class="flex items-center space-x-3">
-            <a href="dashboard_PL.html" class="bg-white/20 hover:bg-white/30 p-2.5 rounded-lg transition" title="Kembali ke Dashboard">
+            <a id="btnKembali" href="dashboard_PL.html" class="bg-white/20 hover:bg-white/30 p-2.5 rounded-lg transition" title="Kembali">
                 <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
                 </svg>
             </a>
             <div>
-                <h1 class="text-xs font-medium text-sky-100 uppercase tracking-wider">Input Kegiatan</h1>
+                <h1 id="headerSubtitle" class="text-xs font-medium text-sky-100 uppercase tracking-wider">Input Kegiatan</h1>
                 <p class="text-base font-bold" id="namaUser">Memuat...</p>
             </div>
         </div>
@@ -31,10 +31,25 @@
     </header>
 
     <main class="max-w-md mx-auto p-4 mt-2">
+
+        <!-- Banner Mode Revisi -->
+        <div id="bannerRevisi" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 mb-4">
+            <div class="flex items-start justify-between gap-2">
+                <div>
+                    <span class="inline-block bg-amber-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-md uppercase">Mode Ubah Laporan</span>
+                    <p class="text-sm font-bold text-amber-900 mt-1.5">Alasan Penolakan dari Operasional:</p>
+                    <p class="text-sm text-amber-800 mt-0.5" id="teksAlasanTolak">-</p>
+                </div>
+                <button type="button" onclick="batalModeRevisi()" class="text-xs font-bold text-amber-700 underline whitespace-nowrap">Batal Ubah</button>
+            </div>
+        </div>
         
         <!-- 1. FORM INFO KAPAL -->
         <div id="infoKapalSection" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 mb-5 transition-all duration-300">
-            <h2 class="text-lg font-bold text-slate-800 mb-3 border-b pb-2">Info Kapal</h2>
+            <div class="flex justify-between items-center mb-3 border-b pb-2">
+                <h2 class="text-lg font-bold text-slate-800">Info Kapal</h2>
+                <button type="button" id="btnEditInfoKapal" onclick="bukaKunciInfoKapal()" class="hidden text-xs font-bold text-sky-600 hover:underline">Ubah Info Kapal</button>
+            </div>
             
             <div class="space-y-3.5" id="formInfoKapal">
                 <div>
@@ -112,9 +127,7 @@
             </div>
 
             <!-- Container Grup Pemilik -->
-            <div id="groupedContainer" class="space-y-4">
-                <!-- Di-render oleh JS -->
-            </div>
+            <div id="groupedContainer" class="space-y-4"></div>
 
             <!-- Empty State Awal -->
             <div id="emptyState" class="bg-white border-2 border-dashed border-slate-300 rounded-2xl p-8 text-center text-slate-400">
@@ -137,7 +150,7 @@
                     <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Total Muatan</p>
                     <h3 class="text-2xl font-bold text-sky-700" id="grandTotalText">0.00 Ton</h3>
                 </div>
-                <button id="btnKirim" onclick="submitData()" disabled class="bg-slate-300 text-slate-500 px-6 py-3.5 rounded-xl text-base font-bold shadow-md cursor-not-allowed transition">
+                <button type="button" id="btnKirim" onclick="submitData()" disabled class="bg-slate-300 text-slate-500 px-6 py-3.5 rounded-xl text-base font-bold shadow-md cursor-not-allowed transition">
                     Kirim Laporan
                 </button>
             </div>
@@ -163,12 +176,8 @@
 
                 <div>
                     <label class="block text-sm font-bold text-slate-700 mb-1">Jenis Barang</label>
-                    <select id="in-barang" required onchange="updateFaktor()" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none text-base bg-white">
-                        <option value="" disabled selected>-- Pilih Barang --</option>
-                        <option value="Air mineral (Aqua)|Dos|0.05">Air mineral (Aqua)</option>
-                        <option value="Produk Nabati|Dos|0.02">Produk Nabati</option>
-                        <option value="Beras|Karung|0.05">Beras</option>
-                        <option value="Semen|Sak|0.05">Semen</option>
+                    <select id="jenisBarang" required onchange="updateFaktor()" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none bg-white text-base">
+                        <option value="">-- Memuat data barang... --</option>
                     </select>
                 </div>
 
@@ -179,7 +188,7 @@
                     </div>
                     <div>
                         <label class="block text-sm font-bold text-slate-700 mb-1">Satuan & Ton/M3</label>
-                        <input type="text" id="in-faktor" readonly class="w-full px-3.5 py-2.5 border border-slate-200 bg-slate-100 rounded-lg text-slate-600 font-bold outline-none text-sm">
+                        <input type="text" id="in-faktor" readonly placeholder="Otomatis" class="w-full px-3.5 py-2.5 border border-slate-200 bg-slate-100 rounded-lg text-slate-600 font-bold outline-none text-sm">
                     </div>
                 </div>
 
@@ -222,7 +231,7 @@
         }
 
         function escapeHtml(text) {
-            return String(text)
+            return String(text ?? '')
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
@@ -235,6 +244,74 @@
         const mm = String(today.getMonth() + 1).padStart(2, '0');
         const dd = String(today.getDate()).padStart(2, '0');
         document.getElementById('in-tanggal').value = `${dd}-${mm}-${yyyy}`;
+
+        const STORAGE_RUTE_KEY = 'pelindo_riwayat_rute_kapal';
+        let petaMasterBarang = {};
+        let revisiState = null;
+
+        function simpanCacheRute(kapal, asal, tujuan) {
+            if (!kapal || !asal || !tujuan) return;
+            const cache = JSON.parse(localStorage.getItem(STORAGE_RUTE_KEY) || '{}');
+            cache[kapal] = { asal, tujuan };
+            cache['__terakhir__'] = { asal, tujuan };
+            localStorage.setItem(STORAGE_RUTE_KEY, JSON.stringify(cache));
+        }
+
+        function ambilCacheRute(kapal) {
+            const cache = JSON.parse(localStorage.getItem(STORAGE_RUTE_KEY) || '{}');
+            return cache[kapal] || cache['__terakhir__'] || { asal: '', tujuan: '' };
+        }
+
+        async function muatMasterJenisBarang() {
+            const selectBarang = document.getElementById('jenisBarang');
+            if (!selectBarang) return;
+
+            try {
+                const kandidatUrl = [
+                    `${API_BASE_URL}/jenis-barang`,
+                    `${API_BASE_URL}/jenis_barang`,
+                    `${API_BASE_URL}/barang`
+                ];
+
+                let daftarBarang = [];
+                for (const url of kandidatUrl) {
+                    const res = await fetch(url, {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    if (res.ok) {
+                        const json = await res.json();
+                        daftarBarang = Array.isArray(json) ? json : (json.data || []);
+                        break;
+                    }
+                }
+
+                if (daftarBarang.length === 0) {
+                    selectBarang.innerHTML = '<option value="">-- Belum ada data barang dari Operasional --</option>';
+                    return;
+                }
+
+                petaMasterBarang = {};
+                daftarBarang.forEach(item => {
+                    petaMasterBarang[item.nama] = {
+                        id: item.id,
+                        nama: item.nama,
+                        kemasan: item.kemasan || 'Dos',
+                        faktor_berat: Number(item.faktor_berat) || 0.02,
+                        harga: Number(item.harga) || 0
+                    };
+                });
+
+                selectBarang.innerHTML = '<option value="">-- Pilih Barang --</option>' +
+                    daftarBarang.map(item => {
+                        const kemasan = item.kemasan || 'Dos';
+                        const faktor = Number(item.faktor_berat) || 0.02;
+                        return `<option value="${escapeHtml(item.nama)}">${escapeHtml(item.nama)} (${escapeHtml(kemasan)} - ${faktor} Ton)</option>`;
+                    }).join('');
+            } catch (error) {
+                console.error('Gagal memuat master jenis barang:', error);
+                selectBarang.innerHTML = '<option value="">-- Gagal memuat daftar barang --</option>';
+            }
+        }
 
         async function loadDataKapal() {
             try {
@@ -257,7 +334,6 @@
                 console.error("Gagal memuat data kapal", error);
             }
         }
-        loadDataKapal();
 
         document.getElementById('in-kapal').addEventListener('change', function() {
             const selectedOption = this.options[this.selectedIndex];
@@ -266,6 +342,26 @@
         });
 
         let infoKapalTersimpan = null;
+
+        function aktifkanTombolTambahBarang() {
+            document.getElementById('emptyState').style.display = 'none';
+            const btnTambah = document.getElementById('btnTambahBarang');
+            btnTambah.disabled = false;
+            btnTambah.classList.remove('bg-slate-300', 'text-slate-500', 'border-slate-300', 'cursor-not-allowed');
+            btnTambah.classList.add('bg-white', 'border-sky-500', 'text-sky-600', 'hover:bg-sky-50', 'active:scale-95');
+        }
+
+        function bukaKunciInfoKapal() {
+            document.querySelectorAll('#formInfoKapal input, #formInfoKapal select').forEach(el => {
+                if (el.id !== 'in-tanggal' && el.id !== 'in-dermaga') {
+                    el.disabled = false;
+                    el.classList.remove('bg-slate-100', 'text-slate-500');
+                }
+            });
+            document.getElementById('btnSimpanInfo').style.display = 'block';
+            document.getElementById('infoKapalSection').classList.remove('opacity-75');
+            document.getElementById('btnEditInfoKapal').classList.add('hidden');
+        }
 
         function simpanInfoKapal() {
             const kapal = document.getElementById('in-kapal').value;
@@ -276,10 +372,14 @@
             const tanggal = document.getElementById('in-tanggal').value;
 
             if (!kapal || !asal || !tujuan) {
-                return alert('Harap isi Nama Kapal, Pelabuhan Asal, dan Pelabuhan Tujuan!');
+                alert('Harap isi Nama Kapal, Pelabuhan Asal, dan Pelabuhan Tujuan!');
+                if (!asal) document.getElementById('in-asal').focus();
+                else if (!tujuan) document.getElementById('in-tujuan').focus();
+                return false;
             }
 
             infoKapalTersimpan = { kapal, asal, tujuan, dermaga, kegiatan, tanggal };
+            simpanCacheRute(kapal, asal, tujuan);
 
             document.querySelectorAll('#formInfoKapal input, #formInfoKapal select').forEach(el => {
                 el.disabled = true;
@@ -287,6 +387,7 @@
             });
             document.getElementById('btnSimpanInfo').style.display = 'none';
             document.getElementById('infoKapalSection').classList.add('opacity-75');
+            document.getElementById('btnEditInfoKapal').classList.remove('hidden');
 
             const savedInfo = document.getElementById('savedInfoKapal');
             savedInfo.classList.remove('hidden');
@@ -297,19 +398,15 @@
             document.getElementById('txt-tanggal').textContent = tanggal;
             document.getElementById('txt-kegiatan').textContent = kegiatan;
 
-            document.getElementById('emptyState').style.display = 'none';
-            const btnTambah = document.getElementById('btnTambahBarang');
-            btnTambah.disabled = false;
-            btnTambah.classList.remove('bg-slate-300', 'text-slate-500', 'border-slate-300', 'cursor-not-allowed');
-            btnTambah.classList.add('bg-white', 'border-sky-500', 'text-sky-600', 'hover:bg-sky-50', 'active:scale-95');
+            aktifkanTombolTambahBarang();
+            return true;
         }
 
         // --- LOGIKA GROUPED DATA (TAMBAH, EDIT, HAPUS) ---
         let groupedDataBarang = {}; 
-        let editingItemState = null; // Menyimpan { pemilikAsal, id } saat mode edit
+        let editingItemState = null;
         const modalBarang = document.getElementById('modalBarang');
 
-        // Buka modal baru (kosong)
         function bukaModalBarang() {
             if (!infoKapalTersimpan) return alert('Simpan Info Kapal terlebih dahulu!');
             editingItemState = null;
@@ -321,7 +418,6 @@
             modalBarang.showModal();
         }
 
-        // Buka modal tambah barang khusus pemilik tertentu (dari tombol + Tambah di samping jumlah barang)
         function bukaModalTambahUntukPemilik(pemilik) {
             if (!infoKapalTersimpan) return alert('Simpan Info Kapal terlebih dahulu!');
             editingItemState = null;
@@ -332,10 +428,9 @@
             document.getElementById('in-faktor').value = '';
             document.getElementById('in-subtotal').textContent = '0.00 Ton';
             modalBarang.showModal();
-            document.getElementById('in-barang').focus();
+            document.getElementById('jenisBarang').focus();
         }
 
-        // Buka modal edit barang yang sudah diisi
         function bukaModalEdit(pemilik, id) {
             const items = groupedDataBarang[pemilik];
             if (!items) return;
@@ -348,7 +443,7 @@
             document.getElementById('btnSubmitModal').textContent = 'Simpan Perubahan';
 
             document.getElementById('in-pemilik').value = pemilik;
-            document.getElementById('in-barang').value = `${item.nama}|${item.kemasan}|${item.faktor}`;
+            document.getElementById('jenisBarang').value = item.nama;
             updateFaktor();
             document.getElementById('in-qty').value = item.qty;
             document.getElementById('in-ket').value = item.ket;
@@ -363,11 +458,11 @@
         }
 
         function updateFaktor() {
-            const select = document.getElementById('in-barang');
-            const value = select.value;
-            if (value) {
-                const parts = value.split('|');
-                document.getElementById('in-faktor').value = `${parts[1]} (${parts[2]} Ton)`;
+            const namaBarang = document.getElementById('jenisBarang').value;
+            const master = petaMasterBarang[namaBarang];
+
+            if (master) {
+                document.getElementById('in-faktor').value = `${master.kemasan} (${master.faktor_berat} Ton)`;
             } else {
                 document.getElementById('in-faktor').value = '';
             }
@@ -375,11 +470,14 @@
         }
 
         function kalkulasiModal() {
-            const select = document.getElementById('in-barang').value;
+            const namaBarang = document.getElementById('jenisBarang').value;
             const qty = parseFloat(document.getElementById('in-qty').value) || 0;
-            if (select) {
-                const faktor = parseFloat(select.split('|')[2]);
-                document.getElementById('in-subtotal').textContent = `${(qty * faktor).toFixed(2)} Ton`;
+            const master = petaMasterBarang[namaBarang];
+
+            if (master) {
+                document.getElementById('in-subtotal').textContent = `${(qty * master.faktor_berat).toFixed(2)} Ton`;
+            } else {
+                document.getElementById('in-subtotal').textContent = '0.00 Ton';
             }
         }
 
@@ -388,27 +486,31 @@
             const pemilikRaw = document.getElementById('in-pemilik').value;
             const pemilik = pemilikRaw.trim().replace(/\w\S*/g, (w) => (w.replace(/^\w/, (c) => c.toUpperCase())));
 
-            const selectVal = document.getElementById('in-barang').value;
+            const namaBarang = document.getElementById('jenisBarang').value;
+            const master = petaMasterBarang[namaBarang];
+            if (!master) {
+                return alert('Silakan pilih jenis barang terlebih dahulu!');
+            }
+
             const qty = parseFloat(document.getElementById('in-qty').value);
             const ket = document.getElementById('in-ket').value;
-            
-            const parts = selectVal.split('|');
-            const namaBarang = parts[0];
-            const kemasan = parts[1];
-            const faktor = parseFloat(parts[2]);
+            const kemasan = master.kemasan;
+            const faktor = master.faktor_berat;
+            const harga = master.harga;
 
             const itemData = {
                 id: editingItemState ? editingItemState.id : Date.now(),
                 nama: namaBarang,
                 kemasan: kemasan,
                 faktor: faktor,
+                harga: harga,
                 qty: qty,
                 subtotal: qty * faktor,
+                totalHarga: qty * harga,
                 ket: ket
             };
 
             if (editingItemState) {
-                // Hapus data lama dari pemilik asal (jika nama pemilik berubah, otomatis pindah grup)
                 const { pemilikAsal, id } = editingItemState;
                 if (groupedDataBarang[pemilikAsal]) {
                     groupedDataBarang[pemilikAsal] = groupedDataBarang[pemilikAsal].filter(i => i.id !== id);
@@ -427,7 +529,6 @@
             renderGroupedList();
         });
 
-        // Event delegation untuk tombol Tambah per Pemilik, Edit, dan Hapus
         document.getElementById('groupedContainer').addEventListener('click', (e) => {
             const btnTambahPemilik = e.target.closest('.btn-tambah-pemilik');
             if (btnTambahPemilik) {
@@ -450,11 +551,9 @@
         function hapusBarang(pemilik, id) {
             if (confirm('Hapus barang ini dari daftar?')) {
                 groupedDataBarang[pemilik] = groupedDataBarang[pemilik].filter(item => item.id !== id);
-                
                 if (groupedDataBarang[pemilik].length === 0) {
                     delete groupedDataBarang[pemilik];
                 }
-                
                 renderGroupedList();
             }
         }
@@ -470,14 +569,14 @@
             
             if (owners.length === 0) {
                 container.innerHTML = '';
-                emptyState.style.display = 'block';
+                if (!infoKapalTersimpan) emptyState.style.display = 'block';
                 grandTotalText.textContent = '0.00 Ton';
                 jumlahItem.textContent = '0 Item';
                 
                 const btnKirim = document.getElementById('btnKirim');
                 btnKirim.disabled = true;
                 btnKirim.classList.add('bg-slate-300', 'text-slate-500', 'cursor-not-allowed');
-                btnKirim.classList.remove('bg-sky-600', 'hover:bg-sky-700', 'text-white');
+                btnKirim.classList.remove('bg-sky-600', 'hover:bg-sky-700', 'bg-amber-500', 'hover:bg-amber-600', 'text-white');
                 return;
             }
 
@@ -560,32 +659,145 @@
             const btnKirim = document.getElementById('btnKirim');
             btnKirim.disabled = false;
             btnKirim.classList.remove('bg-slate-300', 'text-slate-500', 'cursor-not-allowed');
-            btnKirim.classList.add('bg-sky-600', 'hover:bg-sky-700', 'text-white');
+            if (revisiState) {
+                btnKirim.classList.add('bg-amber-500', 'hover:bg-amber-600', 'text-white');
+                btnKirim.textContent = 'Kirim Ulang Laporan';
+            } else {
+                btnKirim.classList.add('bg-sky-600', 'hover:bg-sky-700', 'text-white');
+                btnKirim.textContent = 'Kirim Laporan';
+            }
         }
 
-        // --- KIRIM LAPORAN KE BACKEND (BULK INSERT) ---
+        // --- MODE EDIT DARI HALAMAN RIWAYAT ---
+        function batalModeRevisi() {
+            sessionStorage.removeItem('editLaporanPL');
+            window.location.href = 'riwayat_PL.html';
+        }
+
+        function inisialisasiModeRevisi() {
+            const params = new URLSearchParams(window.location.search);
+            const rawEdit = sessionStorage.getItem('editLaporanPL');
+            if (params.get('mode') !== 'edit' || !rawEdit) return;
+
+            try {
+                revisiState = JSON.parse(rawEdit);
+            } catch (e) {
+                return;
+            }
+
+            // Ambil teks alasan penolakan bersih (tanpa bagian "| Asal: ...")
+            const catatanMentah = String(revisiState.catatan || '');
+            const alasanBersih = catatanMentah
+                .replace(/^Alasan Penolakan:\s*/i, '')
+                .split('|')[0]
+                .trim();
+
+            document.getElementById('headerSubtitle').textContent = 'Ubah Laporan Ditolak';
+            document.getElementById('btnKembali').href = 'riwayat_PL.html';
+            document.getElementById('bannerRevisi').classList.remove('hidden');
+            document.getElementById('teksAlasanTolak').textContent = alasanBersih || '-';
+
+            // Isi Info Kapal
+            const selectKapal = document.getElementById('in-kapal');
+            selectKapal.value = revisiState.nama_kapal;
+            const optKapal = selectKapal.options[selectKapal.selectedIndex];
+            const dermagaDariMaster = optKapal ? optKapal.getAttribute('data-dermaga') : '';
+
+            // Ambil Asal & Tujuan dari catatan database, atau dari cache riwayat rute jika catatan lama sudah tertimpa
+            const matchAsal = catatanMentah.match(/Asal:\s*([^,|\n]+)/i);
+            const matchTujuan = catatanMentah.match(/Tujuan:\s*([^,|\n]+)/i);
+            const matchDermaga = catatanMentah.match(/Dermaga:\s*([^,|\n]+)/i);
+            const ruteCache = ambilCacheRute(revisiState.nama_kapal);
+
+            const asalTersimpan = (matchAsal ? matchAsal[1].trim() : '') || ruteCache.asal;
+            const tujuanTersimpan = (matchTujuan ? matchTujuan[1].trim() : '') || ruteCache.tujuan;
+
+            document.getElementById('in-asal').value = asalTersimpan;
+            document.getElementById('in-tujuan').value = tujuanTersimpan;
+            document.getElementById('in-dermaga').value = (matchDermaga ? matchDermaga[1].trim() : dermagaDariMaster) || '-';
+            document.getElementById('in-jenis-kegiatan').value = revisiState.jenis_kegiatan || 'bongkar';
+
+            // Muat seluruh barang kapal tersebut ke dalam daftar kelompok pemilik
+            groupedDataBarang = {};
+            (revisiState.items || []).forEach((item, idx) => {
+                const pemilik = item.pemilik || 'Umum';
+                const master = petaMasterBarang[item.nama];
+                const faktor = master ? master.faktor_berat : (item.qty > 0 ? Number((item.berat_ton / item.qty).toFixed(4)) : 0.02);
+                const kemasan = master ? master.kemasan : (item.kemasan || 'Dos');
+                const harga = master ? master.harga : 0;
+
+                if (!groupedDataBarang[pemilik]) {
+                    groupedDataBarang[pemilik] = [];
+                }
+                groupedDataBarang[pemilik].push({
+                    id: item.id || (Date.now() + idx),
+                    nama: item.nama,
+                    kemasan,
+                    faktor,
+                    harga,
+                    qty: item.qty,
+                    subtotal: item.qty * faktor,
+                    totalHarga: item.qty * harga,
+                    ket: item.ket || 'Baik'
+                });
+            });
+
+            if (asalTersimpan && tujuanTersimpan) {
+                simpanInfoKapal();
+            } else {
+                infoKapalTersimpan = {
+                    kapal: revisiState.nama_kapal,
+                    asal: asalTersimpan,
+                    tujuan: tujuanTersimpan,
+                    dermaga: document.getElementById('in-dermaga').value,
+                    kegiatan: document.getElementById('in-jenis-kegiatan').value,
+                    tanggal: document.getElementById('in-tanggal').value
+                };
+                aktifkanTombolTambahBarang();
+            }
+
+            renderGroupedList();
+        }
+
+        // --- KIRIM LAPORAN BARU ATAU KIRIM ULANG REVISI ---
         async function submitData() {
-            if (!infoKapalTersimpan) return alert('Simpan Info Kapal terlebih dahulu!');
-            if (Object.keys(groupedDataBarang).length === 0) return alert('Tambahkan minimal 1 barang!');
+            const kapal = document.getElementById('in-kapal').value;
+            const asal = document.getElementById('in-asal').value.trim();
+            const tujuan = document.getElementById('in-tujuan').value.trim();
+            const dermaga = document.getElementById('in-dermaga').value;
+            const kegiatan = document.getElementById('in-jenis-kegiatan').value;
+            const tanggal = document.getElementById('in-tanggal').value;
+
+            if (!kapal || !asal || !tujuan) {
+                alert('Harap lengkapi Pelabuhan Asal dan Pelabuhan Tujuan terlebih dahulu!');
+                bukaKunciInfoKapal();
+                if (!asal) document.getElementById('in-asal').focus();
+                else if (!tujuan) document.getElementById('in-tujuan').focus();
+                return;
+            }
+            if (Object.keys(groupedDataBarang).length === 0) {
+                alert('Tambahkan minimal 1 barang!');
+                return;
+            }
+
+            simpanCacheRute(kapal, asal, tujuan);
 
             const btnSubmit = document.getElementById('btnKirim');
-            const originalText = btnSubmit.innerHTML;
-            btnSubmit.innerHTML = 'Mengirim...';
+            const originalText = btnSubmit.textContent;
+            btnSubmit.textContent = 'Mengirim...';
             btnSubmit.disabled = true;
 
             try {
                 const itemsPayload = [];
-                const infoRute = `Asal: ${infoKapalTersimpan.asal}, Tujuan: ${infoKapalTersimpan.tujuan}, Tgl: ${infoKapalTersimpan.tanggal}, Dermaga: ${infoKapalTersimpan.dermaga}`;
+                const infoRute = `Asal: ${asal}, Tujuan: ${tujuan}, Tgl: ${tanggal}, Dermaga: ${dermaga}`;
 
                 for (const pemilik in groupedDataBarang) {
                     const items = groupedDataBarang[pemilik];
-                    
                     for (const item of items) {
                         const stringBarang = `${item.nama} - ${item.qty} ${item.kemasan} (Pemilik: ${pemilik}, Ket: ${item.ket})`;
-
                         itemsPayload.push({
-                            nama_kapal: infoKapalTersimpan.kapal,
-                            jenis_kegiatan: infoKapalTersimpan.kegiatan,
+                            nama_kapal: kapal,
+                            jenis_kegiatan: kegiatan,
                             jenis_barang: stringBarang,
                             berat_ton: Number(item.subtotal.toFixed(2)),
                             catatan: infoRute
@@ -593,28 +805,48 @@
                     }
                 }
 
-                const response = await fetch(`${API_BASE_URL}/kegiatan/bulk`, {
-                    method: 'POST',
+                const url = revisiState
+                    ? `${API_BASE_URL}/kegiatan/revisi-bulk`
+                    : `${API_BASE_URL}/kegiatan/bulk`;
+                const method = revisiState ? 'PUT' : 'POST';
+                const bodyPayload = revisiState
+                    ? { oldIds: revisiState.oldIds, items: itemsPayload }
+                    : { items: itemsPayload };
+
+                const response = await fetch(url, {
+                    method,
                     headers: {
                         'Content-Type': 'application/json',
                         'Authorization': `Bearer ${token}`
                     },
-                    body: JSON.stringify({ items: itemsPayload })
+                    body: JSON.stringify(bodyPayload)
                 });
+
+                if (response.status === 404 && revisiState) {
+                    throw new Error('Endpoint revisi belum aktif. Silakan restart server backend terlebih dahulu.');
+                }
 
                 const result = await response.json();
                 if (!response.ok) throw new Error(result.message || 'Gagal mengirim data');
 
                 alert(`✅ ${result.message}`);
-                window.location.reload(); 
-                
+                if (revisiState) {
+                    sessionStorage.removeItem('editLaporanPL');
+                    window.location.href = 'riwayat_PL.html';
+                } else {
+                    window.location.reload();
+                }
             } catch (error) {
                 console.error(error);
                 alert(`❌ Gagal mengirim laporan: ${error.message}`);
-                btnSubmit.innerHTML = originalText;
+                btnSubmit.textContent = originalText;
                 btnSubmit.disabled = false;
             }
         }
+
+        Promise.all([loadDataKapal(), muatMasterJenisBarang()]).then(() => {
+            inisialisasiModeRevisi();
+        });
     </script>
 </body>
 </html>

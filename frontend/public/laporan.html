@@ -5,14 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laporan Kegiatan - Pelindo</title>
     <link rel="stylesheet" href="css/style.css">
-    <!-- Tambahan style untuk mode Print (Cetak) -->
     <style>
+        dialog.modal-pelindo {
+            position: fixed;
+            inset: 0;
+            margin: 3.5rem auto 2rem auto;
+            max-height: calc(100vh - 5.5rem);
+            border: none;
+            overflow: hidden;
+        }
+        dialog.modal-pelindo::backdrop {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        .modal-box-flex {
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100vh - 5.5rem);
+        }
+        .modal-scroll-area {
+            overflow-y: auto;
+            flex: 1 1 auto;
+        }
+
         @media print {
             aside, header, .no-print { display: none !important; }
             body { background-color: white !important; }
             main { overflow: visible !important; height: auto !important; }
             .print-area { box-shadow: none !important; border: none !important; }
-            dialog { display: none !important; } /* Sembunyikan modal saat cetak */
+            dialog { display: none !important; }
         }
     </style>
 </head>
@@ -76,8 +96,8 @@
         <div class="flex-1 overflow-y-auto p-8">
             
             <!-- Filter & Aksi -->
-            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 mb-6 flex flex-col md:flex-row justify-between items-end gap-4 no-print">
-                <div class="flex flex-col md:flex-row gap-4 w-full md:w-auto">
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 mb-6 flex flex-col lg:flex-row justify-between items-end gap-4 no-print">
+                <div class="flex flex-col sm:flex-row flex-wrap gap-4 w-full lg:w-auto">
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1" for="f-dari">Dari Tanggal</label>
                         <input type="date" id="f-dari" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
@@ -86,8 +106,15 @@
                         <label class="block text-sm font-medium text-slate-700 mb-1" for="f-sampai">Sampai Tanggal</label>
                         <input type="date" id="f-sampai" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
                     </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1" for="f-status">Status Laporan</label>
+                        <select id="f-status" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition bg-white">
+                            <option value="terverifikasi">Terverifikasi (Disetujui)</option>
+                            <option value="semua">Semua (Kecuali Ditolak)</option>
+                        </select>
+                    </div>
                 </div>
-                <button id="btnCetak" class="w-full md:w-auto bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg font-bold shadow-md transition-all duration-300 active:scale-95 flex items-center justify-center group">
+                <button id="btnCetak" class="w-full lg:w-auto bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg font-bold shadow-md transition-all duration-300 active:scale-95 flex items-center justify-center group">
                     <svg class="w-5 h-5 mr-2 transform transition-transform group-hover:-translate-y-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
                     Cetak Laporan
                 </button>
@@ -115,14 +142,16 @@
                                 <th class="p-3 font-semibold text-right border-r border-slate-200">Berat Total</th>
                                 <th class="p-3 font-semibold text-right border-r border-slate-200">Harga Total</th>
                                 <th class="p-3 font-semibold text-center border-r border-slate-200">Keterangan</th>
-                                <th class="p-3 font-semibold text-center">Aksi</th>
+                                <th class="p-3 font-semibold text-center no-print">Aksi</th>
                             </tr>
                         </thead>
                         <tbody id="rows">
-                            <!-- Data akan di-render di sini -->
+                            <tr>
+                                <td colspan="9" class="p-8 text-center text-slate-400">Memuat data laporan...</td>
+                            </tr>
                         </tbody>
                         <tfoot id="foot" class="bg-slate-50 border-b-2 border-slate-400">
-                            <!-- Grand Total -->
+                            <!-- Total -->
                         </tfoot>
                     </table>
                 </div>
@@ -131,27 +160,30 @@
                 <div id="emptyState" class="p-12 text-center flex flex-col items-center justify-center text-slate-400 hidden">
                     <svg class="w-16 h-16 mb-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                     <p class="text-lg font-medium text-slate-500">Tidak ada data laporan</p>
-                    <p class="text-sm mt-1">Belum ada kegiatan yang diinput pada periode ini.</p>
+                    <p class="text-sm mt-1">Belum ada kegiatan yang sesuai pada periode atau filter ini.</p>
                 </div>
             </div>
         </div>
     </main>
 
     <!-- Modal Detail Rincian Barang & Status -->
-    <dialog id="modalDetail" class="rounded-xl p-0 w-full max-w-md backdrop:bg-slate-900/50 fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 shadow-2xl">
-        <div class="bg-white flex flex-col rounded-xl overflow-hidden">
+    <dialog id="modalDetail" class="modal-pelindo rounded-xl p-0 w-[94%] max-w-lg shadow-2xl">
+        <div class="bg-white modal-box-flex rounded-xl overflow-hidden">
             <!-- Header Modal -->
-            <div class="p-5 border-b border-slate-200 flex justify-between items-center bg-slate-50">
-                <h2 class="text-lg font-bold text-slate-800">Detail Barang & Status</h2>
+            <div class="p-5 border-b border-slate-200 flex justify-between items-center bg-slate-50 flex-shrink-0">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-800">Detail Barang & Status</h2>
+                    <p class="text-xs text-slate-500 mt-0.5" id="modal-subjudul">-</p>
+                </div>
                 <button type="button" id="btnCloseModal" class="text-slate-400 hover:text-red-500 transition">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
             
             <!-- Body Modal -->
-            <div class="p-5">
+            <div class="p-5 modal-scroll-area">
                 <h3 class="font-bold text-slate-700 mb-2 border-b pb-1">Rincian Barang:</h3>
-                <ul id="modal-rincian" class="list-disc list-inside text-sm text-slate-600 space-y-1 mb-4">
+                <ul id="modal-rincian" class="list-disc list-inside text-sm text-slate-700 space-y-1.5 mb-4">
                     <!-- Rincian akan dimuat di sini -->
                 </ul>
 
@@ -171,8 +203,8 @@
                 </div>
 
                 <div>
-                    <label class="block text-sm font-bold text-slate-700 mb-1">Ubah Status Pembayaran:</label>
-                    <select id="modal-status" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition font-medium">
+                    <label class="block text-sm font-bold text-slate-700 mb-1" for="modal-status">Ubah Status Pembayaran:</label>
+                    <select id="modal-status" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition font-medium bg-white">
                         <option value="Belum Lunas">Belum Lunas</option>
                         <option value="Lunas">Lunas</option>
                     </select>
@@ -180,7 +212,7 @@
             </div>
 
             <!-- Footer Modal -->
-            <div class="p-5 border-t border-slate-200 flex justify-end gap-3 bg-slate-50">
+            <div class="p-5 border-t border-slate-200 flex justify-end gap-3 bg-slate-50 flex-shrink-0">
                 <button type="button" id="btnBatalModal" class="px-4 py-2 text-slate-600 bg-white border border-slate-300 rounded-lg hover:bg-slate-100 transition font-medium">Batal</button>
                 <button type="button" id="btnSimpanStatus" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium shadow-sm active:scale-95">Simpan Status</button>
             </div>
@@ -189,7 +221,11 @@
 
     <!-- Script Keamanan & Logika -->
     <script>
-        // Cek Login & Role
+        const host = window.location.hostname || 'localhost';
+        const API_BASE_URL = window.location.port === '3000'
+            ? '/api'
+            : `http://${host}:3000/api`;
+
         const token = localStorage.getItem('token');
         const user = JSON.parse(localStorage.getItem('user'));
 
@@ -200,59 +236,49 @@
             document.getElementById('inisialUser').textContent = user.nama_lengkap.charAt(0).toUpperCase();
         }
 
-        // Logout
         document.getElementById('btnLogout').addEventListener('click', () => {
             localStorage.removeItem('token');
             localStorage.removeItem('user');
             window.location.href = 'index.html';
         });
 
-        // --- LOGIKA LAPORAN ---
-        
-        // PERHATIKAN: DATA DUMMY YANG SUDAH DIPERKAYA
-        let dummyData = [
-            { 
-                id: 1, waktu: '2026-11-10T08:30', nama_kapal: 'KM. Nusantara', jenis_kegiatan: 'bongkar', dermaga: 'Dermaga 1', 
-                berat_ton: 150.5, harga_total: 15050000, status: 'Lunas',
-                rincian: [{ nama: 'Beras Premium', qty: 100 }, { nama: 'Gula Pasir', qty: 50 }, { nama: 'Minyak Goreng', qty: 50 }]
-            },
-            { 
-                id: 2, waktu: '2026-11-10T14:15', nama_kapal: 'KM. Bahari', jenis_kegiatan: 'muat', dermaga: 'Dermaga 3', 
-                berat_ton: 320.0, harga_total: 48000000, status: 'Belum Lunas',
-                rincian: [{ nama: 'Peti Kemas 20ft', qty: 15 }, { nama: 'Peti Kemas 40ft', qty: 5 }]
-            },
-            { 
-                id: 3, waktu: '2026-11-08T09:00', nama_kapal: 'KM. Samudra', jenis_kegiatan: 'bongkar', dermaga: 'Dermaga 5', 
-                berat_ton: 75.25, harga_total: 7500000, status: 'Belum Lunas',
-                rincian: [{ nama: 'Semen Sak 50kg', qty: 150 }, { nama: 'Besi Beton', qty: 100 }]
-            },
-            { 
-                id: 4, waktu: '2026-11-05T11:45', nama_kapal: 'KM. Lambelu', jenis_kegiatan: 'muat', dermaga: 'Dermaga 2', 
-                berat_ton: 200.0, harga_total: 30000000, status: 'Lunas',
-                rincian: [{ nama: 'Beras Karung', qty: 200 }, { nama: 'Telur Ayam', qty: 50 }]
-            },
-            { 
-                id: 5, waktu: '2026-11-01T07:30', nama_kapal: 'KM. Tatamailau', jenis_kegiatan: 'bongkar', dermaga: 'Dermaga 4', 
-                berat_ton: 120.0, harga_total: 18000000, status: 'Lunas',
-                rincian: [{ nama: 'Pipa Besi', qty: 30 }, { nama: 'Kabel Roll', qty: 15 }]
-            },
-            { 
-                id: 6, waktu: '2026-11-10T16:00', nama_kapal: 'KM. Cakrawala', jenis_kegiatan: 'muat', dermaga: 'Dermaga 1', 
-                berat_ton: 50.5, harga_total: 5000000, status: 'Belum Lunas',
-                rincian: [{ nama: 'Sayur Mayur', qty: 100 }, { nama: 'Buah-buahan', qty: 50 }]
-            }
-        ];
+        // Penyimpanan status pembayaran (Lunas / Belum Lunas) per laporan kapal
+        const STORAGE_PEMBAYARAN_KEY = 'pelindo_status_pembayaran';
+        let statusPembayaranMap = JSON.parse(localStorage.getItem(STORAGE_PEMBAYARAN_KEY) || '{}');
+
+        let laporanData = [];
+        let petaMasterBarang = {};
+        let petaKapal = {};
+        let currentEditId = null;
 
         const tableBody = document.getElementById('rows');
         const tableFoot = document.getElementById('foot');
         const emptyState = document.getElementById('emptyState');
         const periodeTeks = document.getElementById('periodeTeks');
         const modalDetail = document.getElementById('modalDetail');
-        let currentEditId = null;
 
-        // Format Tanggal DD-MM-YYYY
+        function escapeHtml(text) {
+            return String(text ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Ambil tanggal lokal YYYY-MM-DD (menghindari pergeseran zona waktu UTC)
+        function toLocalDateStr(isoString) {
+            const d = new Date(isoString);
+            if (isNaN(d.getTime())) return '';
+            const year = d.getFullYear();
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
         function formatTanggal(isoString) {
             const date = new Date(isoString);
+            if (isNaN(date.getTime())) return '-';
             const day = String(date.getDate()).padStart(2, '0');
             const month = String(date.getMonth() + 1).padStart(2, '0');
             const year = date.getFullYear();
@@ -261,13 +287,162 @@
             return `${day}-${month}-${year} ${hours}:${minutes}`;
         }
 
-        // Format Rupiah
+        function formatTanggalInput(yyyyMmDd) {
+            if (!yyyyMmDd) return '';
+            const [y, m, d] = yyyyMmDd.split('-');
+            return `${d}-${m}-${y}`;
+        }
+
         function formatRupiah(angka) {
-            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(Number(angka) || 0);
+        }
+
+        function ekstrakDermaga(catatan, namaKapal) {
+            if (catatan) {
+                const match = catatan.match(/Dermaga:\s*([^,\n]+)/i);
+                if (match && match[1]) {
+                    return match[1].trim();
+                }
+            }
+            const infoKapal = petaKapal[String(namaKapal || '').trim().toLowerCase()];
+            return infoKapal?.dermaga || '-';
+        }
+
+        // Mengurai string jenis_barang: "Nama Barang - 12 Dos (Pemilik: Anya, Ket: Baik)"
+        function parseRincianBarang(rawJenisBarang, beratTon) {
+            const teks = String(rawJenisBarang || '').trim();
+            let nama = teks;
+            let qty = 1;
+            let kemasan = 'Unit';
+            let pemilik = '';
+            let ket = 'Baik';
+
+            const match = teks.match(/^(.+?)\s*-\s*(\d+(?:\.\d+)?)\s*([^\s(]+)(?:\s*\((.+)\))?$/);
+            if (match) {
+                nama = match[1].trim();
+                qty = Number(match[2]) || 1;
+                kemasan = match[3].trim();
+                const detailDalamKurung = match[4] || '';
+                const matchPemilik = detailDalamKurung.match(/Pemilik:\s*([^,)]+)/i);
+                const matchKet = detailDalamKurung.match(/Ket:\s*([^,)]+)/i);
+                if (matchPemilik) pemilik = matchPemilik[1].trim();
+                if (matchKet) ket = matchKet[1].trim();
+            }
+
+            const master = petaMasterBarang[nama.toLowerCase()];
+            const hargaSatuan = master ? Number(master.harga) : 0;
+            const subtotalHarga = qty * hargaSatuan;
+
+            return {
+                nama,
+                qty,
+                kemasan,
+                pemilik,
+                ket,
+                berat_ton: Number(beratTon) || 0,
+                harga_satuan: hargaSatuan,
+                subtotal_harga: subtotalHarga
+            };
+        }
+
+        // Mengelompokkan item kegiatan per laporan kapal
+        function kelompokkanDataLaporan(rows) {
+            const groups = {};
+
+            rows.forEach(row => {
+                const waktuObj = new Date(row.created_at);
+                const waktuKey = isNaN(waktuObj.getTime())
+                    ? ''
+                    : `${toLocalDateStr(row.created_at)} ${String(waktuObj.getHours()).padStart(2, '0')}:${String(waktuObj.getMinutes()).padStart(2, '0')}`;
+
+                const groupKey = `${row.nama_kapal}|${row.jenis_kegiatan}|${row.petugas_id || ''}|${row.catatan || ''}|${waktuKey}`;
+                const itemParsed = parseRincianBarang(row.jenis_barang, row.berat_ton);
+
+                if (!groups[groupKey]) {
+                    groups[groupKey] = {
+                        id: groupKey,
+                        waktu: row.created_at,
+                        nama_kapal: row.nama_kapal,
+                        jenis_kegiatan: String(row.jenis_kegiatan || '').toLowerCase(),
+                        dermaga: ekstrakDermaga(row.catatan, row.nama_kapal),
+                        nama_petugas: row.nama_petugas || '-',
+                        catatan: row.catatan || '-',
+                        status_verifikasi: String(row.status || 'pending').toLowerCase(),
+                        status: statusPembayaranMap[groupKey] || 'Belum Lunas',
+                        berat_ton: 0,
+                        harga_total: 0,
+                        rincian: []
+                    };
+                }
+
+                groups[groupKey].berat_ton += itemParsed.berat_ton;
+                groups[groupKey].harga_total += itemParsed.subtotal_harga;
+                groups[groupKey].rincian.push(itemParsed);
+            });
+
+            return Object.values(groups);
+        }
+
+        async function muatSemuaData() {
+            try {
+                const headers = { 'Authorization': `Bearer ${token}` };
+
+                // 1. Muat Master Barang (untuk harga satuan)
+                const kandidatBarang = [`${API_BASE_URL}/jenis-barang`, `${API_BASE_URL}/jenis_barang`, `${API_BASE_URL}/barang`];
+                for (const url of kandidatBarang) {
+                    const resBarang = await fetch(url, { headers });
+                    if (resBarang.ok) {
+                        const jsonBarang = await resBarang.json();
+                        const listBarang = Array.isArray(jsonBarang) ? jsonBarang : (jsonBarang.data || []);
+                        petaMasterBarang = {};
+                        listBarang.forEach(b => {
+                            petaMasterBarang[String(b.nama || '').trim().toLowerCase()] = b;
+                        });
+                        break;
+                    }
+                }
+
+                // 2. Muat Master Kapal (cadangan info dermaga)
+                const resKapal = await fetch(`${API_BASE_URL}/kapal`, { headers });
+                if (resKapal.ok) {
+                    const jsonKapal = await resKapal.json();
+                    const listKapal = Array.isArray(jsonKapal) ? jsonKapal : (jsonKapal.data || []);
+                    petaKapal = {};
+                    listKapal.forEach(k => {
+                        petaKapal[String(k.nama || '').trim().toLowerCase()] = k;
+                    });
+                }
+
+                // 3. Muat Seluruh Data Kegiatan dari PostgreSQL
+                const resKegiatan = await fetch(`${API_BASE_URL}/kegiatan`, { headers });
+                if (!resKegiatan.ok) {
+                    throw new Error('Gagal memuat data kegiatan dari server');
+                }
+                const jsonKegiatan = await resKegiatan.json();
+                const rawKegiatan = Array.isArray(jsonKegiatan) ? jsonKegiatan : (jsonKegiatan.data || []);
+
+                laporanData = kelompokkanDataLaporan(rawKegiatan);
+                filterData();
+            } catch (error) {
+                console.error(error);
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="p-8 text-center text-red-500 font-medium">
+                            Gagal memuat laporan: ${escapeHtml(error.message)}
+                        </td>
+                    </tr>
+                `;
+            }
         }
 
         function renderLaporan(data, dariTgl, sampaiTgl) {
-            periodeTeks.textContent = `Periode: ${dariTgl ? formatTanggal(dariTgl).split(' ')[0] : 'Awal'} s.d. ${sampaiTgl ? formatTanggal(sampaiTgl).split(' ')[0] : 'Sekarang'}`;
+            const teksDari = dariTgl ? formatTanggalInput(dariTgl) : 'Awal';
+            const teksSampai = sampaiTgl ? formatTanggalInput(sampaiTgl) : 'Sekarang';
+            periodeTeks.textContent = `Periode: ${teksDari} s.d. ${teksSampai}`;
 
             if (data.length === 0) {
                 tableBody.innerHTML = '';
@@ -281,13 +456,14 @@
             let html = '';
             let totalBerat = 0;
             let totalHarga = 0;
+            let totalSemuaBarang = 0;
 
             data.forEach(row => {
                 totalBerat += row.berat_ton;
                 totalHarga += row.harga_total;
                 
-                // Hitung total qty barang
                 const totalQty = row.rincian.reduce((acc, curr) => acc + curr.qty, 0);
+                totalSemuaBarang += totalQty;
 
                 const badgeJenis = row.jenis_kegiatan === 'bongkar' 
                     ? '<span class="text-green-600 font-bold uppercase text-xs">Bongkar</span>'
@@ -300,15 +476,15 @@
                 html += `
                     <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors duration-200">
                         <td class="p-3 text-sm text-slate-700 whitespace-nowrap border-r border-slate-200">${formatTanggal(row.waktu)}</td>
-                        <td class="p-3 font-medium text-slate-800 border-r border-slate-200">${row.nama_kapal}</td>
+                        <td class="p-3 font-medium text-slate-800 border-r border-slate-200">${escapeHtml(row.nama_kapal)}</td>
                         <td class="p-3 border-r border-slate-200">${badgeJenis}</td>
-                        <td class="p-3 text-sm text-slate-600 border-r border-slate-200">${row.dermaga}</td>
-                        <td class="p-3 font-medium text-slate-800 text-right border-r border-slate-200">${totalQty} Barang</td>
-                        <td class="p-3 font-medium text-slate-800 text-right border-r border-slate-200">${row.berat_ton} Ton</td>
+                        <td class="p-3 text-sm text-slate-600 border-r border-slate-200">${escapeHtml(row.dermaga)}</td>
+                        <td class="p-3 font-medium text-slate-800 text-right border-r border-slate-200">${totalQty} Kemasan</td>
+                        <td class="p-3 font-medium text-slate-800 text-right border-r border-slate-200">${row.berat_ton.toFixed(2)} Ton</td>
                         <td class="p-3 font-medium text-slate-800 text-right border-r border-slate-200">${formatRupiah(row.harga_total)}</td>
                         <td class="p-3 text-center border-r border-slate-200">${badgeStatus}</td>
-                        <td class="p-3 text-center">
-                            <button onclick="bukaDetail(${row.id})" class="text-slate-400 hover:text-blue-600 transition-transform duration-200 hover:scale-125" title="Lihat Rincian">
+                        <td class="p-3 text-center no-print">
+                            <button type="button" data-id="${escapeHtml(row.id)}" class="btn-detail text-slate-400 hover:text-blue-600 transition-transform duration-200 hover:scale-125" title="Lihat Rincian">
                                 <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                             </button>
                         </td>
@@ -317,90 +493,108 @@
             });
             tableBody.innerHTML = html;
 
-            // Footer (Grand Total) - Colspan disesuaikan dengan 9 kolom
+            // Footer (Total)
             tableFoot.innerHTML = `
                 <tr>
-                    <td colspan="4" class="p-3 text-right font-bold text-slate-800 uppercase border-r border-slate-200">Grand Total</td>
-                    <td class="p-3 text-right font-bold text-slate-800 border-r border-slate-200">-</td>
-                    <td class="p-3 text-right font-bold text-slate-800 border-r border-slate-200">${totalBerat} Ton</td>
+                    <td colspan="4" class="p-3 text-right font-bold text-slate-800 uppercase border-r border-slate-200">Total</td>
+                    <td class="p-3 text-right font-bold text-slate-800 border-r border-slate-200">${totalSemuaBarang} Kemasan</td>
+                    <td class="p-3 text-right font-bold text-slate-800 border-r border-slate-200">${totalBerat.toFixed(2)} Ton</td>
                     <td class="p-3 text-right font-bold text-blue-700 border-r border-slate-200">${formatRupiah(totalHarga)}</td>
-                    <td colspan="2"></td>
+                    <td class="border-r border-slate-200"></td>
+                    <td class="no-print"></td>
                 </tr>
             `;
         }
 
-        // Fungsi Buka Modal Detail
-        window.bukaDetail = function(id) {
-            const row = dummyData.find(d => d.id === id);
-            if(!row) return;
+        // Event delegation tombol detail (ikon mata)
+        tableBody.addEventListener('click', (e) => {
+            const btn = e.target.closest('.btn-detail');
+            if (btn) {
+                bukaDetail(btn.dataset.id);
+            }
+        });
+
+        function bukaDetail(id) {
+            const row = laporanData.find(d => d.id === id);
+            if (!row) return;
 
             currentEditId = id;
+            document.getElementById('modal-subjudul').textContent = `${row.nama_kapal} • ${row.dermaga} (${formatTanggal(row.waktu)})`;
 
-            // Render Rincian
-            let rincianHtml = row.rincian.map(item => `<li>${item.qty} ${item.nama}</li>`).join('');
+            const rincianHtml = row.rincian.map(item => {
+                const infoPemilik = item.pemilik ? ` — Pemilik: <strong>${escapeHtml(item.pemilik)}</strong>` : '';
+                const infoHarga = item.harga_satuan > 0
+                    ? ` <span class="text-slate-500">( ${formatRupiah(item.harga_satuan)} = ${formatRupiah(item.subtotal_harga)})</span>`
+                    : '';
+                return `<li><strong>${item.qty} ${escapeHtml(item.kemasan)}</strong> ${escapeHtml(item.nama)}${infoPemilik}${infoHarga}</li>`;
+            }).join('');
             document.getElementById('modal-rincian').innerHTML = rincianHtml;
 
-            // Hitung Total Barang
             const totalQty = row.rincian.reduce((acc, curr) => acc + curr.qty, 0);
-            document.getElementById('modal-total-qty').innerText = totalQty + ' Barang';
-            document.getElementById('modal-total-berat').innerText = row.berat_ton + ' Ton';
+            document.getElementById('modal-total-qty').innerText = `${totalQty} Kemasan`;
+            document.getElementById('modal-total-berat').innerText = `${row.berat_ton.toFixed(2)} Ton`;
             document.getElementById('modal-total-harga').innerText = formatRupiah(row.harga_total);
 
-            // Set Status saat ini
             document.getElementById('modal-status').value = row.status;
-
-            // Tampilkan Modal
             modalDetail.showModal();
         }
 
-        // Simpan Status
         document.getElementById('btnSimpanStatus').addEventListener('click', () => {
             const newStatus = document.getElementById('modal-status').value;
-            const index = dummyData.findIndex(d => d.id === currentEditId);
+            const index = laporanData.findIndex(d => d.id === currentEditId);
             
-            if(index !== -1) {
-                dummyData[index].status = newStatus;
-                filterData(); // Re-render tabel utama
+            if (index !== -1) {
+                laporanData[index].status = newStatus;
+                statusPembayaranMap[currentEditId] = newStatus;
+                localStorage.setItem(STORAGE_PEMBAYARAN_KEY, JSON.stringify(statusPembayaranMap));
+                filterData();
                 modalDetail.close();
             }
         });
 
-        // Tutup Modal
         document.getElementById('btnCloseModal').onclick = () => modalDetail.close();
         document.getElementById('btnBatalModal').onclick = () => modalDetail.close();
 
-        // Logic Filter Tanggal
         function filterData() {
             const dari = document.getElementById('f-dari').value;
             const sampai = document.getElementById('f-sampai').value;
+            const modeStatus = document.getElementById('f-status').value;
 
-            const filtered = dummyData.filter(row => {
-                const tglRow = row.waktu.split('T')[0]; 
+            const filtered = laporanData.filter(row => {
+                const tglRow = toLocalDateStr(row.waktu);
                 const matchDari = dari === '' || tglRow >= dari;
                 const matchSampai = sampai === '' || tglRow <= sampai;
-                return matchDari && matchSampai;
+
+                const statusVerif = row.status_verifikasi;
+                const isDitolak = statusVerif === 'ditolak' || statusVerif === 'rejected';
+                const isDisetujui = ['disetujui', 'diterima', 'approved', 'verified', 'selesai'].includes(statusVerif);
+
+                const matchStatus = modeStatus === 'terverifikasi'
+                    ? isDisetujui
+                    : !isDitolak;
+
+                return matchDari && matchSampai && matchStatus;
             });
 
             filtered.sort((a, b) => new Date(b.waktu) - new Date(a.waktu));
             renderLaporan(filtered, dari, sampai);
         }
 
-        // Set Default Tanggal (1 November 2026 s.d. Hari ini / 10 November 2026)
-        document.getElementById('f-dari').value = '2026-11-01';
-        document.getElementById('f-sampai').value = '2026-11-10';
+        // Atur tanggal bawaan: awal bulan ini s.d. hari ini
+        const sekarang = new Date();
+        const awalBulan = new Date(sekarang.getFullYear(), sekarang.getMonth(), 1);
+        document.getElementById('f-dari').value = toLocalDateStr(awalBulan);
+        document.getElementById('f-sampai').value = toLocalDateStr(sekarang);
 
-        // Event Listeners
         document.getElementById('f-dari').addEventListener('change', filterData);
         document.getElementById('f-sampai').addEventListener('change', filterData);
+        document.getElementById('f-status').addEventListener('change', filterData);
         
-        // Cetak
         document.getElementById('btnCetak').addEventListener('click', () => {
             window.print();
         });
 
-        // Render pertama kali
-        filterData();
-
+        muatSemuaData();
     </script>
 </body>
 </html>

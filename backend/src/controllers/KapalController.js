@@ -1,39 +1,76 @@
-const KapalModel = require('../models/KapalModel');
+const BaseController = require('../core/BaseController');
+const Kapal = require('../models/KapalModel');
 
-class KapalController {
+class KapalController extends BaseController {
+    // Atribut kelas
+    kapalModel = Kapal;
+
+    constructor() {
+        super();
+        this.getAll = this.getAll.bind(this);
+        this.create = this.create.bind(this);
+        this.update = this.update.bind(this);
+        this.delete = this.delete.bind(this);
+
+        // Alias agar tetap cocok jika kapal.routes.js memakai nama fungsi lama
+        this.getAllKapal = this.getAll;
+        this.tambahKapal = this.create;
+        this.updateKapal = this.update;
+        this.hapusKapal = this.delete;
+    }
+
     async getAll(req, res) {
         try {
-            const data = await KapalModel.getAll();
-            res.json(data);
+            const rows = await this.kapalModel.findAll();
+            return this.sendJson(res, rows);
         } catch (error) {
-            res.status(500).json({ message: 'Gagal mengambil data kapal' });
+            return this.sendError(res, error, 500);
         }
     }
 
     async create(req, res) {
         try {
-            const newData = await KapalModel.create(req.body);
-            res.status(201).json({ message: 'Kapal berhasil ditambahkan', data: newData });
+            const kapal = new this.kapalModel({
+                nama: req.body.nama,
+                dermaga: req.body.dermaga,
+                kapasitas: req.body.kapasitas
+            });
+
+            const saved = await kapal.save();
+            return this.sendJson(res, {
+                message: 'Data kapal berhasil ditambahkan!',
+                data: saved
+            }, 201);
         } catch (error) {
-            res.status(500).json({ message: 'Gagal menambahkan kapal' });
+            return this.sendError(res, error, 400);
         }
     }
 
     async update(req, res) {
         try {
-            const updatedData = await KapalModel.update(req.params.id, req.body);
-            res.json({ message: 'Kapal berhasil diubah', data: updatedData });
+            const kapal = new this.kapalModel({
+                id: req.params.id,
+                nama: req.body.nama,
+                dermaga: req.body.dermaga,
+                kapasitas: req.body.kapasitas
+            });
+
+            const updated = await kapal.update();
+            return this.sendJson(res, {
+                message: 'Data kapal berhasil diperbarui!',
+                data: updated
+            });
         } catch (error) {
-            res.status(500).json({ message: 'Gagal mengubah kapal' });
+            return this.sendError(res, error, 400);
         }
     }
 
     async delete(req, res) {
         try {
-            await KapalModel.delete(req.params.id);
-            res.json({ message: 'Kapal berhasil dihapus' });
+            await this.kapalModel.delete(req.params.id);
+            return this.sendJson(res, { message: 'Data kapal berhasil dihapus!' });
         } catch (error) {
-            res.status(500).json({ message: 'Gagal menghapus kapal' });
+            return this.sendError(res, error, 400);
         }
     }
 }

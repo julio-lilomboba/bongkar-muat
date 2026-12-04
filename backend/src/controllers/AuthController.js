@@ -1,104 +1,75 @@
 const jwt = require('jsonwebtoken');
-const UserModel = require('../models/UserModel');
-const db = require('../config/db');
+const BaseController = require('../core/BaseController');
+const User = require('../models/User');
 
-class AuthController {
+class AuthController extends BaseController {
+    // Atribut kelas
+    userModel = User;
+    jwtSecret = process.env.JWT_SECRET || 'pelindo_secret_key';
+
+    constructor() {
+        super();
+        this.login = this.login.bind(this);
+        this.updateProfil = this.updateProfil.bind(this);
+        this.updatePassword = this.updatePassword.bind(this);
+    }
+
     async login(req, res) {
-        const { username, password } = req.body;
-
         try {
-            const user = await UserModel.findByUsername(username);
+            const { username, password } = req.body;
+            const user = await this.userModel.findByUsername(username);
 
-            if (!user) return res.status(404).json({ message: 'User tidak ditemukan' });
-            if (password !== user.password) return res.status(401).json({ message: 'Password salah' });
+            if (!user || !user.verifyPassword(password)) {
+                return this.sendError(res, { message: 'Nama pengguna atau kata sandi salah', statusCode: 401 });
+            }
 
             const token = jwt.sign(
                 { id: user.id, username: user.username, role: user.role },
-                process.env.JWT_SECRET,
+                this.jwtSecret,
                 { expiresIn: '1d' }
             );
 
-            res.json({
-                message: 'Login berhasil',
-                token: token,
-                user: {
-                    id: user.id,
-                    username: user.username,
-                    role: user.role,
-                    nama_lengkap: user.nama_lengkap
-                }
+            return this.sendJson(res, {
+                message: 'Berhasil masuk',
+                token,
+                user: user.toJSON()
             });
         } catch (error) {
-            console.error(error);
-            res.status(500).json({ message: 'Terjadi kesalahan pada server' });
+            return this.sendError(res, error, 500);
         }
     }
-    // Update Profil (PUT /api/auth/profil)
+
     async updateProfil(req, res) {
         try {
-            const { username, nama_lengkap } = req.body;
-            const userId = req.user.id;
+            const user = new this.userModel({
+                id: req.user.id,
+                username: req.body.username,
+                nama_lengkap: req.body.nama_lengkap
+            });
 
-            if (!username || !nama_lengkap) {
-                return res.status(400).json({ message: 'Nama pengguna dan nama lengkap wajib diisi' });
-            }
-
-            const cekUser = await db.query(
-                'SELECT id FROM users WHERE username = $1 AND id != $2',
-                [username.trim(), userId]
-            );
-            if (cekUser.rows.length > 0) {
-                return res.status(400).json({ message: 'Nama pengguna sudah dipakai oleh akun lain' });
-            }
-
-            const result = await db.query(
-                `UPDATE users 
-                 SET username = $1, nama_lengkap = $2 
-                 WHERE id = $3 
-                 RETURNING id, username, role, nama_lengkap`,
-                [username.trim(), nama_lengkap.trim(), userId]
-            );
-
-            if (result.rows.length === 0) {
-                return res.status(404).json({ message: 'Data akun tidak ditemukan' });
-            }
-
-            res.json({
+            const updatedUser = await user.updateProfil();
+            return this.sendJson(res, {
                 message: 'Profil berhasil diperbarui!',
-                user: result.rows[0]
+                user: updatedUser.toJSON()
             });
         } catch (error) {
-            console.error(error);
-            res.status(500).json({ message: 'Gagal memperbarui profil di server' });
+            return this.sendError(res, error, 400);
         }
     }
 
-    // Ganti Password (PUT /api/auth/password)
     async updatePassword(req, res) {
         try {
             const { password_lama, password_baru } = req.body;
-            const userId = req.user.id;
+            const user = await this.userModel.findById(req.user.id);
 
-            if (!password_lama || !password_baru) {
-                return res.status(400).json({ message: 'Kata sandi lama dan baru wajib diisi' });
-            }
-            if (password_baru.length < 6) {
-                return res.status(400).json({ message: 'Kata sandi baru minimal 6 karakter' });
+            if (!user) {
+                return this.sendError(res, { message: 'Akun tidak ditemukan', statusCode: 404 });
             }
 
-            const result = await db.query('SELECT * FROM users WHERE id = $1', [userId]);
-            const user = result.rows[0];
-
-            if (!user || user.password !== password_lama) {
-                return res.status(400).json({ message: 'Kata sandi saat ini tidak sesuai' });
-            }
-
-            await db.query('UPDATE users SET password = $1 WHERE id = $2', [password_baru, userId]);
-
-            res.json({ message: 'Kata sandi berhasil diubah!' });
+            await user.updatePassword(password_lama, password_baru);
+            return this.sendJson(res, { message: 'Kata sandi berhasil diubah!' });
         } catch (error) {
-            console.error(error);
-            res.status(500).json({ message: 'Gagal mengubah kata sandi' });
+            return this.sendError(res, error, 400);
         }
     }
 }

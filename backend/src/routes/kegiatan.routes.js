@@ -3,22 +3,27 @@ const router = express.Router();
 const kegiatanController = require('../controllers/KegiatanController');
 const { verifyToken, authorizeRole } = require('../middleware/auth');
 
-// Rute untuk Petugas Lapangan (Kirim data)
+// Rute untuk Petugas Lapangan (Kirim data satuan & massal)
 router.post('/', verifyToken, authorizeRole(['petugas_lapangan']), (req, res) => kegiatanController.create(req, res));
+router.post('/bulk', verifyToken, authorizeRole(['petugas_lapangan']), (req, res) => kegiatanController.createBulk(req, res));
 
-// Rute untuk melihat data (Bisa diakses keduanya)
+// Rute riwayat khusus Petugas Lapangan (letakkan di atas /:id agar tidak bentrok)
+router.get('/riwayat', verifyToken, authorizeRole(['petugas_lapangan']), (req, res) => kegiatanController.getRiwayat(req, res));
+router.get('/my-history', verifyToken, authorizeRole(['petugas_lapangan']), (req, res) => kegiatanController.getMyHistory(req, res));
+
+// Rute untuk melihat seluruh data (Bisa diakses keduanya)
 router.get('/', verifyToken, (req, res) => kegiatanController.getAll(req, res));
+
+// Revisi seluruh laporan per kapal (letakkan di atas /:id)
+router.put('/revisi-bulk', verifyToken, authorizeRole(['petugas_lapangan']), (req, res) => kegiatanController.revisiBulk(req, res));
+
+// Rute untuk Petugas Lapangan (Revisi satuan)
+router.put('/:id', verifyToken, authorizeRole(['petugas_lapangan']), (req, res) => kegiatanController.updateRevisi(req, res));
 
 // Rute untuk Operasional (Verifikasi Terima/Tolak)
 router.put('/:id/status', verifyToken, authorizeRole(['petugas_operasional']), (req, res) => kegiatanController.verifikasi(req, res));
 
-// Tambahkan route ini (letakkan di atas route '/:id/status' agar tidak bentrok)
-router.get('/my-history', verifyToken, authorizeRole(['petugas_lapangan']), (req, res) => kegiatanController.getMyHistory(req, res));
-
-router.post('/bulk', verifyToken, authorizeRole(['petugas_lapangan']), (req, res) => kegiatanController.createBulk(req, res));
-
+// Rute untuk Petugas Lapangan (Revisi laporan ditolak)
 router.put('/:id', verifyToken, authorizeRole(['petugas_lapangan']), (req, res) => kegiatanController.updateRevisi(req, res));
-
-router.put('/:id/status', verifyToken, authorizeRole(['petugas_operasional']), (req, res) => kegiatanController.verifikasi(req, res));
 
 module.exports = router;

@@ -1,30 +1,64 @@
-const db = require('../config/db');
+const BaseModel = require('../core/BaseModel');
 
-class KapalModel {
-    static async getAll() {
-        const result = await db.query('SELECT * FROM kapal ORDER BY id DESC');
+class Kapal extends BaseModel {
+    // Atribut kelas
+    static tableName = 'kapal';
+    nama;
+    dermaga;
+    kapasitas;
+
+    constructor(data = {}) {
+        super(data.id || null);
+        this.nama = data.nama || '';
+        this.dermaga = data.dermaga || '';
+        this.kapasitas = Number(data.kapasitas) || 0;
+    }
+
+    validate() {
+        if (!this.nama.trim() || !this.dermaga.trim()) {
+            throw new Error('Nama kapal dan dermaga wajib diisi');
+        }
+        if (this.kapasitas <= 0) {
+            throw new Error('Kapasitas kapal harus lebih dari 0 Ton');
+        }
+        return true;
+    }
+
+    static async findAll() {
+        const result = await this.db.query(
+            `SELECT * FROM ${this.tableName} ORDER BY id DESC`
+        );
         return result.rows;
     }
 
-    static async create(data) {
-        const query = `INSERT INTO kapal (nama, destinasi, kapasitas, dermaga) VALUES ($1, $2, $3, $4) RETURNING *`;
-        const values = [data.nama, data.destinasi, data.kapasitas, data.dermaga];
-        const result = await db.query(query, values);
-        return result.rows[0];
+    async save() {
+        this.validate();
+        const result = await Kapal.db.query(
+            `INSERT INTO ${Kapal.tableName} (nama, dermaga, kapasitas)
+             VALUES ($1, $2, $3) RETURNING *`,
+            [this.nama.trim(), this.dermaga.trim(), this.kapasitas]
+        );
+        return new Kapal(result.rows[0]);
     }
 
-    static async update(id, data) {
-        const query = `UPDATE kapal SET nama=$1, destinasi=$2, kapasitas=$3, dermaga=$4 WHERE id=$5 RETURNING *`;
-        const values = [data.nama, data.destinasi, data.kapasitas, data.dermaga, id];
-        const result = await db.query(query, values);
-        return result.rows[0];
+    async update() {
+        this.validate();
+        const result = await Kapal.db.query(
+            `UPDATE ${Kapal.tableName}
+             SET nama = $1, dermaga = $2, kapasitas = $3
+             WHERE id = $4 RETURNING *`,
+            [this.nama.trim(), this.dermaga.trim(), this.kapasitas, this.id]
+        );
+        if (result.rows.length === 0) {
+            throw new Error('Data kapal tidak ditemukan');
+        }
+        return new Kapal(result.rows[0]);
     }
 
     static async delete(id) {
-        const query = 'DELETE FROM kapal WHERE id = $1 RETURNING *';
-        const result = await db.query(query, [id]);
-        return result.rows[0];
+        await this.db.query(`DELETE FROM ${this.tableName} WHERE id = $1`, [id]);
+        return true;
     }
 }
 
-module.exports = KapalModel;
+module.exports = Kapal;

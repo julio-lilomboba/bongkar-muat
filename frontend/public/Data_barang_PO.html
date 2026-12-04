@@ -5,361 +5,410 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Barang - Pelindo</title>
     <link rel="stylesheet" href="css/style.css">
-</head>
-<body class="bg-slate-50 min-h-screen font-sans flex overflow-hidden">
+    <style>
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-2xl { font-size: 1.5rem; line-height: 2rem; }
 
-    <!-- Sidebar Kiri -->
+        dialog.modal-pelindo {
+            position: fixed;
+            inset: 0;
+            margin: 4rem auto auto auto;
+            border: none;
+            overflow: hidden;
+        }
+        dialog.modal-pelindo::backdrop {
+            background: rgba(15, 23, 42, 0.6);
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen font-sans flex overflow-hidden text-base">
+
+    <!-- Bilah Samping Kiri -->
     <aside class="w-64 bg-blue-950 text-white flex-col shadow-2xl hidden md:flex z-20">
         <div class="h-20 flex items-center px-6 border-b border-blue-900 bg-white">
             <img src="Aset/Pelindo-scaled.png" alt="Logo Pelindo" class="h-12 w-auto object-contain transition-transform duration-300 hover:scale-105">
         </div>
         
-        <nav class="flex-1 p-4 space-y-1 mt-4 overflow-y-auto">
-            <a href="dashboard_PO.html" class="flex items-center space-x-3 py-3 px-4 hover:bg-blue-900 rounded-lg transition-all duration-300 text-blue-200 hover:text-white transform hover:translate-x-1">
+        <nav class="flex-1 p-4 space-y-1.5 mt-4 overflow-y-auto text-base">
+            <a href="dashboard_PO.html" class="flex items-center space-x-3 py-3 px-4 hover:bg-blue-900 rounded-xl transition-all duration-300 text-blue-200 hover:text-white">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-                <span>Dashboard</span>
+                <span>Dasbor</span>
             </a>
-            <a href="Verifikasi.html" class="flex items-center space-x-3 py-3 px-4 hover:bg-blue-900 rounded-lg transition-all duration-300 text-blue-200 hover:text-white transform hover:translate-x-1">
+            <a href="Verifikasi.html" class="flex items-center space-x-3 py-3 px-4 hover:bg-blue-900 rounded-xl transition-all duration-300 text-blue-200 hover:text-white">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
                 <span>Verifikasi</span>
             </a>
-            <a href="Data_kapal_PO.html" class="flex items-center space-x-3 py-3 px-4 hover:bg-blue-900 rounded-lg transition-all duration-300 text-blue-200 hover:text-white transform hover:translate-x-1">
+            <a href="Data_kapal_PO.html" class="flex items-center space-x-3 py-3 px-4 hover:bg-blue-900 rounded-xl transition-all duration-300 text-blue-200 hover:text-white">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
                 <span>Data Kapal</span>
             </a>
             
             <!-- Menu Aktif -->
-            <a href="Data_barang_PO.html" class="flex items-center space-x-3 py-3 px-4 bg-blue-800 text-white rounded-lg font-medium transition-all duration-300 border-l-4 border-sky-400 cursor-default">
+            <a href="Data_barang_PO.html" class="flex items-center space-x-3 py-3 px-4 bg-blue-800 text-white rounded-xl font-bold transition-all duration-300 border-l-4 border-sky-400 cursor-default">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
                 <span>Data Barang</span>
             </a>
 
-            <a href="laporan.html" class="flex items-center space-x-3 py-3 px-4 hover:bg-blue-900 rounded-lg transition-all duration-300 text-blue-200 hover:text-white transform hover:translate-x-1">
+            <a href="laporan.html" class="flex items-center space-x-3 py-3 px-4 hover:bg-blue-900 rounded-xl transition-all duration-300 text-blue-200 hover:text-white">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                 <span>Laporan</span>
             </a>
 
-            <a href="profil_po.html" class="flex items-center space-x-3 py-3 px-4 hover:bg-blue-900 rounded-lg transition-all duration-300 text-blue-200 hover:text-white transform hover:translate-x-1">
+            <a href="profil_po.html" class="flex items-center space-x-3 py-3 px-4 hover:bg-blue-900 rounded-xl transition-all duration-300 text-blue-200 hover:text-white">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
                 <span>Profil</span>
             </a>
         </nav>
         <div class="p-4 border-t border-blue-900">
-            <button id="btnLogout" class="w-full bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-lg transition-all duration-300 active:scale-95 hover:shadow-lg font-medium flex justify-center items-center group">
-                <svg class="w-5 h-5 mr-2 transform transition-transform duration-300 group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
-                Logout
+            <button type="button" id="btnLogout" class="w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl transition-all duration-300 active:scale-95 font-bold text-base flex justify-center items-center">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                Keluar
             </button>
         </div>
     </aside>
 
     <!-- Area Utama -->
     <main class="flex-1 flex flex-col h-screen">
-        <!-- Topbar -->
-        <header class="bg-white shadow-sm h-20 flex items-center justify-between px-8 z-10 border-b border-slate-200">
-            <h2 class="text-2xl font-bold text-slate-800">Data Master Barang</h2>
-            <div class="flex items-center space-x-4 bg-slate-50 px-4 py-2 rounded-full border border-slate-200">
-                <span class="text-sm text-slate-600">Halo, <strong id="namaUser" class="text-blue-700">Memuat...</strong></span>
-                <div class="w-10 h-10 bg-sky-500 rounded-full flex items-center justify-center text-white font-bold shadow-inner" id="inisialUser">-</div>
+        <!-- Bilah Atas -->
+        <header class="bg-white shadow-sm h-20 flex items-center justify-between px-6 sm:px-8 z-10 border-b border-slate-200">
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Data Master Barang</h2>
+            <div class="flex items-center space-x-3 bg-slate-50 px-4 py-2 rounded-full border border-slate-200">
+                <span class="text-base text-slate-600">Halo, <strong id="namaUser" class="text-blue-700">Memuat...</strong></span>
+                <div class="w-10 h-10 bg-sky-600 rounded-full flex items-center justify-center text-white text-base font-bold shadow-inner" id="inisialUser">-</div>
             </div>
         </header>
 
         <!-- Konten -->
-        <div class="flex-1 overflow-y-auto p-8">
+        <div class="flex-1 overflow-y-auto p-6 sm:p-8">
             
-            <!-- Top Bar Action & Statistik -->
-            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
-                <!-- Kartu Total Barang -->
-                <div class="bg-white px-6 py-4 rounded-xl shadow-sm border border-slate-200 border-l-4 border-l-blue-500 min-w-[200px] transition-all duration-300 hover:shadow-md hover:-translate-y-1">
-                    <p class="text-slate-500 text-sm font-semibold uppercase tracking-wider mb-1">Total Master Barang</p>
-                    <h4 class="text-3xl font-bold text-slate-800" id="totalBarang">0 <span class="text-sm font-normal text-slate-500">Item</span></h4>
+            <!-- Baris Statistik, Pencarian & Tombol Tambah -->
+            <div class="flex flex-col lg:flex-row justify-between items-stretch lg:items-center mb-6 gap-4">
+                <div class="bg-white px-6 py-4 rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-blue-600 min-w-[220px]">
+                    <p class="text-slate-500 text-sm font-bold uppercase tracking-wider mb-1">Total Master Barang</p>
+                    <h4 class="text-2xl font-bold text-slate-800" id="totalBarang">0 <span class="text-base font-normal text-slate-500">Item</span></h4>
                 </div>
 
-                <!-- Tombol Tambah (Dengan Indikator Notifikasi Usulan) -->
-                <button id="btnTambahBarang" class="relative bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-bold shadow-md transition-all duration-300 active:scale-95 flex items-center group">
-                    <svg class="w-5 h-5 mr-2 transform transition-transform duration-300 group-hover:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-                    Tambah Master Barang
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1 lg:justify-end">
+                    <input type="text" id="cariBarang" placeholder="Cari nama barang atau kemasan..." class="w-full sm:w-80 px-4 py-3 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition text-base">
                     
-                    <!-- Tanda Notifikasi (Titik Merah) -->
-                    <span id="badgeNotif" class="absolute -top-1 -right-1 flex h-4 w-4">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-4 w-4 bg-red-500 border-2 border-white"></span>
-                    </span>
-                </button>
+                    <button type="button" id="btnTambahBarang" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-bold text-base shadow-md transition-all duration-300 active:scale-95 flex items-center justify-center whitespace-nowrap">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v16m8-8H4"></path></svg>
+                        Tambah Master Barang
+                    </button>
+                </div>
             </div>
 
             <!-- Tabel Data Barang -->
-            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="p-6 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
-                    <h3 class="font-bold text-lg text-slate-800">Daftar Master Barang & Faktor Berat</h3>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="p-6 border-b border-slate-200 bg-slate-50">
+                    <h3 class="font-bold text-xl text-slate-800">Daftar Master Barang, Faktor Berat & Harga</h3>
+                    <p class="text-sm text-slate-500 mt-0.5">Faktor berat dan harga satuan yang diatur di sini otomatis dipakai saat Petugas Lapangan mencatat kegiatan.</p>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="bg-white text-slate-500 text-sm border-b border-slate-200">
-                                <th class="p-4 font-semibold">No</th>
-                                <th class="p-4 font-semibold">Nama Barang</th>
-                                <th class="p-4 font-semibold">Jenis Kemasan</th>
-                                <th class="p-4 font-semibold text-right">Faktor Berat (Ton/Unit)</th>
-                                <th class="p-4 font-semibold text-right">Harga Satuan (Rp)</th>
-                                <th class="p-4 font-semibold text-center">Aksi</th>
+                            <tr class="bg-slate-50/70 text-slate-700 text-sm uppercase tracking-wider border-b border-slate-200">
+                                <th class="p-4 font-bold w-16">No</th>
+                                <th class="p-4 font-bold">Nama Barang</th>
+                                <th class="p-4 font-bold">Jenis Kemasan</th>
+                                <th class="p-4 font-bold text-right">Faktor Berat (Ton/Unit)</th>
+                                <th class="p-4 font-bold text-right">Harga Satuan (Rp)</th>
+                                <th class="p-4 font-bold text-center w-48">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody id="rows">
-                            <!-- Data akan di-render di sini -->
+                        <tbody id="rows" class="divide-y divide-slate-200 text-base text-slate-700">
+                            <tr>
+                                <td colspan="6" class="p-8 text-center text-slate-400">Memuat data barang...</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
-                <!-- Empty State -->
+                <!-- Tampilan Kosong -->
                 <div id="emptyState" class="p-12 text-center flex flex-col items-center justify-center text-slate-400 hidden">
                     <svg class="w-16 h-16 mb-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
-                    <p class="text-lg font-medium text-slate-500">Belum ada data master barang</p>
-                    <p class="text-sm mt-1">Silakan tambahkan data barang baru.</p>
+                    <p class="text-lg font-bold text-slate-500">Belum ada data master barang</p>
+                    <p class="text-base mt-1">Klik tombol <strong>Tambah Master Barang</strong> untuk mengisi barang, faktor berat, dan harga.</p>
                 </div>
             </div>
         </div>
     </main>
 
-    <!-- Modal Tambah/Edit Barang -->
-    <dialog id="modalBarang" class="rounded-xl p-0 w-full max-w-md backdrop:bg-slate-900/50 fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 shadow-2xl">
-        <form id="formBarang" class="bg-white flex flex-col rounded-xl overflow-hidden">
+    <!-- Modal Tambah / Edit Barang -->
+    <dialog id="modalBarang" class="modal-pelindo rounded-2xl p-0 w-[94%] max-w-md shadow-2xl">
+        <form id="formBarang" class="bg-white flex flex-col rounded-2xl overflow-hidden">
             <div class="p-5 border-b border-slate-200 flex justify-between items-center bg-slate-50">
-                <h2 class="text-lg font-bold text-slate-800" id="modalTitle">Tambah Master Barang</h2>
-                <button type="button" id="btnCloseModal" class="text-slate-400 hover:text-red-500 transition">
+                <h2 class="text-xl font-bold text-slate-800" id="modalTitle">Tambah Master Barang</h2>
+                <button type="button" id="btnCloseModal" class="text-slate-400 hover:text-red-500 p-1 transition">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
             
             <div class="p-5 space-y-4">
-                <!-- Pesan Usulan dari Petugas Lapangan -->
-                <div id="infoUsulan" class="hidden bg-blue-50 border border-blue-200 p-3 rounded-lg text-sm text-blue-800 mb-2">
-                    <div class="flex items-start">
-                        <svg class="w-5 h-5 mr-2 flex-shrink-0 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        <div>
-                            <strong>Info:</strong> Petugas Lapangan mengusulkan barang ini. Silakan atur <b>Faktor Berat</b> dan <b>Harga</b>.
-                        </div>
-                    </div>
-                </div>
-
                 <input type="hidden" id="b-id">
                 <div>
-                    <label class="block text-sm font-medium text-slate-700 mb-1">Nama Barang</label>
-                    <input type="text" id="b-nama" required placeholder="Contoh: Nabati / Semen" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
+                    <label class="block text-base font-bold text-slate-700 mb-1.5" for="b-nama">Nama Barang <span class="text-red-500">*</span></label>
+                    <input type="text" id="b-nama" required placeholder="Contoh: Produk Nabati / Semen / Beras" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition text-base">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-slate-700 mb-1">Jenis Kemasan</label>
-                    <input type="text" id="b-kemasan" required placeholder="Contoh: Dos, Karung, Buah" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
+                    <label class="block text-base font-bold text-slate-700 mb-1.5" for="b-kemasan">Jenis Kemasan <span class="text-red-500">*</span></label>
+                    <input type="text" id="b-kemasan" list="daftarKemasan" required placeholder="Contoh: Dos, Karung, Sak, Buah" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition text-base">
+                    <datalist id="daftarKemasan">
+                        <option value="Dos">
+                        <option value="Karung">
+                        <option value="Sak">
+                        <option value="Koli">
+                        <option value="Buah">
+                        <option value="Peti">
+                    </datalist>
                 </div>
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1">Faktor Berat (Ton)</label>
-                        <input type="number" step="0.001" id="b-faktor" required placeholder="Contoh: 0.02" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
-                        <p class="text-xs text-slate-400 mt-1">Berat per 1 unit.</p>
+                        <label class="block text-base font-bold text-slate-700 mb-1.5" for="b-faktor">Faktor Berat (Ton) <span class="text-red-500">*</span></label>
+                        <input type="number" step="0.0001" min="0.0001" id="b-faktor" required placeholder="Contoh: 0.02" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition text-base">
+                        <p class="text-xs text-slate-400 mt-1">Misal: 0.02 atau 0.05 Ton/unit</p>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1">Harga Satuan (Rp)</label>
-                        <input type="number" id="b-harga" required placeholder="Contoh: 15000" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
+                        <label class="block text-base font-bold text-slate-700 mb-1.5" for="b-harga">Harga Satuan (Rp) <span class="text-red-500">*</span></label>
+                        <input type="number" min="0" id="b-harga" required placeholder="Contoh: 2000" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none transition text-base">
+                        <p class="text-xs text-slate-400 mt-1">Tarif per 1 kemasan</p>
                     </div>
                 </div>
             </div>
 
-            <div class="p-5 border-t border-slate-200 flex justify-end gap-3 bg-slate-50 rounded-b-xl">
-                <button type="button" id="btnBatal" class="px-4 py-2 text-slate-600 bg-white border border-slate-300 rounded-lg hover:bg-slate-100 transition font-medium">Batal</button>
-                <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition font-medium shadow-sm active:scale-95">Simpan Data</button>
+            <div class="p-5 border-t border-slate-200 flex justify-end gap-3 bg-slate-50 rounded-b-2xl">
+                <button type="button" id="btnBatal" class="px-5 py-2.5 text-slate-600 bg-white border border-slate-300 rounded-xl hover:bg-slate-100 transition font-bold text-base">Batal</button>
+                <button type="submit" id="btnSimpanBarang" class="px-5 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition font-bold text-base shadow-sm active:scale-95">Simpan Data</button>
             </div>
         </form>
     </dialog>
 
-    <!-- Script Keamanan & Logika -->
+    <!-- Script Logika -->
     <script>
-        // Cek Login & Role
+        const host = window.location.hostname || 'localhost';
+        const API_BASE_URL = window.location.port === '3000'
+            ? '/api'
+            : `http://${host}:3000/api`;
+
         const token = localStorage.getItem('token');
         const user = JSON.parse(localStorage.getItem('user'));
 
-        if (!token || !user) {
+        if (!token || !user || user.role !== 'petugas_operasional') {
             window.location.href = 'index.html';
         } else {
             document.getElementById('namaUser').textContent = user.nama_lengkap;
             document.getElementById('inisialUser').textContent = user.nama_lengkap.charAt(0).toUpperCase();
         }
 
-        // Logout
         document.getElementById('btnLogout').addEventListener('click', () => {
-            localStorage.removeItem('token');
-            localStorage.removeItem('user');
-            window.location.href = 'index.html';
+            if (confirm('Keluar dari aplikasi?')) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.href = 'index.html';
+            }
         });
 
-        // --- LOGIKA DATA MASTER BARANG ---
-        
-        // Data Master Barang
-        let dataBarang = [
-            { id: 1, nama: 'Nabati', kemasan: 'Dos', faktor: 0.02, harga: 15000 },
-            { id: 2, nama: 'Beras', kemasan: 'Karung', faktor: 0.05, harga: 70000 },
-            { id: 3, nama: 'Apel', kemasan: 'Buah', faktor: 0.01, harga: 5000 }
-        ];
+        let dataBarang = [];
+        let activeEndpoint = null;
 
-        // Simulasi Usulan Barang Baru dari Petugas Lapangan
-        let usulanBarang = [
-            { nama: 'Pupuk Urea', kemasan: 'Karung' }
-        ];
+        function escapeHtml(text) {
+            return String(text ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(Number(angka) || 0);
+        }
+
+        async function requestJenisBarang(subPath = '', options = {}) {
+            const kandidat = activeEndpoint
+                ? [activeEndpoint]
+                : [`${API_BASE_URL}/jenis-barang`, `${API_BASE_URL}/jenis_barang`, `${API_BASE_URL}/barang`];
+
+            let lastResponse = null;
+            for (const base of kandidat) {
+                const res = await fetch(`${base}${subPath}`, {
+                    ...options,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`,
+                        ...(options.headers || {})
+                    }
+                });
+                if (res.status !== 404) {
+                    activeEndpoint = base;
+                    return res;
+                }
+                lastResponse = res;
+            }
+            return lastResponse;
+        }
 
         const tableBody = document.getElementById('rows');
         const emptyState = document.getElementById('emptyState');
         const totalBarang = document.getElementById('totalBarang');
         const modalBarang = document.getElementById('modalBarang');
         const formBarang = document.getElementById('formBarang');
-        const badgeNotif = document.getElementById('badgeNotif');
-        const infoUsulan = document.getElementById('infoUsulan');
 
-        // Format Rupiah
-        function formatRupiah(angka) {
-            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
-        }
+        async function loadDataBarang() {
+            try {
+                const res = await requestJenisBarang('');
+                if (!res || !res.ok) throw new Error('Gagal mengambil data master barang');
 
-        function renderTable() {
-            totalBarang.innerHTML = `${dataBarang.length} <span class="text-sm font-normal text-slate-500">Item</span>`;
-            
-            if (dataBarang.length === 0) {
-                tableBody.innerHTML = '';
-                emptyState.style.display = 'flex';
-                return;
-            }
-
-            emptyState.style.display = 'none';
-            let html = '';
-            dataBarang.forEach((row, index) => {
-                html += `
-                    <tr class="border-b border-slate-100 hover:bg-slate-50 transition-colors duration-200">
-                        <td class="p-4 text-sm text-slate-500">${index + 1}</td>
-                        <td class="p-4 font-medium text-slate-800">${row.nama}</td>
-                        <td class="p-4 text-sm text-slate-600">
-                            <span class="bg-slate-100 text-slate-700 py-1 px-3 rounded-full text-xs font-bold">${row.kemasan}</span>
-                        </td>
-                        <td class="p-4 font-medium text-blue-700 text-right">${row.faktor} Ton</td>
-                        <td class="p-4 font-medium text-slate-800 text-right">${formatRupiah(row.harga)}</td>
-                        <td class="p-4 text-center space-x-2">
-                            <button onclick="bukaModalEdit(${row.id})" class="text-blue-600 hover:text-blue-800 text-sm font-semibold transition">Ubah</button>
-                            <button onclick="hapusBarang(${row.id})" class="text-red-500 hover:text-red-700 text-sm font-semibold transition">Hapus</button>
+                const hasil = await res.json();
+                dataBarang = Array.isArray(hasil) ? hasil : (hasil.data || []);
+                terapkanFilter();
+            } catch (error) {
+                console.error(error);
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="p-8 text-center text-red-500 font-medium">
+                            Gagal memuat data: ${escapeHtml(error.message)}
                         </td>
                     </tr>
                 `;
-            });
-            tableBody.innerHTML = html;
-        }
-
-        // Cek Notifikasi Usulan Baru
-        function cekNotifikasi() {
-            if (usulanBarang.length > 0) {
-                badgeNotif.style.display = 'flex';
-            } else {
-                badgeNotif.style.display = 'none';
             }
         }
 
-        // Buka Modal Tambah
+        function terapkanFilter() {
+            const kataKunci = document.getElementById('cariBarang').value.trim().toLowerCase();
+            const hasilFilter = kataKunci
+                ? dataBarang.filter(item =>
+                    String(item.nama || '').toLowerCase().includes(kataKunci) ||
+                    String(item.kemasan || '').toLowerCase().includes(kataKunci)
+                  )
+                : dataBarang;
+
+            renderTable(hasilFilter);
+        }
+
+        document.getElementById('cariBarang').addEventListener('input', terapkanFilter);
+
+        function renderTable(list) {
+            totalBarang.innerHTML = `${dataBarang.length} <span class="text-base font-normal text-slate-500">Item</span>`;
+            
+            if (list.length === 0) {
+                tableBody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tableBody.innerHTML = list.map((row, index) => `
+                <tr class="hover:bg-slate-50 transition-colors duration-200">
+                    <td class="p-4 font-bold text-slate-500">${index + 1}</td>
+                    <td class="p-4 font-bold text-slate-800 text-base">${escapeHtml(row.nama)}</td>
+                    <td class="p-4">
+                        <span class="bg-slate-100 text-slate-700 py-1 px-3.5 rounded-full text-sm font-bold">
+                            ${escapeHtml(row.kemasan || '-')}
+                        </span>
+                    </td>
+                    <td class="p-4 font-bold text-blue-700 text-right">${Number(row.faktor_berat)} Ton</td>
+                    <td class="p-4 font-bold text-slate-800 text-right">${formatRupiah(row.harga)}</td>
+                    <td class="p-4 text-center space-x-2 whitespace-nowrap">
+                        <button type="button" data-id="${row.id}" class="btn-edit bg-blue-50 hover:bg-blue-100 text-blue-700 px-3.5 py-1.5 rounded-xl text-sm font-bold transition">Ubah</button>
+                        <button type="button" data-id="${row.id}" data-nama="${escapeHtml(row.nama)}" class="btn-hapus bg-red-50 hover:bg-red-100 text-red-600 px-3.5 py-1.5 rounded-xl text-sm font-bold transition">Hapus</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        tableBody.addEventListener('click', (e) => {
+            const btnEdit = e.target.closest('.btn-edit');
+            if (btnEdit) {
+                bukaModalEdit(Number(btnEdit.dataset.id));
+                return;
+            }
+
+            const btnHapus = e.target.closest('.btn-hapus');
+            if (btnHapus) {
+                hapusBarang(Number(btnHapus.dataset.id), btnHapus.dataset.nama);
+            }
+        });
+
         document.getElementById('btnTambahBarang').onclick = () => {
             formBarang.reset();
             document.getElementById('b-id').value = '';
             document.getElementById('modalTitle').textContent = 'Tambah Master Barang';
-            
-            // Logika jika ada usulan dari Petugas Lapangan
-            if (usulanBarang.length > 0) {
-                const usulan = usulanBarang[0];
-                document.getElementById('b-nama').value = usulan.nama;
-                document.getElementById('b-kemasan').value = usulan.kemasan;
-                
-                // Kunci input nama dan kemasan karena ini dari lapangan
-                document.getElementById('b-nama').readOnly = true;
-                document.getElementById('b-kemasan').readOnly = true;
-                document.getElementById('b-nama').classList.add('bg-slate-100');
-                document.getElementById('b-kemasan').classList.add('bg-slate-100');
-                
-                infoUsulan.classList.remove('hidden');
-            } else {
-                // Jika tambah manual
-                document.getElementById('b-nama').readOnly = false;
-                document.getElementById('b-kemasan').readOnly = false;
-                document.getElementById('b-nama').classList.remove('bg-slate-100');
-                document.getElementById('b-kemasan').classList.remove('bg-slate-100');
-                
-                infoUsulan.classList.add('hidden');
-            }
-
             modalBarang.showModal();
-        }
+        };
 
-        // Buka Modal Edit
-        window.bukaModalEdit = function(id) {
-            const row = dataBarang.find(d => d.id === id);
-            if(!row) return;
-
-            // Edit manual, jadi buka kunci input
-            document.getElementById('b-nama').readOnly = false;
-            document.getElementById('b-kemasan').readOnly = false;
-            document.getElementById('b-nama').classList.remove('bg-slate-100');
-            document.getElementById('b-kemasan').classList.remove('bg-slate-100');
-            infoUsulan.classList.add('hidden');
+        function bukaModalEdit(id) {
+            const row = dataBarang.find(d => Number(d.id) === Number(id));
+            if (!row) return;
 
             document.getElementById('b-id').value = row.id;
             document.getElementById('b-nama').value = row.nama;
-            document.getElementById('b-kemasan').value = row.kemasan;
-            document.getElementById('b-faktor').value = row.faktor;
-            document.getElementById('b-harga').value = row.harga;
-            
+            document.getElementById('b-kemasan').value = row.kemasan || '';
+            document.getElementById('b-faktor').value = Number(row.faktor_berat);
+            document.getElementById('b-harga').value = Number(row.harga);
             document.getElementById('modalTitle').textContent = 'Ubah Master Barang';
             modalBarang.showModal();
         }
 
-        // Hapus Data
-        window.hapusBarang = function(id) {
-            if(confirm('Apakah Anda yakin ingin menghapus barang ini?')) {
-                dataBarang = dataBarang.filter(d => d.id !== id);
-                renderTable();
-                alert('Data barang berhasil dihapus.');
+        async function hapusBarang(id, nama) {
+            if (!confirm(`Apakah Anda yakin ingin menghapus "${nama}"?`)) return;
+
+            try {
+                const res = await requestJenisBarang(`/${id}`, { method: 'DELETE' });
+                const result = await res.json();
+                if (!res.ok) throw new Error(result.message || 'Gagal menghapus data');
+
+                alert(result.message || 'Data barang berhasil dihapus!');
+                loadDataBarang();
+            } catch (error) {
+                alert(error.message);
             }
         }
 
-        // Tutup Modal
         document.getElementById('btnCloseModal').onclick = () => modalBarang.close();
         document.getElementById('btnBatal').onclick = () => modalBarang.close();
 
-        // Submit Form (Tambah / Edit)
-        formBarang.addEventListener('submit', (e) => {
+        formBarang.addEventListener('submit', async (e) => {
             e.preventDefault();
             const id = document.getElementById('b-id').value;
-            const nama = document.getElementById('b-nama').value;
-            const kemasan = document.getElementById('b-kemasan').value;
-            const faktor = parseFloat(document.getElementById('b-faktor').value);
-            const harga = parseInt(document.getElementById('b-harga').value);
+            const payload = {
+                nama: document.getElementById('b-nama').value.trim(),
+                kemasan: document.getElementById('b-kemasan').value.trim(),
+                faktor_berat: parseFloat(document.getElementById('b-faktor').value),
+                harga: parseInt(document.getElementById('b-harga').value, 10)
+            };
 
-            if (id) {
-                // Mode Edit
-                const index = dataBarang.findIndex(d => d.id == id);
-                if (index !== -1) {
-                    dataBarang[index] = { id: parseInt(id), nama, kemasan, faktor, harga };
-                }
-                alert('Data berhasil diubah!');
-            } else {
-                // Mode Tambah
-                const newId = dataBarang.length > 0 ? Math.max(...dataBarang.map(d => d.id)) + 1 : 1;
-                dataBarang.push({ id: newId, nama, kemasan, faktor, harga });
-                
-                // Jika ini dari usulan, hapus dari daftar usulan
-                if (usulanBarang.length > 0) {
-                    usulanBarang.shift(); // Hapus usulan pertama
-                    cekNotifikasi(); // Sembunyikan titik merah jika sudah habis
-                }
-                alert('Master Barang baru berhasil disimpan!');
+            const btnSimpan = document.getElementById('btnSimpanBarang');
+            const teksAsli = btnSimpan.textContent;
+            btnSimpan.textContent = 'Menyimpan...';
+            btnSimpan.disabled = true;
+
+            try {
+                const method = id ? 'PUT' : 'POST';
+                const subPath = id ? `/${id}` : '';
+                const res = await requestJenisBarang(subPath, {
+                    method,
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await res.json();
+                if (!res.ok) throw new Error(result.message || 'Gagal menyimpan data barang');
+
+                alert(result.message || 'Master barang berhasil disimpan!');
+                modalBarang.close();
+                loadDataBarang();
+            } catch (error) {
+                alert(error.message);
+            } finally {
+                btnSimpan.textContent = teksAsli;
+                btnSimpan.disabled = false;
             }
-
-            renderTable();
-            modalBarang.close();
         });
 
-        // Render pertama kali
-        renderTable();
-        cekNotifikasi();
-
+        loadDataBarang();
     </script>
 </body>
 </html>
