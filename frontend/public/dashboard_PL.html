@@ -228,7 +228,7 @@
         // Uraikan string jenis_barang agar jumlah kemasan & nama barang dapat dihitung
         function parseRincianBarang(str) {
             const text = String(str || '');
-            const matchBaru = text.match(/^(.+?)\s*-\s*(\d+)\s+([a-zA-Z]+)\s*\(Pemilik:\s*(.+?),\s*Ket:\s*(.+?)\)$/i);
+           const matchBaru = text.match(/^(.+)\s+-\s+(\d+(?:[.,]\d+)?)\s+([^(]+?)\s*\(Pemilik:\s*(.+?),\s*Ket:\s*(.+?)\)$/i);
             if (matchBaru) {
                 return {
                     nama: matchBaru[1].trim(),

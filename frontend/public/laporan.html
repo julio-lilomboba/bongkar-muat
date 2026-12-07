@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laporan Kegiatan - Pelindo</title>
     <link rel="stylesheet" href="css/style.css">
+    <!-- Pustaka Pembuat PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
     <style>
         /* Penajaman render teks di seluruh layar */
         body {
@@ -50,11 +53,17 @@
             flex: 1 1 auto;
         }
 
+        .print-only-ttd {
+            display: none;
+        }
+
         @media print {
             aside, header, .no-print { display: none !important; }
-            body { background-color: white !important; overflow: visible !important; }
+            body { background-color: white !important; color: #000 !important; overflow: visible !important; }
             main { overflow: visible !important; height: auto !important; }
             .print-area { box-shadow: none !important; border: none !important; }
+            .print-area * { color: #000 !important; background: transparent !important; border-color: #000 !important; }
+            .print-only-ttd { display: block !important; }
             dialog { display: none !important; }
         }
     </style>
@@ -121,22 +130,22 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 w-full xl:w-auto flex-1">
                     <div>
                         <label class="block text-sm font-bold text-slate-900 mb-1.5" for="f-dari">Dari Tanggal</label>
-                        <input type="date" id="f-dari" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-base font-semibold text-slate-900 focus:ring-2 focus:ring-sky-500 outline-none transition bg-white">
+                        <input type="date" id="f-dari" class="w-full h-[46px] px-3.5 border border-slate-300 rounded-xl text-base font-semibold text-slate-900 focus:ring-2 focus:ring-sky-500 outline-none transition bg-white">
                     </div>
                     <div>
                         <label class="block text-sm font-bold text-slate-900 mb-1.5" for="f-sampai">Sampai Tanggal</label>
-                        <input type="date" id="f-sampai" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-base font-semibold text-slate-900 focus:ring-2 focus:ring-sky-500 outline-none transition bg-white">
+                        <input type="date" id="f-sampai" class="w-full h-[46px] px-3.5 border border-slate-300 rounded-xl text-base font-semibold text-slate-900 focus:ring-2 focus:ring-sky-500 outline-none transition bg-white">
                     </div>
                     <div>
                         <label class="block text-sm font-bold text-slate-900 mb-1.5" for="f-status">Status Verifikasi</label>
-                        <select id="f-status" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-base font-bold text-slate-900 focus:ring-2 focus:ring-sky-500 outline-none transition bg-white">
+                        <select id="f-status" class="w-full h-[46px] px-3.5 border border-slate-300 rounded-xl text-base font-bold text-slate-900 focus:ring-2 focus:ring-sky-500 outline-none transition bg-white">
                             <option value="terverifikasi">Terverifikasi (Disetujui)</option>
                             <option value="semua">Semua (Kecuali Ditolak)</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-sm font-bold text-slate-900 mb-1.5" for="f-kegiatan">Kegiatan</label>
-                        <select id="f-kegiatan" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-base font-bold text-slate-900 focus:ring-2 focus:ring-sky-500 outline-none transition bg-white">
+                        <select id="f-kegiatan" class="w-full h-[46px] px-3.5 border border-slate-300 rounded-xl text-base font-bold text-slate-900 focus:ring-2 focus:ring-sky-500 outline-none transition bg-white">
                             <option value="semua">Semua Kegiatan</option>
                             <option value="bongkar">Bongkar</option>
                             <option value="muat">Muat</option>
@@ -144,16 +153,16 @@
                     </div>
                     <div>
                         <label class="block text-sm font-bold text-slate-900 mb-1.5" for="f-pembayaran">Pembayaran</label>
-                        <select id="f-pembayaran" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-base font-bold text-slate-900 focus:ring-2 focus:ring-sky-500 outline-none transition bg-white">
+                        <select id="f-pembayaran" class="w-full h-[46px] px-3.5 border border-slate-300 rounded-xl text-base font-bold text-slate-900 focus:ring-2 focus:ring-sky-500 outline-none transition bg-white">
                             <option value="semua">Semua Status</option>
                             <option value="Lunas">Lunas</option>
                             <option value="Belum Lunas">Belum Lunas</option>
                         </select>
                     </div>
                 </div>
-                <button id="btnCetak" class="w-full xl:w-auto bg-blue-700 hover:bg-blue-800 text-white px-6 py-2.5 rounded-xl text-base font-bold shadow-md transition-all duration-300 active:scale-95 flex items-center justify-center group whitespace-nowrap">
-                    <svg class="w-5 h-5 mr-2 transform transition-transform group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
-                    Cetak Laporan
+                <button type="button" id="btnDownloadPdf" class="w-full xl:w-auto h-[46px] bg-blue-700 hover:bg-blue-800 text-white border border-blue-700 px-6 rounded-xl text-base font-bold shadow-md transition-all duration-300 active:scale-95 flex items-center justify-center group whitespace-nowrap">
+                    <svg class="w-5 h-5 mr-2 transform transition-transform group-hover:translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    Unduh PDF
                 </button>
             </div>
 
@@ -191,6 +200,23 @@
                             <!-- Total -->
                         </tfoot>
                     </table>
+                </div>
+
+                <!-- Blok Tanda Tangan Cadangan Saat Print Browser -->
+                <div class="print-only-ttd px-8 pt-8 pb-6">
+                    <div class="flex justify-between items-start text-sm">
+                        <div class="text-center w-64 pt-6">
+                            <p>Yang Menerima,</p>
+                            <div class="h-20"></div>
+                            <p>( ........................................ )</p>
+                        </div>
+                        <div class="text-center w-72">
+                            <p class="mb-1">Manado, ........ .................... 20....</p>
+                            <p>Yang Menyerahkan,</p>
+                            <div class="h-20"></div>
+                            <p>( ........................................ )</p>
+                        </div>
+                    </div>
                 </div>
                 
                 <!-- Empty State -->
@@ -288,6 +314,7 @@
         let statusPembayaranMap = JSON.parse(localStorage.getItem(STORAGE_PEMBAYARAN_KEY) || '{}');
 
         let laporanData = [];
+        let dataTerfilterSaatIni = [];
         let petaMasterBarang = {};
         let petaKapal = {};
         let currentEditId = null;
@@ -381,7 +408,7 @@
             };
         }
 
-        // Mengurai string jenis_barang: "Nama Barang - 12 Dos (Pemilik: Anya, Ket: Baik)"
+        // Mengurai string jenis_barang: "Nama Barang - 12 kotak kayu (Pemilik: Anya, Ket: Baik)"
         function parseRincianBarang(rawJenisBarang, beratTon) {
             const teks = String(rawJenisBarang || '').trim();
             let nama = teks;
@@ -390,10 +417,10 @@
             let pemilik = '';
             let ket = 'Baik';
 
-            const match = teks.match(/^(.+?)\s*-\s*(\d+(?:\.\d+)?)\s*([^\s(]+)(?:\s*\((.+)\))?$/);
+            const match = teks.match(/^(.+)\s+-\s+(\d+(?:[.,]\d+)?)\s+([^(]+?)(?:\s*\((Pemilik:.*)\))?$/i);
             if (match) {
                 nama = match[1].trim();
-                qty = Number(match[2]) || 1;
+                qty = Number(match[2].replace(',', '.')) || 1;
                 kemasan = match[3].trim();
                 const detailDalamKurung = match[4] || '';
                 const matchPemilik = detailDalamKurung.match(/Pemilik:\s*([^,)]+)/i);
@@ -667,7 +694,175 @@
             });
 
             filtered.sort((a, b) => new Date(b.waktu) - new Date(a.waktu));
+            dataTerfilterSaatIni = filtered;
             renderLaporan(filtered, dari, sampai);
+        }
+
+        // Buat & Unduh PDF Hitam-Putih Sesuai Periode Tanggal + Format Tanda Tangan
+        function downloadLaporanPdf() {
+            const dariTgl = document.getElementById('f-dari').value;
+            const sampaiTgl = document.getElementById('f-sampai').value;
+
+            if (dariTgl && sampaiTgl && dariTgl > sampaiTgl) {
+                alert('Tanggal awal ("Dari Tanggal") tidak boleh lebih besar dari "Sampai Tanggal".');
+                return;
+            }
+
+            if (dataTerfilterSaatIni.length === 0) {
+                alert('Tidak ada data laporan pada periode tanggal yang dipilih untuk diunduh.');
+                return;
+            }
+
+            // Cadangan jika koneksi internet mati dan CDN jsPDF belum termuat
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                window.print();
+                return;
+            }
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({
+                orientation: 'landscape',
+                unit: 'mm',
+                format: 'a4'
+            });
+
+            const teksDari = dariTgl ? formatTanggalInput(dariTgl) : 'Awal';
+            const teksSampai = sampaiTgl ? formatTanggalInput(sampaiTgl) : 'Sekarang';
+
+            // Header Laporan (Hitam Putih)
+            doc.setTextColor(0, 0, 0);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(15);
+            doc.text('LAPORAN BONGKAR MUAT', 148.5, 16, { align: 'center' });
+
+            doc.setFontSize(10.5);
+            doc.text('PT Pelabuhan Indonesia (Persero) Regional 4 Cabang Manado', 148.5, 22, { align: 'center' });
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(9.5);
+            doc.text(`Periode: ${teksDari} s.d. ${teksSampai}`, 148.5, 27.5, { align: 'center' });
+
+            // Susun Baris Tabel
+            let totalSemuaBarang = 0;
+            let totalBerat = 0;
+            let totalHarga = 0;
+
+            const bodyRows = dataTerfilterSaatIni.map(row => {
+                const totalQty = row.rincian.reduce((acc, curr) => acc + curr.qty, 0);
+                totalSemuaBarang += totalQty;
+                totalBerat += row.berat_ton;
+                totalHarga += row.harga_total;
+
+                const infoSubKapal = [
+                    row.destinasi ? `Rute: ${row.destinasi}` : '',
+                    row.kapasitas ? `Kapasitas: ${row.kapasitas}` : ''
+                ].filter(Boolean).join(' • ');
+
+                const kolomKapal = infoSubKapal
+                    ? `${row.nama_kapal}\n${infoSubKapal}`
+                    : row.nama_kapal;
+
+                return [
+                    formatTanggal(row.waktu),
+                    kolomKapal,
+                    row.jenis_kegiatan.toUpperCase(),
+                    row.dermaga,
+                    `${totalQty} Kemasan`,
+                    `${row.berat_ton.toFixed(2)} Ton`,
+                    formatRupiah(row.harga_total),
+                    row.status
+                ];
+            });
+
+            doc.autoTable({
+                startY: 32,
+                margin: { left: 14, right: 14 },
+                theme: 'grid',
+                head: [[
+                    'Waktu',
+                    'Nama Kapal & Rute',
+                    'Kegiatan',
+                    'Dermaga',
+                    'Jumlah Barang',
+                    'Berat Total',
+                    'Harga Total',
+                    'Keterangan'
+                ]],
+                body: bodyRows,
+                foot: [[
+                    { content: 'TOTAL KESELURUHAN', colSpan: 4, styles: { halign: 'right', fontStyle: 'bold' } },
+                    { content: `${totalSemuaBarang} Kemasan`, styles: { halign: 'right', fontStyle: 'bold' } },
+                    { content: `${totalBerat.toFixed(2)} Ton`, styles: { halign: 'right', fontStyle: 'bold' } },
+                    { content: formatRupiah(totalHarga), styles: { halign: 'right', fontStyle: 'bold' } },
+                    { content: '', styles: { halign: 'center' } }
+                ]],
+                showFoot: 'lastPage',
+                styles: {
+                    font: 'helvetica',
+                    fontSize: 8.5,
+                    textColor: [0, 0, 0],
+                    lineColor: [0, 0, 0],
+                    lineWidth: 0.25,
+                    fillColor: [255, 255, 255],
+                    cellPadding: 3,
+                    valign: 'middle'
+                },
+                headStyles: {
+                    fillColor: [235, 235, 235],
+                    textColor: [0, 0, 0],
+                    fontStyle: 'bold',
+                    lineColor: [0, 0, 0],
+                    lineWidth: 0.3
+                },
+                footStyles: {
+                    fillColor: [235, 235, 235],
+                    textColor: [0, 0, 0],
+                    fontStyle: 'bold',
+                    lineColor: [0, 0, 0],
+                    lineWidth: 0.3
+                },
+                alternateRowStyles: {
+                    fillColor: [250, 250, 250]
+                },
+                columnStyles: {
+                    0: { cellWidth: 32, halign: 'left' },
+                    1: { cellWidth: 68, halign: 'left' },
+                    2: { cellWidth: 23, halign: 'center', fontStyle: 'bold' },
+                    3: { cellWidth: 26, halign: 'center' },
+                    4: { cellWidth: 30, halign: 'right', fontStyle: 'bold' },
+                    5: { cellWidth: 28, halign: 'right', fontStyle: 'bold' },
+                    6: { cellWidth: 34, halign: 'right', fontStyle: 'bold' },
+                    7: { cellWidth: 28, halign: 'center', fontStyle: 'bold' }
+                }
+            });
+
+            // Bagian Bawah: Manado + Tanggal Kosong di Kanan, Tanda Tangan Kiri (Yang Menerima) & Kanan (Yang Menyerahkan)
+            let posisiY = doc.lastAutoTable.finalY + 12;
+            if (posisiY + 42 > 198) {
+                doc.addPage();
+                posisiY = 20;
+            }
+
+            const kolomKiriX = 62;
+            const kolomKananX = 235;
+
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(10);
+            doc.setTextColor(0, 0, 0);
+
+            // Tempat & Tanggal Kosong di Kanan Bawah
+            doc.text('Manado, ........ .................... 20....', kolomKananX, posisiY, { align: 'center' });
+
+            // Label Tanda Tangan di Bawah Format Tanggal
+            doc.text('Yang Menerima,', kolomKiriX, posisiY + 7, { align: 'center' });
+            doc.text('Yang Menyerahkan,', kolomKananX, posisiY + 7, { align: 'center' });
+
+            // Ruang Tanda Tangan & Garis Nama
+            doc.text('( ........................................ )', kolomKiriX, posisiY + 31, { align: 'center' });
+            doc.text('( ........................................ )', kolomKananX, posisiY + 31, { align: 'center' });
+
+            const namaFile = `Laporan_Bongkar_Muat_${teksDari}_sd_${teksSampai}.pdf`;
+            doc.save(namaFile);
         }
 
         // Atur tanggal bawaan: awal bulan ini s.d. hari ini
@@ -682,9 +877,7 @@
         document.getElementById('f-kegiatan').addEventListener('change', filterData);
         document.getElementById('f-pembayaran').addEventListener('change', filterData);
         
-        document.getElementById('btnCetak').addEventListener('click', () => {
-            window.print();
-        });
+        document.getElementById('btnDownloadPdf').addEventListener('click', downloadLaporanPdf);
 
         muatSemuaData();
     </script>

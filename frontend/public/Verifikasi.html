@@ -324,10 +324,10 @@
             let pemilik = 'Umum';
             let ket = 'Baik';
 
-            const match = teks.match(/^(.+?)\s*-\s*(\d+(?:\.\d+)?)\s*([^\s(]+)(?:\s*\((.+)\))?$/);
+            const match = teks.match(/^(.+)\s+-\s+(\d+(?:[.,]\d+)?)\s+([^(]+?)(?:\s*\((Pemilik:.*)\))?$/i);
             if (match) {
                 nama = match[1].trim();
-                qty = Number(match[2]) || 1;
+                qty = Number(match[2].replace(',', '.')) || 1;
                 kemasan = match[3].trim();
                 const dalamKurung = match[4] || '';
                 const mPemilik = dalamKurung.match(/Pemilik:\s*([^,)]+)/i);

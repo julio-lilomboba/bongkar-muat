@@ -6,10 +6,10 @@
     <title>Input Kegiatan - Petugas Lapangan</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="bg-slate-100 min-h-screen font-sans pb-28">
+<body class="bg-slate-100 min-h-screen font-sans flex flex-col">
 
     <!-- Topbar Mobile -->
-    <header class="bg-sky-600 text-white p-3.5 shadow-md sticky top-0 z-40 flex justify-between items-center">
+   <header class="bg-sky-600 text-white p-3.5 shadow-md sticky top-0 z-40 flex justify-between items-center">
         <div class="flex items-center space-x-3">
             <a id="btnKembali" href="dashboard_PL.html" class="bg-white/20 hover:bg-white/30 p-2.5 rounded-lg transition" title="Kembali">
                 <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -30,7 +30,7 @@
         </a>
     </header>
 
-    <main class="max-w-md mx-auto p-4 mt-2">
+   <main class="flex-1 w-full max-w-lg mx-auto px-4 pt-6 pb-32 flex flex-col justify-center">
 
         <!-- Banner Mode Revisi -->
         <div id="bannerRevisi" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 mb-4">
@@ -158,7 +158,7 @@
     </main>
 
     <!-- MODAL TAMBAH / EDIT BARANG -->
-    <dialog id="modalBarang" class="rounded-2xl p-0 w-[92%] max-w-sm backdrop:bg-slate-900/60 fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 shadow-2xl">
+    <dialog id="modalBarang" class="m-0 rounded-2xl p-0 w-[92%] max-w-sm backdrop:bg-slate-900/60 fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 shadow-2xl max-h-[90vh] overflow-y-auto">
         <form id="formBarang" class="bg-white flex flex-col rounded-2xl overflow-hidden">
             <div class="p-4 border-b border-slate-200 flex justify-between items-center bg-slate-50">
                 <h2 id="modalBarangTitle" class="text-lg font-bold text-slate-800">Tambah Barang</h2>
@@ -168,17 +168,47 @@
             </div>
             
             <div class="p-4 space-y-3.5">
+                <!-- Nama Pemilik (Hanya Huruf & Spasi) -->
                 <div>
                     <label class="block text-sm font-bold text-slate-700 mb-1">Nama Pemilik Barang</label>
-                    <input type="text" id="in-pemilik" required placeholder="Contoh: Pak Ari" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none text-base">
-                    <p class="text-xs text-slate-500 mt-1">*Jika nama ini sudah ada di daftar, barang otomatis digabungkan ke pemilik tersebut.</p>
+                    <input type="text" id="in-pemilik" required autocomplete="off" placeholder="Contoh: Pak Ari" pattern="^[a-zA-Z\s]+$" title="Hanya boleh berisi huruf dan spasi" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none text-base">
+                    <p class="text-xs text-slate-500 mt-1">*Hanya huruf dan spasi (angka dan simbol tidak diperbolehkan). Jika nama sudah ada di daftar, barang otomatis digabungkan.</p>
                 </div>
 
+                <!-- Pilihan Jenis Barang (Opsi "Lainnya" Otomatis di Paling Bawah) -->
                 <div>
                     <label class="block text-sm font-bold text-slate-700 mb-1">Jenis Barang</label>
                     <select id="jenisBarang" required onchange="updateFaktor()" class="w-full px-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-sky-500 outline-none bg-white text-base">
                         <option value="">-- Memuat data barang... --</option>
                     </select>
+                </div>
+
+                <!-- Form Tambahan Saat Memilih "Lainnya" -->
+                <div id="boxBarangLainnya" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3.5 space-y-3">
+                    <p class="text-xs font-bold uppercase tracking-wider text-amber-800">Input Manual Jenis Barang &amp; Satuan Ton</p>
+                    
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Jenis Barang</label>
+                        <input type="text" id="in-nama-lainnya" placeholder="Contoh: Mesin Genset / Pupuk" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none bg-white text-sm">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Satuan Kemasan</label>
+                            <input type="text" id="in-kemasan-lainnya" placeholder="Contoh: peti kayu" oninput="updateFaktor()" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none bg-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Berat Satuan (Ton)</label>
+                            <div class="relative">
+                                <input type="number" id="in-faktor-lainnya" step="0.001" min="0.001" placeholder="0.05" oninput="updateFaktor()" class="w-full pl-3 pr-11 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none bg-white text-sm">
+                                <span class="absolute right-2.5 top-2 text-xs font-bold text-slate-500">Ton</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-amber-800 leading-relaxed">
+                        Format satuan Ton (desimal titik): <strong>0.01 Ton</strong> = 10 kg, <strong>0.05 Ton</strong> = 50 kg, <strong>1.00 Ton</strong> = 1.000 kg.
+                    </p>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
@@ -187,7 +217,7 @@
                         <input type="number" id="in-qty" required min="1" placeholder="0" oninput="kalkulasiModal()" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-sky-500 outline-none text-base">
                     </div>
                     <div>
-                        <label class="block text-sm font-bold text-slate-700 mb-1">Satuan & Ton/M3</label>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">Satuan &amp; Ton/M3</label>
                         <input type="text" id="in-faktor" readonly placeholder="Otomatis" class="w-full px-3.5 py-2.5 border border-slate-200 bg-slate-100 rounded-lg text-slate-600 font-bold outline-none text-sm">
                     </div>
                 </div>
@@ -246,8 +276,24 @@
         document.getElementById('in-tanggal').value = `${dd}-${mm}-${yyyy}`;
 
         const STORAGE_RUTE_KEY = 'pelindo_riwayat_rute_kapal';
+        const VALUE_BARANG_LAINNYA = '__lainnya__';
         let petaMasterBarang = {};
         let revisiState = null;
+
+        // Blokir angka dan simbol pada input Nama Pemilik (hanya huruf & spasi)
+        document.getElementById('in-pemilik').addEventListener('input', function () {
+            this.value = this.value
+                .replace(/[^a-zA-Z\s]/g, '')
+                .replace(/\s{2,}/g, ' ');
+        });
+
+        // Satuan kemasan manual hanya huruf & spasi agar rapi di rincian & verifikasi
+        document.getElementById('in-kemasan-lainnya').addEventListener('input', function () {
+            this.value = this.value
+                .replace(/[^a-zA-Z\s]/g, '')
+                .replace(/\s{2,}/g, ' ');
+            updateFaktor();
+        });
 
         function simpanCacheRute(kapal, asal, tujuan) {
             if (!kapal || !asal || !tujuan) return;
@@ -265,6 +311,8 @@
         async function muatMasterJenisBarang() {
             const selectBarang = document.getElementById('jenisBarang');
             if (!selectBarang) return;
+
+            const opsiLainnyaHtml = `<option value="${VALUE_BARANG_LAINNYA}">Lainnya (Input Manual Jenis Barang &amp; Ton)</option>`;
 
             try {
                 const kandidatUrl = [
@@ -285,12 +333,12 @@
                     }
                 }
 
+                petaMasterBarang = {};
                 if (daftarBarang.length === 0) {
-                    selectBarang.innerHTML = '<option value="">-- Belum ada data barang dari Operasional --</option>';
+                    selectBarang.innerHTML = '<option value="">-- Pilih Barang --</option>' + opsiLainnyaHtml;
                     return;
                 }
 
-                petaMasterBarang = {};
                 daftarBarang.forEach(item => {
                     petaMasterBarang[item.nama] = {
                         id: item.id,
@@ -301,15 +349,17 @@
                     };
                 });
 
+                // Opsi "Lainnya" selalu diletakkan setelah seluruh daftar barang sehingga otomatis turun ke bawah jika barang bertambah
                 selectBarang.innerHTML = '<option value="">-- Pilih Barang --</option>' +
                     daftarBarang.map(item => {
                         const kemasan = item.kemasan || 'Dos';
                         const faktor = Number(item.faktor_berat) || 0.02;
                         return `<option value="${escapeHtml(item.nama)}">${escapeHtml(item.nama)} (${escapeHtml(kemasan)} - ${faktor} Ton)</option>`;
-                    }).join('');
+                    }).join('') +
+                    opsiLainnyaHtml;
             } catch (error) {
                 console.error('Gagal memuat master jenis barang:', error);
-                selectBarang.innerHTML = '<option value="">-- Gagal memuat daftar barang --</option>';
+                selectBarang.innerHTML = '<option value="">-- Pilih Barang --</option>' + opsiLainnyaHtml;
             }
         }
 
@@ -413,8 +463,7 @@
             document.getElementById('modalBarangTitle').textContent = 'Tambah Barang';
             document.getElementById('btnSubmitModal').textContent = 'Tambahkan';
             document.getElementById('formBarang').reset();
-            document.getElementById('in-faktor').value = '';
-            document.getElementById('in-subtotal').textContent = '0.00 Ton';
+            updateFaktor();
             modalBarang.showModal();
         }
 
@@ -425,8 +474,7 @@
             document.getElementById('btnSubmitModal').textContent = 'Tambahkan';
             document.getElementById('formBarang').reset();
             document.getElementById('in-pemilik').value = pemilik;
-            document.getElementById('in-faktor').value = '';
-            document.getElementById('in-subtotal').textContent = '0.00 Ton';
+            updateFaktor();
             modalBarang.showModal();
             document.getElementById('jenisBarang').focus();
         }
@@ -443,7 +491,16 @@
             document.getElementById('btnSubmitModal').textContent = 'Simpan Perubahan';
 
             document.getElementById('in-pemilik').value = pemilik;
-            document.getElementById('jenisBarang').value = item.nama;
+
+            if (petaMasterBarang[item.nama]) {
+                document.getElementById('jenisBarang').value = item.nama;
+            } else {
+                document.getElementById('jenisBarang').value = VALUE_BARANG_LAINNYA;
+                document.getElementById('in-nama-lainnya').value = item.nama;
+                document.getElementById('in-kemasan-lainnya').value = item.kemasan;
+                document.getElementById('in-faktor-lainnya').value = item.faktor;
+            }
+
             updateFaktor();
             document.getElementById('in-qty').value = item.qty;
             document.getElementById('in-ket').value = item.ket;
@@ -458,45 +515,94 @@
         }
 
         function updateFaktor() {
-            const namaBarang = document.getElementById('jenisBarang').value;
-            const master = petaMasterBarang[namaBarang];
+            const pilihan = document.getElementById('jenisBarang').value;
+            const boxLainnya = document.getElementById('boxBarangLainnya');
+            const inNamaLainnya = document.getElementById('in-nama-lainnya');
+            const inKemasanLainnya = document.getElementById('in-kemasan-lainnya');
+            const inFaktorLainnya = document.getElementById('in-faktor-lainnya');
 
-            if (master) {
-                document.getElementById('in-faktor').value = `${master.kemasan} (${master.faktor_berat} Ton)`;
+            if (pilihan === VALUE_BARANG_LAINNYA) {
+                boxLainnya.classList.remove('hidden');
+                inNamaLainnya.required = true;
+                inKemasanLainnya.required = true;
+                inFaktorLainnya.required = true;
+
+                const kemasanManual = inKemasanLainnya.value.trim() || 'Satuan';
+                const faktorManual = parseFloat(inFaktorLainnya.value) || 0;
+                document.getElementById('in-faktor').value = `${kemasanManual} (${faktorManual} Ton)`;
             } else {
-                document.getElementById('in-faktor').value = '';
+                boxLainnya.classList.add('hidden');
+                inNamaLainnya.required = false;
+                inKemasanLainnya.required = false;
+                inFaktorLainnya.required = false;
+
+                const master = petaMasterBarang[pilihan];
+                if (master) {
+                    document.getElementById('in-faktor').value = `${master.kemasan} (${master.faktor_berat} Ton)`;
+                } else {
+                    document.getElementById('in-faktor').value = '';
+                }
             }
             kalkulasiModal();
         }
 
         function kalkulasiModal() {
-            const namaBarang = document.getElementById('jenisBarang').value;
+            const pilihan = document.getElementById('jenisBarang').value;
             const qty = parseFloat(document.getElementById('in-qty').value) || 0;
-            const master = petaMasterBarang[namaBarang];
+            let faktor = 0;
 
-            if (master) {
-                document.getElementById('in-subtotal').textContent = `${(qty * master.faktor_berat).toFixed(2)} Ton`;
+            if (pilihan === VALUE_BARANG_LAINNYA) {
+                faktor = parseFloat(document.getElementById('in-faktor-lainnya').value) || 0;
             } else {
-                document.getElementById('in-subtotal').textContent = '0.00 Ton';
+                const master = petaMasterBarang[pilihan];
+                faktor = master ? master.faktor_berat : 0;
             }
+
+            document.getElementById('in-subtotal').textContent = `${(qty * faktor).toFixed(2)} Ton`;
         }
 
         document.getElementById('formBarang').addEventListener('submit', (e) => {
             e.preventDefault();
-            const pemilikRaw = document.getElementById('in-pemilik').value;
-            const pemilik = pemilikRaw.trim().replace(/\w\S*/g, (w) => (w.replace(/^\w/, (c) => c.toUpperCase())));
 
-            const namaBarang = document.getElementById('jenisBarang').value;
-            const master = petaMasterBarang[namaBarang];
-            if (!master) {
-                return alert('Silakan pilih jenis barang terlebih dahulu!');
+            const pemilikBersih = document.getElementById('in-pemilik').value
+                .replace(/[^a-zA-Z\s]/g, '')
+                .replace(/\s{2,}/g, ' ')
+                .trim();
+
+            if (!pemilikBersih) {
+                alert('Nama pemilik barang wajib diisi dan hanya boleh berisi huruf!');
+                document.getElementById('in-pemilik').focus();
+                return;
             }
 
+            const pemilik = pemilikBersih.replace(/\w\S*/g, (w) => w.replace(/^\w/, (c) => c.toUpperCase()));
+            const pilihan = document.getElementById('jenisBarang').value;
             const qty = parseFloat(document.getElementById('in-qty').value);
             const ket = document.getElementById('in-ket').value;
-            const kemasan = master.kemasan;
-            const faktor = master.faktor_berat;
-            const harga = master.harga;
+
+            let namaBarang = '';
+            let kemasan = '';
+            let faktor = 0;
+            let harga = 0;
+
+            if (pilihan === VALUE_BARANG_LAINNYA) {
+                namaBarang = document.getElementById('in-nama-lainnya').value.trim();
+                kemasan = document.getElementById('in-kemasan-lainnya').value.trim();
+                faktor = parseFloat(document.getElementById('in-faktor-lainnya').value);
+
+                if (!namaBarang || !kemasan || !faktor || faktor <= 0) {
+                    return alert('Harap lengkapi Nama Jenis Barang, Satuan Kemasan, dan Berat Satuan dalam format Ton (contoh: 0.05)!');
+                }
+            } else {
+                const master = petaMasterBarang[pilihan];
+                if (!master) {
+                    return alert('Silakan pilih jenis barang terlebih dahulu!');
+                }
+                namaBarang = pilihan;
+                kemasan = master.kemasan;
+                faktor = master.faktor_berat;
+                harga = master.harga;
+            }
 
             const itemData = {
                 id: editingItemState ? editingItemState.id : Date.now(),
