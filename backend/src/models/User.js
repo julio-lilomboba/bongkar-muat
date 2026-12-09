@@ -41,7 +41,8 @@ class User extends BaseModel {
         };
     }
 
-    static async findByUsername(username) {
+    
+     static async findByUsername(username) {
         const result = await this.db.query(
             `SELECT * FROM ${this.tableName} WHERE username = $1`,
             [username]
@@ -96,7 +97,7 @@ class User extends BaseModel {
     }
 
     // --- KELOLA AKUN PETUGAS LAPANGAN ---
-
+// ada hapus static
     static async findAllPetugasLapangan() {
         const result = await this.db.query(
             `SELECT id, username, nama_lengkap, role
