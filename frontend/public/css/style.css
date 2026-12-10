@@ -2847,4 +2847,19 @@ video {
   .xl\:flex-row {
     flex-direction: row;
   }
+
+  /* Perbaikan agar bilah samping (sidebar) dan tombol Keluar memanjang sampai dasar halaman */
+body.flex.overflow-hidden {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body.flex > main.h-screen {
+  height: auto;
+  min-height: 100vh;
+}
+
+body.flex > main.h-screen > div.overflow-y-auto {
+  overflow-y: visible;
+}
 }
