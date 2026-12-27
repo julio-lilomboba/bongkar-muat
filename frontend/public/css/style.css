@@ -2839,50 +2839,12 @@ video {
   }
 }
 
-/* @media (min-width: 1280px) {
+@media (min-width: 1280px) {
   .xl\:w-auto {
     width: auto;
   }
 
   .xl\:flex-row {
     flex-direction: row;
-  }
-
-
-} */
- /* Perbaikan sidebar dan tombol Keluar khusus halaman yang memiliki <aside> */
-body:has(> aside) {
-  height: auto !important;
-  min-height: 100vh !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-}
-
-body:has(> aside) > main {
-  height: auto !important;
-  min-height: 100vh !important;
-}
-
-body:has(> aside) > main > .overflow-y-auto,
-body:has(> aside) > main > .flex-1 {
-  overflow-y: visible !important;
-}
-
-@media (min-width: 768px) {
-  body:has(> aside) > aside {
-    height: auto !important;
-    min-height: 100vh !important;
-    align-self: stretch !important;
-    position: relative !important;
-    top: auto !important;
-  }
-
-  body:has(> aside) > aside > nav {
-    flex: 1 1 auto !important;
-    overflow-y: visible !important;
-  }
-
-  body:has(> aside) > aside > div:last-child {
-    margin-top: auto !important;
   }
 }

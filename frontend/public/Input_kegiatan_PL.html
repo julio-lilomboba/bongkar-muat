@@ -950,6 +950,47 @@
             }
         }
 
+        // --- PESAN VALIDASI FORMULIR BARANG (BAHASA INDONESIA) ---
+        const labelValidasi = {
+            'in-pemilik': 'Nama pemilik barang',
+            'jenisBarang': 'Jenis barang',
+            'in-nama-lainnya': 'Nama jenis barang',
+            'in-kemasan-lainnya': 'Satuan kemasan',
+            'in-faktor-lainnya': 'Berat satuan',
+            'in-qty': 'Jumlah kemasan'
+        };
+
+        document.querySelectorAll('#formBarang input, #formBarang select').forEach(el => {
+            const label = labelValidasi[el.id];
+            if (!label) return;
+
+            el.addEventListener('invalid', () => {
+                const v = el.validity;
+                let pesan = '';
+
+                if (v.valueMissing) {
+                    pesan = el.tagName === 'SELECT'
+                        ? `Silakan pilih ${label.toLowerCase()}!`
+                        : `${label} wajib diisi!`;
+                } else if (v.badInput) {
+                    pesan = `${label} harus berupa angka!`;
+                } else if (v.rangeUnderflow) {
+                    pesan = `${label} minimal ${el.min}!`;
+                } else if (v.stepMismatch) {
+                    pesan = el.id === 'in-qty'
+                        ? `${label} harus berupa bilangan bulat!`
+                        : `${label} tidak valid, contoh: 0.05`;
+                } else if (v.patternMismatch) {
+                    pesan = el.title || `${label} tidak sesuai format!`;
+                }
+
+                el.setCustomValidity(pesan);
+            });
+
+            el.addEventListener('input', () => el.setCustomValidity(''));
+            el.addEventListener('change', () => el.setCustomValidity(''));
+        });
+
         Promise.all([loadDataKapal(), muatMasterJenisBarang()]).then(() => {
             inisialisasiModeRevisi();
         });
